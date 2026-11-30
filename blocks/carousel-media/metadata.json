@@ -1,0 +1,64 @@
+{
+  "variantName": "carousel-media",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s12] Photo carousel, 12 slides: image + caption (Allianz presents at IE University as a top workplace.; Amazon Operations ...; Estee Lauder ...; Freshfields; Tech and Innovation Day; UNICEF ...; Ryanair; AB InBev; KPMG; Roland Berger; Oracle; L'Oreal)\n[spread s23] Programme carousel, 5 slides: media + H3 + text + 2 stats + logo: Young Corporate Program (video poster 2126188/cover.jpg, teaser 2126188.mp4, YouTube Ez9-Cnzub-g; 390 Students, 36 Companies; YCP logo); Micro-Internship Program (+400 Applicants, 10 Companies); IE Shadowing (37 Departments, 56 Students); IE Projects (22 Departments, 161 Students); Young Volunteer Experience (30 NGO's, 12 Students?, 16 Projects)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "carousel",
+      "rows": [
+        [
+          "image (or poster image + video link)",
+          "<h3>title</h3><p>text / caption</p><p>stats</p><p>logo</p>"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "Allianz.webp, AMAZON_OPERATIONS_ON_CAMPUS.webp, utf-5.webp, freshfields25.webp, IE_Tech_and_Innovation_Day.webp, UNICEF_2.webp, IML_2211.webp, ABInBev_1.webp, KPMG_-_ConoceKPMG.webp, Roland_Berger_-_Company_Insights.webp, Oracle_2.webp, utf-3.webp",
+          "role": "content"
+        }
+      ],
+      [
+        {
+          "src": "3055.webp, 170A7165_final_60X40.webp, 170A6185_final_60X40.webp, 170A7938_final_60X40_72dpi.webp",
+          "role": "content"
+        },
+        {
+          "src": "asisa.webp, beyond_campus.webp, caldos_cooldo.webp, deepfarm_logo.webp, Eniax.webp, Fundacion_puentes_globales.webp, utf-6.webp, ProjectWorldwide.webp, Quevana.webp, U4Impact.webp",
+          "role": "content",
+          "note": "partner logos inside a slide (Micro-Internship)"
+        },
+        {
+          "src": "3063.webp, 3064.png ...",
+          "role": "content",
+          "note": "programme logos; some are glyph images"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "Slide 1 media is a video: author it as a poster image + link inside the slide (video block cannot nest).",
+        "Young Volunteer Experience stat text order '30 12 Students NGO's 16 Projects' needs pairing by container."
+      ]
+    ],
+    "videos": [
+      [
+        {
+          "teaserMp4": "https://ieu-brochures.ie.edu/2126188.mp4",
+          "poster": "https://ieu-brochures.ie.edu/2126188/cover.jpg",
+          "fullVideo": "https://www.youtube.com/watch?v=Ez9-Cnzub-g"
+        }
+      ]
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [media | content]. Media is an image, or a poster image + a teaser .mp4 link and/or a full video link (YouTube/mp4).",
+    "Content: H3 title, text/caption, stats paragraphs, and an optional logo-only paragraph."
+  ],
+  "reuseGuidance": "Self-contained carousel (no base carousel block in repo). Video slides use /scripts/video-embed.js.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

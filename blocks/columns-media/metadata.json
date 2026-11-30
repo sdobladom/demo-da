@@ -1,0 +1,59 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s01] Two fixed columns: [H2 'Table of contents' + photo] | [list of 11 chapter links]\n[spread s25] Row 1: [photo 170A1202.webp] | [links: Talent & Careers -> https://www.ie.edu/talent-careers/, Check out our blog -> https://drivinginnovation.ie.edu/, university@ie.edu -> mailto:university@ie.edu, recruit@ie.edu -> mailto:recruit@ie.edu]; Row 2: [social icon links (Facebook, X, LinkedIn, YouTube, TikTok, Podcast, Instagram) + '@goingtoieu' + disclaimer] | [CAMPUS IN SEGOVIA, Cardenal Zuniga 12, 40003 Segovia, Spain, tel:+34921412410 ; IE TOWER, Paseo de la Castellana 259E, 28046 Madrid, Spain, tel:+34915689600]",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "columns",
+      "rows": [
+        [
+          "heading + image (or image)",
+          "list of links / text"
+        ],
+        [
+          "(optional) social links + disclaimer",
+          "addresses + tel links"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "5.webp / 51.webp (CSS background-image)",
+          "role": "content"
+        }
+      ],
+      [
+        {
+          "src": "170A1202.webp",
+          "role": "content"
+        },
+        {
+          "src": "3377.png ... 3410.png",
+          "role": "content",
+          "note": "social icons (as linked icons) and glyph-image button labels; use :icon: or icon images"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "TOC links are viewer actions (data-clickactions goToDestination('...-N.xhtml') / data-releaseactions goToPage N), not <a>. Page N -> spread floor((N-1)/2). Convert to in-page anchors (#heading-id) of the target section's H2; anchors listed are the EDS auto-generated heading ids."
+      ],
+      [
+        "Button texts carry stray spaces from InDesign kerning ('C heck out our blog', 'T alent & C areers') - normalise.",
+        "Blog URL carries a long __hstc tracking query - strip it."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Two-column rows: heading + image on one side, a list of links or text on the other.",
+    "Table of contents: put in-page anchors (#heading-id) in a bulleted list; links scroll smoothly and fall back to a heading whose slug matches.",
+    "Contact/footer-like rows: social icon links + disclaimer | addresses with tel: links."
+  ],
+  "reuseGuidance": "Fork of columns; reuse for columns-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

@@ -1,0 +1,313 @@
+/* cards-profile: portrait grid from the flipbook testimonial spreads (13-17) */
+.cards-profile .cards-profile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 12px;
+}
+
+.cards-profile .cards-profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+/* portrait: 176 x 257 on the spreads, rounded, tint is baked into the image */
+.cards-profile .cards-profile-card-image {
+  width: 100%;
+  aspect-ratio: 176 / 257;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--ie-sky-tint);
+}
+
+.cards-profile .cards-profile-card-image picture,
+.cards-profile .cards-profile-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* name / degree / role, centred under the portrait */
+.cards-profile .cards-profile-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ie-navy);
+}
+
+.cards-profile .cards-profile-card-body p {
+  margin: 0;
+}
+
+.cards-profile .cards-profile-card-body .cards-profile-name,
+.cards-profile .cards-profile-card-body strong {
+  font-weight: 700;
+}
+
+.cards-profile .cards-profile-card-body .cards-profile-degree {
+  color: var(--ie-sky);
+}
+
+/* "+" toggle: 35px sky-outline circle straddling the portrait's top-right corner */
+.cards-profile .cards-profile-toggle {
+  position: absolute;
+  top: -10px;
+  right: -9px;
+  z-index: 1;
+  width: 35px;
+  height: 35px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ie-sky);
+  border-radius: 50%;
+  background-color: var(--ie-white);
+  color: var(--ie-sky);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cards-profile .cards-profile-toggle::before,
+.cards-profile .cards-profile-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1px;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%);
+}
+
+.cards-profile .cards-profile-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.cards-profile .cards-profile-toggle:hover,
+.cards-profile .cards-profile-toggle:focus-visible,
+.cards-profile .cards-profile-toggle[aria-expanded='true'] {
+  background-color: var(--ie-sky);
+  color: var(--ie-white);
+}
+
+.cards-profile .cards-profile-toggle:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: 2px;
+}
+
+/* quote dialog: source "Pop-up_quote" lightbox, 600 x 680, black 85% overlay */
+.cards-profile .cards-profile-quote {
+  width: min(600px, 100% - 48px);
+  max-width: none;
+  max-height: min(680px, 100dvh - 48px);
+  margin: auto;
+  padding: 60px 0 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--ie-navy);
+}
+
+.cards-profile .cards-profile-quote[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-profile .cards-profile-quote::backdrop {
+  background-color: rgb(0 0 0 / 85%);
+}
+
+.cards-profile .cards-profile-quote-close {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ie-navy);
+  color: var(--ie-white);
+  cursor: pointer;
+}
+
+.cards-profile .cards-profile-quote-close::before,
+.cards-profile .cards-profile-quote-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cards-profile .cards-profile-quote-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.cards-profile .cards-profile-quote-close:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: 2px;
+}
+
+.cards-profile .cards-profile-quote-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--content-gutter);
+  background-color: var(--ie-white);
+  text-align: start;
+}
+
+.cards-profile .cards-profile-quote-text p {
+  margin: 0;
+  font-family: berlingske-text, var(--serif-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ie-navy);
+}
+
+.cards-profile .cards-profile-quote-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.cards-profile .cards-profile-quote-cite {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 32px;
+  font-size: 14.56px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ie-navy);
+}
+
+.cards-profile .cards-profile-quote-cite p {
+  margin: 0;
+}
+
+.cards-profile .cards-profile-quote-cite .cards-profile-name {
+  font-weight: 700;
+}
+
+/* dark-blue sections (recruiter spread 13, sustainability spread 17) */
+.section.dark-blue .cards-profile .cards-profile-card-image {
+  background-color: var(--ie-sky);
+}
+
+.section.dark-blue .cards-profile .cards-profile-card-body {
+  gap: 0;
+  font-size: 13.45px;
+  color: var(--ie-white);
+}
+
+.section.dark-blue .cards-profile .cards-profile-card-body .cards-profile-name {
+  font-weight: 400;
+  color: var(--ie-sky);
+}
+
+.section.dark-blue .cards-profile .cards-profile-card-body .cards-profile-degree {
+  font-size: 15.79px;
+  font-weight: 700;
+  color: var(--ie-white);
+}
+
+.section.dark-blue .cards-profile .cards-profile-toggle {
+  background-color: var(--ie-blue);
+}
+
+.section.dark-blue .cards-profile .cards-profile-toggle:hover,
+.section.dark-blue .cards-profile .cards-profile-toggle:focus-visible,
+.section.dark-blue .cards-profile .cards-profile-toggle[aria-expanded='true'] {
+  background-color: var(--ie-sky);
+  color: var(--ie-blue);
+}
+
+/* a lone profile (spread 17 founder card): near-square portrait, left-aligned larger text */
+.cards-profile:has(.cards-profile-card:only-child) .cards-profile-list {
+  grid-template-columns: minmax(0, 162px);
+}
+
+.cards-profile .cards-profile-card:only-child .cards-profile-card-image {
+  aspect-ratio: 162 / 168;
+}
+
+.cards-profile .cards-profile-card:only-child {
+  gap: 13px;
+}
+
+.cards-profile .cards-profile-card:only-child .cards-profile-card-body {
+  gap: 5px;
+  width: max-content;
+  max-width: min(100vw - 2 * var(--content-gutter), 240px);
+  text-align: start;
+  font-size: 14.63px;
+}
+
+.section.dark-blue .cards-profile .cards-profile-card:only-child .cards-profile-card-body .cards-profile-name {
+  font-weight: 700;
+  color: var(--ie-white);
+}
+
+.section.dark-blue .cards-profile .cards-profile-card:only-child .cards-profile-card-body .cards-profile-degree {
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  color: var(--ie-sky);
+}
+
+@media (width >= 600px) {
+  .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  /* 3 columns in a split column (~585px), 6 across a full-width spread */
+  .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  }
+
+  .cards-profile .cards-profile-card-body {
+    font-size: 11.7px;
+    line-height: 14px;
+  }
+
+  .section.dark-blue .cards-profile .cards-profile-card-body {
+    font-size: 13.45px;
+    line-height: 16.1px;
+  }
+
+  .section.dark-blue .cards-profile .cards-profile-card-body .cards-profile-degree {
+    line-height: 19px;
+  }
+
+  .cards-profile .cards-profile-card:only-child .cards-profile-card-body {
+    font-size: 14.63px;
+    line-height: 17.5px;
+  }
+
+  .cards-profile .cards-profile-quote-panel {
+    padding: 40px 38px;
+  }
+
+  .cards-profile .cards-profile-quote-text p {
+    font-size: 29px;
+    line-height: 36.4px;
+  }
+}

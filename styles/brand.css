@@ -1,0 +1,86 @@
+/*
+ * Brand tokens — IE University Undergraduates Career Report 2024
+ * Source: https://ieu-brochures.ie.edu/.career-report-2024 (InDesign flipbook, idGeneratedStyles.css)
+ * Sizes are the on-screen sizes of the 1440px flipbook view (InDesign px x 0.05 x 0.585).
+ */
+:root {
+  /* IE palette */
+  --ie-blue: #0032a0;
+  --ie-navy: #006;
+  --ie-sky: #46beff;
+  --ie-sky-pale: #a3deff;
+  --ie-sky-tint: #d5ecff;
+  --ie-white: #fff;
+  --ie-grey: #434445;
+  --ie-peach: #ffbd98;
+  --ie-orange: #ff7b31;
+  --ie-yellow: #fbca1e;
+  --ie-butter: #fde391;
+  --ie-green: #bcd295;
+  --ie-olive: #7aa52b;
+  --ie-rose: #e2898c;
+
+  /* semantic colors */
+  --background-color: var(--ie-white);
+  --light-color: var(--ie-sky-tint);
+  --dark-color: var(--ie-blue);
+  --text-color: var(--ie-blue);
+  --text-muted-color: var(--ie-grey);
+  --heading-color: var(--ie-sky);
+  --link-color: var(--ie-sky);
+  --link-hover-color: var(--ie-blue);
+
+  /* fonts */
+  --body-font-family: gotham, gotham-fallback, montserrat, arial, sans-serif;
+  --heading-font-family: gotham, gotham-fallback, montserrat, arial, sans-serif;
+  --serif-font-family: berlingske-serif, berlingske-serif-fallback, georgia, serif;
+
+  /* body sizes (mobile) */
+  --body-font-size-l: 20px;
+  --body-font-size-m: 17px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 13px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 40px;
+  --heading-font-size-xl: 40px;
+  --heading-font-size-l: 26px;
+  --heading-font-size-m: 21px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* stats */
+  --stat-font-size-xl: 88px;
+  --stat-font-size-l: 64px;
+  --stat-font-size-m: 44px;
+
+  /* spacing */
+  --section-padding: 56px;
+  --content-max-width: 1200px;
+  --content-gutter: 24px;
+  --radius-m: 16px;
+  --radius-pill: 999px;
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --body-font-size-l: 25px;
+    --body-font-size-m: 18px;
+    --body-font-size-s: 15px;
+    --body-font-size-xs: 13px;
+    --heading-font-size-xxl: 56px;
+    --heading-font-size-xl: 64px;
+    --heading-font-size-l: 34px;
+    --heading-font-size-m: 25px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 18px;
+    --stat-font-size-xl: 176px;
+    --stat-font-size-l: 96px;
+    --stat-font-size-m: 64px;
+    --section-padding: 88px;
+    --content-gutter: 32px;
+  }
+}

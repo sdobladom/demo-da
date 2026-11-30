@@ -1,0 +1,247 @@
+/*
+ * cards-stats — big-number stats (Gotham Bold numbers, IE palette).
+ * Layout classes are set by cards-stats.js: single | grid | dense | ranked.
+ * Numbers scale with the card width (container query units) so long values
+ * (+2,000, 13,296) never overflow narrow columns (.section.split, mobile).
+ */
+.cards-stats {
+  --cards-stats-value-color: var(--ie-sky);
+  --cards-stats-label-color: var(--text-muted-color);
+  --cards-stats-eyebrow-color: var(--ie-sky);
+  --cards-stats-title-color: var(--text-color);
+  --cards-stats-rule-color: var(--ie-sky);
+  --cards-stats-value-max: var(--stat-font-size-xl);
+  --cards-stats-value-fit: 100cqi;
+
+  container: cards-stats / inline-size;
+}
+
+.cards-stats ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 56px 48px;
+}
+
+.cards-stats .cards-stats-card {
+  flex: 1 1 100%;
+  min-width: 0;
+  container-type: inline-size;
+  text-align: center;
+}
+
+.cards-stats .cards-stats-card-body p {
+  margin: 0;
+}
+
+.cards-stats .cards-stats-value {
+  margin: 0;
+  color: var(--cards-stats-value-color);
+  font-family: var(--heading-font-family);
+  font-size: min(var(--cards-stats-value-max), calc(var(--cards-stats-value-fit) / (var(--cards-stats-chars, 4) * 0.75)));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cards-stats .cards-stats-prefix {
+  font-weight: 300;
+}
+
+.cards-stats .cards-stats-label {
+  color: var(--cards-stats-label-color);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.cards-stats .cards-stats-card-body .cards-stats-label {
+  margin-top: 12px;
+}
+
+.cards-stats .cards-stats-eyebrow {
+  color: var(--cards-stats-eyebrow-color);
+  font-size: var(--heading-font-size-s);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.cards-stats .cards-stats-title {
+  color: var(--cards-stats-title-color);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cards-stats .cards-stats-card-body .cards-stats-title {
+  margin-top: 12px;
+}
+
+.cards-stats .cards-stats-title strong {
+  font-weight: inherit;
+}
+
+/* dark-blue sections: white labels, palette accents for the grid layout */
+.section.dark-blue .cards-stats {
+  --cards-stats-label-color: var(--ie-white);
+  --cards-stats-title-color: var(--ie-white);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid .cards-stats-card-accent-1 {
+  --cards-stats-value-color: var(--ie-sky-pale);
+  --cards-stats-label-color: var(--ie-sky-pale);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid .cards-stats-card-accent-2 {
+  --cards-stats-value-color: var(--ie-green);
+  --cards-stats-label-color: var(--ie-green);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid .cards-stats-card-accent-3 {
+  --cards-stats-value-color: var(--ie-peach);
+  --cards-stats-label-color: var(--ie-peach);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid .cards-stats-card-accent-4 {
+  --cards-stats-value-color: var(--ie-rose);
+  --cards-stats-label-color: var(--ie-rose);
+}
+
+/* grid: up to three numbers per row, orphans centred */
+@container cards-stats (width >= 700px) {
+  .cards-stats.cards-stats-grid .cards-stats-card {
+    flex: 0 1 calc((100% - 96px) / 3);
+  }
+}
+
+/* single: one huge number (95%) with a muted label, left aligned */
+.cards-stats.cards-stats-single {
+  --cards-stats-value-max: 232px;
+}
+
+.cards-stats.cards-stats-single ul {
+  justify-content: flex-start;
+}
+
+.cards-stats.cards-stats-single .cards-stats-card {
+  text-align: start;
+}
+
+.cards-stats.cards-stats-single .cards-stats-label {
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+/* dense: many small numbers over a sky rule (Our 2024 stats) */
+.cards-stats.cards-stats-dense {
+  --cards-stats-value-max: var(--stat-font-size-m);
+  --cards-stats-label-color: var(--text-color);
+}
+
+.section.dark-blue .cards-stats.cards-stats-dense {
+  --cards-stats-label-color: var(--ie-white);
+}
+
+.cards-stats.cards-stats-dense ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 32px;
+}
+
+.cards-stats.cards-stats-dense .cards-stats-card {
+  text-align: start;
+}
+
+.cards-stats.cards-stats-dense .cards-stats-value {
+  padding: 0 0 4px 12px;
+  border-bottom: 2px solid var(--cards-stats-rule-color);
+}
+
+.cards-stats.cards-stats-dense .cards-stats-card-body .cards-stats-label {
+  margin-top: 16px;
+  padding-inline-start: 12px;
+  font-size: var(--body-font-size-s);
+  text-wrap: pretty;
+}
+
+@container cards-stats (width >= 400px) {
+  .cards-stats.cards-stats-dense ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container cards-stats (width >= 700px) {
+  .cards-stats.cards-stats-dense ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container cards-stats (width >= 1000px) {
+  .cards-stats.cards-stats-dense ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ranked: eyebrow + title, label bottom-left and number bottom-right over a rule */
+.cards-stats.cards-stats-ranked {
+  --cards-stats-value-fit: 70cqi;
+}
+
+.cards-stats.cards-stats-ranked ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px 152px;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card {
+  text-align: start;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: row dense;
+  align-items: end;
+  column-gap: 16px;
+  height: 100%;
+  border-bottom: 2px solid var(--cards-stats-rule-color);
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body > :is(.cards-stats-eyebrow, .cards-stats-title),
+.cards-stats.cards-stats-ranked .cards-stats-card-body > .prosemirror-editor:has(.cards-stats-eyebrow, .cards-stats-title) {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body > .cards-stats-value,
+.cards-stats.cards-stats-ranked .cards-stats-card-body > .prosemirror-editor:has(.cards-stats-value) {
+  grid-column: 2;
+  margin-top: 32px;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body > .cards-stats-label,
+.cards-stats.cards-stats-ranked .cards-stats-card-body > .prosemirror-editor:has(.cards-stats-label) {
+  grid-column: 1;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body .cards-stats-value {
+  margin-bottom: -0.04em;
+}
+
+.cards-stats.cards-stats-ranked .cards-stats-card-body .cards-stats-label {
+  margin: 0 0 8px;
+  color: var(--cards-stats-eyebrow-color);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+}
+
+@container cards-stats (width >= 600px) {
+  .cards-stats.cards-stats-ranked ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: min(152px, 10cqi);
+  }
+}

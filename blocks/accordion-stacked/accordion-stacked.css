@@ -1,0 +1,196 @@
+/*
+ * accordion-stacked: stacked rounded panels, one open at a time.
+ * Default look (spreads 18/19): open panel in sky with IE-blue text, closed
+ * items are outlined sky tabs on the dark-blue section.
+ * .stats look (spread 24, set by JS when every panel is "<strong>N</strong> label"):
+ * pastel panels per item with a big number per stat.
+ */
+.accordion-stacked {
+  --accordion-stacked-radius: 30px;
+  --accordion-stacked-inline: 24px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-stacked .accordion-stacked-item {
+  position: relative;
+  border: 1.5px solid var(--ie-sky);
+  border-radius: var(--accordion-stacked-radius) var(--accordion-stacked-radius) 0 0;
+  background-color: var(--ie-blue);
+  color: var(--ie-sky);
+}
+
+/* each item tucks under the rounded top of the next one */
+.accordion-stacked .accordion-stacked-item:not(:last-child) {
+  padding-bottom: var(--accordion-stacked-radius);
+}
+
+.accordion-stacked .accordion-stacked-item + .accordion-stacked-item {
+  margin-top: calc(-1 * var(--accordion-stacked-radius));
+}
+
+.accordion-stacked .accordion-stacked-item:last-child {
+  border-radius: var(--accordion-stacked-radius);
+}
+
+.accordion-stacked .accordion-stacked-item[open] {
+  background-color: var(--ie-sky);
+  color: var(--ie-blue);
+}
+
+/* title bar */
+.accordion-stacked .accordion-stacked-item-label {
+  display: block;
+  padding: 22px var(--accordion-stacked-inline) 18px;
+  color: inherit;
+  font-family: var(--heading-font-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-stacked .accordion-stacked-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+  padding-bottom: 14px;
+  cursor: default;
+}
+
+.accordion-stacked .accordion-stacked-item-label :is(p, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* open panel */
+.accordion-stacked .accordion-stacked-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 var(--accordion-stacked-inline) 40px;
+}
+
+.accordion-stacked .accordion-stacked-item-body p {
+  margin: 0;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.accordion-stacked .accordion-stacked-item-body .button-wrapper {
+  margin-top: 12px;
+}
+
+main .accordion-stacked .accordion-stacked-item-body a.button:any-link {
+  border-color: currentcolor;
+  color: inherit;
+}
+
+main .accordion-stacked .accordion-stacked-item-body a.button:hover,
+main .accordion-stacked .accordion-stacked-item-body a.button:focus-visible {
+  border-color: var(--ie-blue);
+  background-color: var(--ie-blue);
+  color: var(--ie-sky);
+}
+
+/* stats look: pastel panels, colour per item */
+.accordion-stacked.stats .accordion-stacked-item {
+  --accordion-stacked-bg: #c7eafe;
+  --accordion-stacked-fg: var(--ie-sky);
+
+  border-color: var(--accordion-stacked-bg);
+  background-color: var(--accordion-stacked-bg);
+  color: var(--accordion-stacked-fg);
+}
+
+.accordion-stacked.stats .accordion-stacked-item:nth-child(4n + 2) {
+  --accordion-stacked-bg: var(--ie-green);
+  --accordion-stacked-fg: var(--ie-olive);
+}
+
+.accordion-stacked.stats .accordion-stacked-item:nth-child(4n + 3) {
+  --accordion-stacked-bg: #feeeb6;
+  --accordion-stacked-fg: var(--ie-yellow);
+}
+
+.accordion-stacked.stats .accordion-stacked-item:nth-child(4n) {
+  --accordion-stacked-bg: var(--ie-peach);
+  --accordion-stacked-fg: var(--ie-orange);
+}
+
+/* stat panel: equal columns with a divider, big number over its label */
+.accordion-stacked .accordion-stacked-item-body-stats {
+  flex-direction: row;
+  gap: 0;
+  margin: 0 var(--accordion-stacked-inline);
+  padding: 2px 0 28px;
+  overflow: hidden;
+}
+
+.accordion-stacked .accordion-stacked-item-body-stats > * {
+  flex: 1 1 0;
+  min-width: 0;
+  box-shadow: -1px 0 0 currentcolor;
+}
+
+.accordion-stacked .accordion-stacked-item-body-stats p {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.accordion-stacked .accordion-stacked-item-body-stats strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (width >= 900px) {
+  .accordion-stacked {
+    --accordion-stacked-inline: 40px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-label {
+    padding: 29px var(--accordion-stacked-inline) 20px;
+    font-size: 27px;
+  }
+
+  .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding-bottom: 17px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body {
+    padding-bottom: 56px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body p {
+    font-size: 20.5px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body .button-wrapper {
+    margin-top: 17px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body-stats {
+    padding: 2px 0 35px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body-stats p {
+    font-size: 16px;
+  }
+
+  .accordion-stacked .accordion-stacked-item-body-stats strong {
+    margin-bottom: 8px;
+    font-size: 97px;
+  }
+}

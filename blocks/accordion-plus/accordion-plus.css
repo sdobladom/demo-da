@@ -1,0 +1,341 @@
+/* accordion-plus: shared item, marker and panel styles */
+.accordion-plus .accordion-plus-item-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-plus .accordion-plus-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-plus .accordion-plus-item-label:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: 4px;
+}
+
+.accordion-plus .accordion-plus-item-title p {
+  margin: 0;
+}
+
+/* round sky outline "+" that turns into "x" when open */
+.accordion-plus .accordion-plus-item-marker {
+  position: relative;
+  flex: 0 0 36px;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ie-sky);
+  border-radius: 50%;
+  color: var(--ie-sky);
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+}
+
+.accordion-plus .accordion-plus-item-marker::before,
+.accordion-plus .accordion-plus-item-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17px;
+  height: 1px;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%);
+}
+
+.accordion-plus .accordion-plus-item-marker::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* panel */
+.accordion-plus .accordion-plus-item-body {
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--ie-white);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.accordion-plus .accordion-plus-item-body p {
+  margin: 0 0 20px;
+}
+
+.accordion-plus .accordion-plus-item-body h4 {
+  margin: 32px 0 12px;
+  color: var(--ie-sky);
+  font-family: var(--serif-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.accordion-plus .accordion-plus-item-body ul {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.accordion-plus .accordion-plus-item-body li {
+  padding-left: 0.9em;
+}
+
+.accordion-plus .accordion-plus-item-body li::before {
+  content: '\2022';
+  display: inline-block;
+  width: 0.9em;
+  margin-left: -0.9em;
+}
+
+.accordion-plus .accordion-plus-item-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* panel photo (first image) */
+.accordion-plus .accordion-plus-item-body .accordion-plus-item-photo img {
+  width: 100%;
+  border-radius: var(--radius-m);
+  object-fit: cover;
+}
+
+/* recruiter logos sit on white, as on the source pop-up card */
+.accordion-plus .accordion-plus-item-body .accordion-plus-item-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border-radius: var(--radius-m);
+  background-color: var(--ie-white);
+}
+
+.accordion-plus .accordion-plus-item-body .accordion-plus-item-logos img {
+  width: auto;
+  max-height: 40px;
+}
+
+/* footnotes */
+.accordion-plus .accordion-plus-item-body p:has(> em:only-child) {
+  color: var(--ie-sky);
+  font-size: var(--body-font-size-xs);
+}
+
+.accordion-plus .accordion-plus-item-body p > em:only-child {
+  font-style: normal;
+}
+
+/* long lists (e.g. 55 countries) flow in columns */
+.accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns {
+  columns: 2;
+  column-gap: 24px;
+  font-size: var(--body-font-size-s);
+  line-height: 1.35;
+}
+
+.accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns li {
+  padding-left: 0;
+  break-inside: avoid;
+}
+
+.accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns li::before {
+  content: none;
+}
+
+/* ---------- boxed look: outlined rounded boxes, Gotham Bold white titles ---------- */
+.accordion-plus.accordion-plus-boxed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.accordion-plus.accordion-plus-boxed .accordion-plus-item {
+  box-sizing: border-box;
+  min-height: 112px;
+  border: 1.5px solid var(--ie-sky);
+  border-radius: var(--radius-m);
+}
+
+.accordion-plus.accordion-plus-boxed .accordion-plus-item-label {
+  align-items: flex-start;
+  padding: 24px 20px 24px 24px;
+}
+
+.accordion-plus.accordion-plus-boxed .accordion-plus-item-title {
+  color: var(--ie-white);
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.accordion-plus.accordion-plus-boxed .accordion-plus-item-title .accordion-plus-item-subtitle {
+  margin-top: 12px;
+  color: var(--ie-sky);
+}
+
+.accordion-plus.accordion-plus-boxed .accordion-plus-item-body {
+  padding: 0 24px 28px;
+}
+
+/* ---------- rules look: serif sky titles between thin sky rules ---------- */
+.accordion-plus.accordion-plus-rules .accordion-plus-item {
+  border-bottom: 1px solid var(--ie-sky);
+}
+
+.accordion-plus.accordion-plus-rules .accordion-plus-item:first-child {
+  border-top: 1px solid var(--ie-sky);
+}
+
+.accordion-plus.accordion-plus-rules .accordion-plus-column + .accordion-plus-column .accordion-plus-item:first-child {
+  border-top: 0;
+}
+
+.accordion-plus.accordion-plus-rules .accordion-plus-item-label {
+  align-items: flex-end;
+  padding: 22px 4px 22px 16px;
+}
+
+.accordion-plus.accordion-plus-rules .accordion-plus-item-title {
+  color: var(--ie-sky);
+  font-family: var(--serif-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.accordion-plus.accordion-plus-rules .accordion-plus-item-body {
+  padding: 0 4px 24px 16px;
+}
+
+/* ---------- pill look: a single "See full list" pill that expands in place ---------- */
+.accordion-plus.accordion-plus-pill .accordion-plus-item-label {
+  display: inline-flex;
+  gap: 0.6em;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1.5px solid var(--ie-sky);
+  border-radius: var(--radius-pill);
+  padding: 0.55em 1.1em;
+  color: var(--ie-sky);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item-label:hover {
+  background-color: var(--ie-sky);
+  color: var(--ie-blue);
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item-marker {
+  flex: none;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: none;
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item-marker::before {
+  content: '\2192';
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: 1.2em;
+  line-height: 1;
+  transform: none;
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item-marker::after {
+  content: none;
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item[open]:not(.is-closing) .accordion-plus-item-marker {
+  transform: rotate(90deg);
+}
+
+.accordion-plus.accordion-plus-pill .accordion-plus-item-body {
+  padding-top: 24px;
+}
+
+.accordion-plus:not(.accordion-plus-pill) .accordion-plus-item .accordion-plus-item-label:hover .accordion-plus-item-marker {
+  background-color: rgb(70 190 255 / 15%);
+}
+
+.accordion-plus:not(.accordion-plus-pill) .accordion-plus-item[open]:not(.is-closing) .accordion-plus-item-marker {
+  transform: rotate(45deg);
+}
+
+@media (width >= 600px) {
+  .accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns {
+    columns: 3;
+    column-gap: 48px;
+  }
+}
+
+@media (width >= 900px) {
+  .accordion-plus .accordion-plus-item-body h4 {
+    font-size: 28px;
+  }
+
+  .accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns {
+    columns: 4;
+    font-size: var(--body-font-size-m);
+  }
+
+  .accordion-plus.accordion-plus-boxed .accordion-plus-item {
+    min-height: 160px;
+  }
+
+  /* rules: two independent columns, 398px wide with a 200px gutter at 1440px */
+  .accordion-plus.accordion-plus-rules:has(.accordion-plus-column) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 min(200px, 16vw);
+    align-items: start;
+    max-width: 996px;
+    margin-inline: auto;
+  }
+
+  .accordion-plus.accordion-plus-rules .accordion-plus-column + .accordion-plus-column .accordion-plus-item:first-child {
+    border-top: 1px solid var(--ie-sky);
+  }
+
+  .accordion-plus.accordion-plus-rules .accordion-plus-item-label {
+    padding: 30px 7px 30px 25px;
+  }
+
+  .accordion-plus.accordion-plus-rules .accordion-plus-item-body {
+    padding: 0 7px 30px 25px;
+  }
+
+  .accordion-plus.accordion-plus-boxed .accordion-plus-item-label {
+    padding: 24px 27px 24px 29px;
+  }
+
+  .accordion-plus.accordion-plus-boxed .accordion-plus-item-title {
+    font-size: 23px;
+  }
+
+  .accordion-plus.accordion-plus-boxed .accordion-plus-item-body {
+    padding: 0 29px 30px;
+  }
+}

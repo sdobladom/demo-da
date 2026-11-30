@@ -1,0 +1,44 @@
+{
+  "variantName": "cards-bar-chart",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s07] Bar chart: 19% Finance; 18% Consulting; 16% Technology; 15% Diversified Industries*; 13% Consumer, Luxury & Retail; 11% Global Impact**; 5% Architecture / Design / Urbanism / Real Estate; 3% Legal Sector***\n[spread s09] Bar chart: 24% Finance Roles; 16% Marketing and Comms; 15% Business Devt and Sales; 13% Consulting and Strategy; 9% Tech Roles; 7% Others; 5% Global Impact; 4% Operations Roles; 3% Architecture and Design; 2% Human Resources Roles; 2% Legal Roles\n[spread s24] Bars: 88% of students said the YCP had a positive impact on how they approached their career path; 81% of participants gained experience in the same sector as their YCP placement; 80% of YCP participants received full-time offers in the same sector; 60% received offers from top companies before graduating; 25% received post graduation offer from YCP company; 25% of YCP interns are now doing a master's degree",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "cards",
+      "model": "cards (no images): 1 cell per row",
+      "rows": [
+        [
+          "<p>19%</p><p>Finance</p>"
+        ]
+      ],
+      "note": "bar length/height computed in JS/CSS from the % value; vertical when full-width, horizontal in split sections"
+    },
+    "images": [
+      [
+        {
+          "src": "1329.png ... 1358.png",
+          "role": "decorative",
+          "note": "the bars are images; rebuild in CSS from the % value"
+        }
+      ],
+      [
+        {
+          "src": "3249.png ... 3333.png",
+          "role": "decorative",
+          "note": "bar images; rebuild in CSS"
+        }
+      ]
+    ],
+    "flags": [],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "One cell per row: the percentage (e.g. 19%) in its own paragraph followed by the label.",
+    "Each bar is sized from its % value relative to the largest value in the block; bars are vertical when the block is wide and horizontal in narrow (split) sections or on mobile."
+  ],
+  "reuseGuidance": "Fork of cards; reuse for cards-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

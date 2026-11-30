@@ -1,0 +1,51 @@
+{
+  "variantName": "video-poster",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s02] Video: poster https://ieu-brochures.ie.edu/2457578/cover.jpg, inline teaser mp4 https://ieu-brochures.ie.edu/2457578.mp4 (label Clip_TC24_general.mp4); play overlay (_idContainer097) opens YouTube popup https://www.youtube.com/embed/j8m42KKSjTQ\n[spread s12] Video: poster https://ieu-brochures.ie.edu/2429963/cover.jpg, teaser mp4 https://ieu-brochures.ie.edu/2429963.mp4 (Clip_Companies&IE.mp4); play overlay opens hosted MOVIE 187923/2429964.mp4 (ie_careers_forum_2024) + caption 'Top employers meet top talent at IE University's Career Forum.'\n[spread s18] Video: poster https://ieu-brochures.ie.edu/2427288/cover.jpg, teaser mp4 https://ieu-brochures.ie.edu/2427288.mp4 (Clip_Sustainability_2.mp4), play opens YouTube https://www.youtube.com/embed/wseI0FbW6Ws",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "video",
+      "rows": [
+        [
+          "poster image + link to full video (YouTube or mp4)"
+        ]
+      ],
+      "note": "teaser mp4 loop optional"
+    },
+    "images": [],
+    "flags": [],
+    "videos": [
+      [
+        {
+          "teaserMp4": "https://ieu-brochures.ie.edu/2457578.mp4",
+          "poster": "https://ieu-brochures.ie.edu/2457578/cover.jpg",
+          "fullVideo": "https://www.youtube.com/watch?v=j8m42KKSjTQ"
+        }
+      ],
+      [
+        {
+          "teaserMp4": "https://ieu-brochures.ie.edu/2429963.mp4",
+          "poster": "https://ieu-brochures.ie.edu/2429963/cover.jpg",
+          "fullVideo": "https://ieu-brochures.ie.edu/2429964.mp4 (relUrl 187923/2429964.mp4 - verify absolute URL)"
+        }
+      ],
+      [
+        {
+          "teaserMp4": "https://ieu-brochures.ie.edu/2427288.mp4",
+          "poster": "https://ieu-brochures.ie.edu/2427288/cover.jpg",
+          "fullVideo": "https://www.youtube.com/watch?v=wseI0FbW6Ws"
+        }
+      ]
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "One cell: poster image, a link to the teaser .mp4 (plays muted, looped, inline when in view), and optionally a link to the full video (YouTube, Vimeo or a second .mp4).",
+    "The play button opens the full video, or the teaser with sound and controls when no full video is given.",
+    "Any other text in the block is rendered as a caption."
+  ],
+  "reuseGuidance": "Uses /scripts/video-embed.js (shared with carousel-media) for teaser/embed handling.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

@@ -1,0 +1,167 @@
+/* carousel-quote: entrepreneur testimonials (spread 19). Sizes from the 1440px flipbook view. */
+.carousel-quote {
+  --cq-hang: 15px;
+
+  position: relative;
+  color: var(--ie-white);
+}
+
+.carousel-quote .carousel-quote-slides-container {
+  position: relative;
+}
+
+/* the slides strip extends left by --cq-hang so the opening quote mark can hang outside the column */
+.carousel-quote .carousel-quote-slides {
+  position: relative;
+  display: flex;
+  margin: 0 0 0 calc(-1 * var(--cq-hang));
+  padding: 0;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+  scrollbar-width: none;
+}
+
+.carousel-quote .carousel-quote-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-quote .carousel-quote-slide {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  width: 100%;
+  padding-left: var(--cq-hang);
+  scroll-snap-align: start;
+}
+
+.carousel-quote .carousel-quote-slide-content {
+  display: contents;
+}
+
+/* portrait: the source images carry their own rounded corners */
+.carousel-quote .carousel-quote-slide-image {
+  flex: 0 0 auto;
+  order: 1;
+  width: 162px;
+  margin: 17px 0 10px;
+  aspect-ratio: 162 / 168;
+}
+
+.carousel-quote .carousel-quote-slide-image picture,
+.carousel-quote .carousel-quote-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* quotation: Berlingske Serif DemiBold, white, opening quote mark hangs */
+.carousel-quote .carousel-quote-quotation {
+  order: 0;
+  margin: 0;
+  padding: 0;
+  font-family: var(--serif-font-family);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--ie-white);
+  text-indent: calc(-1 * var(--cq-hang));
+}
+
+.carousel-quote .carousel-quote-quotation p {
+  margin: 0;
+}
+
+/* attribution: name and role Gotham Bold white, degree Gotham Medium sky */
+.carousel-quote .carousel-quote-attribution {
+  order: 2;
+  font-size: var(--body-font-size-s);
+  line-height: 18px;
+  color: var(--ie-white);
+}
+
+.carousel-quote .carousel-quote-attribution p {
+  margin: 0 0 4px;
+  font-weight: 500;
+  color: var(--ie-sky);
+}
+
+.carousel-quote .carousel-quote-attribution p.carousel-quote-name {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--ie-white);
+}
+
+.carousel-quote .carousel-quote-attribution p:last-child:not(.carousel-quote-name) {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--ie-white);
+}
+
+/* controls: sky outlined round arrows around an "n of N" counter */
+.carousel-quote .carousel-quote-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.carousel-quote .carousel-quote-counter {
+  font-size: var(--body-font-size-s);
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--ie-white);
+}
+
+.carousel-quote .carousel-quote-controls button {
+  position: relative;
+  flex: 0 0 auto;
+  width: 35px;
+  height: 35px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ie-sky);
+  border-radius: 50%;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 17' fill='none' stroke='%2346beff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 8.5H1M8.5 1 1 8.5 8.5 16'/%3E%3C/svg%3E") center / 18px 17px no-repeat;
+  cursor: pointer;
+}
+
+.carousel-quote .carousel-quote-controls .slide-next {
+  transform: scaleX(-1);
+}
+
+.carousel-quote .carousel-quote-controls button:hover,
+.carousel-quote .carousel-quote-controls button:focus-visible {
+  background-color: rgb(70 190 255 / 20%);
+}
+
+.carousel-quote .carousel-quote-controls button:focus-visible {
+  outline: 2px solid var(--ie-white);
+  outline-offset: 2px;
+}
+
+@media (width >= 900px) {
+  .carousel-quote {
+    --cq-hang: 24px;
+  }
+
+  .carousel-quote .carousel-quote-quotation {
+    font-size: 49px;
+    line-height: 50px;
+  }
+
+  .carousel-quote .carousel-quote-attribution {
+    max-width: 300px;
+  }
+
+  /* counter sits at the bottom right, centred on the last attribution line */
+  .carousel-quote .carousel-quote-controls {
+    position: absolute;
+    right: 0;
+    bottom: -8.5px;
+    margin: 0;
+  }
+}

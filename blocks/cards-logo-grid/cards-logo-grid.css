@@ -1,0 +1,104 @@
+/*
+ * Cards logo grid: regular grid of equal tiles, one logo centred and contained per tile.
+ * Source: spread 6 (6 columns, grey logos on white) and spread 17 (4 columns, white logos on IE blue).
+ * Column count follows the block's own width, so the grid fits full-width and split sections alike.
+ */
+.cards-logo-grid {
+  container: cards-logo-grid / inline-size;
+
+  --logo-columns: 3;
+  --logo-color: var(--ie-grey);
+}
+
+.section.dark-blue .cards-logo-grid {
+  --logo-color: var(--ie-white);
+}
+
+.cards-logo-grid > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--logo-columns), minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+@container cards-logo-grid (width >= 480px) {
+  .cards-logo-grid > ul {
+    --logo-columns: 4;
+  }
+}
+
+@container cards-logo-grid (width >= 960px) {
+  .cards-logo-grid > ul {
+    --logo-columns: 6;
+  }
+}
+
+/* tile */
+.cards-logo-grid .cards-logo-grid-item {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  min-width: 0;
+  padding: 8px 4px;
+  color: var(--logo-color);
+  text-align: center;
+
+  /* logo scale: ~38% of the tile width, logos with any aspect ratio get a similar visual area */
+  --logo-size: 38cqi;
+}
+
+/* image logos */
+.cards-logo-grid .cards-logo-grid-logo,
+.cards-logo-grid .cards-logo-grid-logo a,
+.cards-logo-grid .cards-logo-grid-logo picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-logo-grid .cards-logo-grid-logo img {
+  display: block;
+  width: min(100%, calc(var(--logo-size) * sqrt(var(--logo-ratio, 3))));
+  max-width: 100%;
+  height: auto;
+  max-height: min(100%, calc(var(--logo-size) * 1.15));
+  object-fit: contain;
+}
+
+/* text logos (company name only, no image) */
+.cards-logo-grid .cards-logo-grid-text a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards-logo-grid .cards-logo-grid-name {
+  display: block;
+  max-width: 100%;
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* single short word: bold wordmark (CBRE, Deloitte, Google, Sandoz) */
+.cards-logo-grid .cards-logo-grid-wordmark .cards-logo-grid-name {
+  /* shorter names set larger so every wordmark fills a similar width */
+  font-size: clamp(13px, calc(100cqi / (var(--name-length, 8) * 0.62 + 2.4)), 34px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* longer names: spaced capitals lockup (Bank of America, Eversheds Sutherland, Bain & Company) */
+.cards-logo-grid .cards-logo-grid-lockup .cards-logo-grid-name {
+  max-width: 90%;
+  font-size: clamp(9px, 7cqi, 14px);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

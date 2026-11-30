@@ -1,0 +1,51 @@
+{
+  "variantName": "accordion-stacked",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s18] 5 stacked panels: Immersive Experience (Take a look -> https://www.youtube.com/watch?v=PAtCYhvGFhc), IE Sustainability Lab (-> ieulabs.ie.edu/ie-labs/sustainability-lab/), IE Sustainability Week (-> https://youtu.be/hYDYQU5ku3s), Careers in Sustainability Day (-> ieconnects.ie.edu/talentcareers/rsvp_boot?id=300370239), IE Sustainability Townhall (-> ieconnects.ie.edu/sustainabilityoffice/sustainabilitytownhall/); each panel paragraph + 'Take a look' link\n[spread s19] 4 stacked panels: Venture Labs (-> ieconnects.ie.edu/venturelab/...), Start-up Labs (-> ieulabs.ie.edu/ie-labs/start-up-lab/), IE Entrepreneurship Club (-> ieconnects.ie.edu/ieentrepreneurship/home/), IE Startup Experience (-> ieconnects.ie.edu/iestartupexperience/home/); each paragraph + 'Take a look'\n[spread s24] 4 year panels: 2023-2024 (390 Students, 36 Companies); 2022-2023 (367 Students, 24 Companies); 2021-2022 (348 Students, 22 Companies); 2020-2021 (123 Students, 19 Companies)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "accordion",
+      "rows": [
+        [
+          "title",
+          "panel: paragraph/stats + 'Take a look' link"
+        ]
+      ],
+      "note": "first item open by default, one open at a time"
+    },
+    "images": [
+      [
+        {
+          "src": "2586.webp ... 2615.webp",
+          "role": "decorative",
+          "note": "panel shapes"
+        }
+      ],
+      [
+        {
+          "src": "3133.webp ... 3238.webp",
+          "role": "decorative",
+          "note": "panel shapes"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "Every panel state is rendered in the DOM; dedupe by title. Keep the utm query strings or strip them per project policy."
+      ],
+      [
+        "Each state renders all 4 panels with placeholder values (390/50); take the values from the open panel of each state: 390/36, 367/24, 348/22, 123/19."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [title | panel]. Panels hold a paragraph or stats plus a \"Take a look\" link.",
+    "First item opens by default; exactly one item is open at a time."
+  ],
+  "reuseGuidance": "Self-contained exclusive accordion built on <details name>; no base accordion block in repo.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

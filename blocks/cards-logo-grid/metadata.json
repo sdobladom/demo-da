@@ -1,0 +1,34 @@
+{
+  "variantName": "cards-logo-grid",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s06] Grid of 30 recruiter logos (J.P.Morgan, Morgan Stanley, Citi, Samsung, Warner Music Group, Publicis Groupe, Bank of America, CBRE, ARUP, Eversheds Sutherland, L'Oreal, P&G, McKinsey, BCG, LVMH, Signify, Radisson, Sandoz, Deloitte, WEF, ICRC, Roche, Heidrick & Struggles, UNFPA, Google, Salesforce, Amazon, Bain, Walt Disney, Andersen Legal)\n[spread s17] 14 sustainability company logos (Green Energy Consumers Alliance, Astara, EY, Santander, WEF, Brambles, Meteco, Natra, FAO, Ocean Born, Credibl, Xcalibur, Greenalia, Cubro)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "cards",
+      "rows": [
+        [
+          "logo image (alt = company name)",
+          ""
+        ]
+      ]
+    },
+    "images": [],
+    "flags": [
+      [
+        "Most logos are numbered PNGs (1099.png ...) with empty alt; alt text must come from the company name list above (order by row)."
+      ],
+      [
+        "Several logos are built from many tiny glyph PNGs (2454.png...); only image logos (fao_logo..., Ocean_Born, Meteco, Credibl_ESG, Natra ...) are usable - others need replacement assets."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "One row per logo: the logo image with alt text set to the company name; the second cell can stay empty. A logo may be wrapped in a link."
+  ],
+  "reuseGuidance": "Fork of cards; reuse for cards-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

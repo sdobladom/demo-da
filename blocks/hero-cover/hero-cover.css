@@ -1,0 +1,103 @@
+/* hero-cover: report cover spread (IE blue section from section metadata "dark-blue") */
+.hero-cover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gutter);
+}
+
+.hero-cover .hero-cover-title h1 {
+  margin: 0;
+  color: var(--ie-white);
+  font-family: var(--serif-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.006em;
+
+  /* InDesign title frame is 619px wide (362px on screen): three lines */
+  max-width: 7.55em;
+}
+
+.hero-cover .hero-cover-title p {
+  margin: 0.4em 0 0;
+}
+
+.hero-cover .hero-cover-media {
+  align-self: center;
+  width: 100%;
+  max-width: 695px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.hero-cover .hero-cover-media picture,
+.hero-cover .hero-cover-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-cover .hero-cover-subtitle p {
+  max-width: 5em;
+  margin: 0;
+  color: var(--ie-sky);
+  font-family: var(--body-font-family);
+  font-size: 57px;
+  font-weight: 700;
+  line-height: 0.915;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+@media (width >= 900px) {
+  /* stack title, photo and subtitle in one cell: photo centred, text overlapping its left edge */
+  .hero-cover {
+    display: grid;
+    grid-template: 1fr / 1fr;
+    gap: 0;
+  }
+
+  .hero-cover .hero-cover-title,
+  .hero-cover .hero-cover-media,
+  .hero-cover .hero-cover-subtitle {
+    grid-area: 1 / 1;
+  }
+
+  .hero-cover .hero-cover-title,
+  .hero-cover .hero-cover-subtitle {
+    position: relative;
+    z-index: 1;
+    justify-self: start;
+  }
+
+  .hero-cover .hero-cover-title {
+    align-self: start;
+    padding-left: 25px;
+  }
+
+  .hero-cover .hero-cover-title h1 {
+    font-size: 48px;
+  }
+
+  .hero-cover .hero-cover-media {
+    place-self: start center;
+    width: min(695px, 61%);
+    margin-top: 46px;
+  }
+
+  .hero-cover .hero-cover-subtitle {
+    align-self: end;
+    padding: 0 0 8px 35px;
+  }
+
+  .hero-cover .hero-cover-subtitle p {
+    font-size: 69px;
+  }
+
+  .hero-cover.hero-cover-no-media {
+    display: flex;
+    gap: var(--content-gutter);
+  }
+}

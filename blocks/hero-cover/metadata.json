@@ -1,0 +1,38 @@
+{
+  "variantName": "hero-cover",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s00] H1 'IE University Undergraduates Career Report', circular photo, 'Class of 2024' subtitle",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "hero",
+      "rows": [
+        [
+          "circular photo"
+        ],
+        [
+          "<h1>title</h1><p>Class of 2024</p>"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "170A6185.webp",
+          "role": "content",
+          "note": "circular crop via CSS"
+        }
+      ]
+    ],
+    "flags": [],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Report cover: one row with a photo (cropped to a circle), one row with the H1 and a subtitle paragraph.",
+    "Use once at the top of the page."
+  ],
+  "reuseGuidance": "Fork of hero; reuse for hero-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

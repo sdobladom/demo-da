@@ -1,0 +1,46 @@
+{
+  "variantName": "cards-stats",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s02] Big-number stat: '95%' + 'of IE University's Class of 2024 job seekers reported they were currently working'\n[spread s03] Stats: 1,092 Graduating students; 78 Nationalities; +385 Companies recruited at least one IE University Graduate; 95% of ... job seekers reported they were currently working; 27% of graduates not seeking jobs are pursuing master's degrees\n[spread s05] Stats: 45% Work outside their country of origin*; 50% Non-European students chose to start their careers in Europe*; 44% of international IE graduates chose to launch their careers in Spain ...\n[spread s10] Stats: 85% Of Students choose IE University to study Entrepreneurship; +2,000 Startup teams have worked and grown in our Venture Lab since 2011; 30% Of IE Alumni become entrepreneurs along their career; +1,400 Startups have applied and competed in our Venture Days in 31 cities worldwide since 2012\n[spread s11] Ranking stats: [QS World University Rankings International 2026 / International Students / #1 Worldwide]; [QS ... / Diversity / #1 Worldwide]; [Times Higher Education Global Employability Ranking 2026 / Global Employability / #6 Europe]; [THE ... / Global Employability / #17 Worldwide]\n[spread s22] 10 stats: 185 Practical career-related workshops took place; +1,200 Student drop-in visits to the undergrad T&C office; 81% Of 2024 graduates rated IEU T&C services 4/5 or above; 552 Number of Companies on Campus; 1,490 Internship agreements signed; +380 Recruiters of our 2024 graduates; 1,691 Early careers students served; 1,000 Individual career advising sessions with specialized coaches; 13,296 Number of Job Postings; 70 Talent & Careers staff members assisting undergrad students",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "cards",
+      "model": "cards (no images): 1 cell per row",
+      "rows": [
+        [
+          "<p>optional eyebrow (ranking source)</p><p><strong>optional title</strong></p><p>BIG VALUE e.g. 95% / +2,000 / #1</p><p>label</p>"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "1044.png/1046.png/1049.png",
+          "role": "decorative",
+          "note": "outlined copies of numbers; ignore"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "+385 digits are split across _idContainer986..989 with data-initially-hidden; join text"
+      ],
+      [
+        "Second-row titles (Diversity) are in the DOM but hidden in the screenshot state; confirm second QS card label is 'Diversity'."
+      ],
+      [
+        "Numbers and labels sit in separate containers; the DOM order of the 10 numbers matches the DOM order of the 10 labels (pairing above), while the on-screen order differs (185, +1,200, 81% ...)."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "One cell per row: optional eyebrow paragraph, optional bold title, the big value (95%, +2,000, #1) in its own paragraph, then the label.",
+    "The value paragraph is detected automatically; text before it is eyebrow/title, text after it is the label."
+  ],
+  "reuseGuidance": "Fork of cards; reuse for cards-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

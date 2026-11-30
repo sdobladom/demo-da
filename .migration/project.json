@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "demo-da": {
+      "previewOrg": "sdobladom",
+      "previewSite": "demo-da",
+      "contentHostUrl": "https://content.da.live/sdobladom/demo-da/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "botProtected": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "variantName": "cards-profile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s13] 9 recruiter cards: portrait + name + company (Rodrigo Albero/Goldman Sachs, Francesca Maria Cometti/AlphaSights, Silvia Munte/One Trust, Laura Borja Mendoza/BNP Paribas, Ahmed El Gamal/Jumeirah Hotels, Gabriela Ramos/UNESCO, Fernando Palomo Toledo/Holcim Espana, Gonzalo Astolfi Espinosa/Resify, Maria Lara Pecero/Design Bridge and Partners)\n[spread s14] 6 graduate cards: portrait + name + degree + role at company, country (Charlotte Wayaffe, Tomas de Santa Rita, Svietlana Serheieva, Leyan N. Almaqousi, Ricardo Marcano Marin, Araceli Pfeiffer)\n[spread s15] 12 graduate cards (Anisha Kumar, Anna Ioseliani, Thea Cathrin Hellebostad Urke, Arianna Marrou, Ida Nydelius, Carlos (Charlie) Loaiza, Camille Monique Lois Molinari, Carlos Diaz Galindo, Antonio Morro, Claudia Alonso Calvo, Iriana Marmol, Isabel Perales)\n[spread s16] 12 graduate cards (Hamzah Aladwan, Ivan Manuel Luque Borovsky, Juan Emilio Jurado, Ziad Mitwally, Luciano Consolini, Luis Benatuil, Maria Luna Mazocchi, Miguel Serrano Maroto, Saba Akroush, Sara Luna Abou El Mona, Isaura Lorente, Tancrede Thoma)\n[spread s17] 1 profile card: Paul Aaron Benharrouch, Bachelor in Business Administration, Founder of Aire Verde (+ popup quote 2426666)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "cards",
+      "rows": [
+        [
+          "portrait",
+          "<p><strong>Name</strong></p><p>Degree</p><p>Role at <strong>Company</strong>, Country</p> (+ optional quote)"
+        ]
+      ]
+    },
+    "images": [],
+    "flags": [
+      [
+        "'+' opens popup COMPONENTs (187923/2425415/, 2432140/, 2425412/, 2425424/, 2425437/, 2425430/, 2425420/, 2425427/ ...) holding the recruiter quotes; their content is NOT in the snapshot. Either fetch them and add the quote to the card body, or omit the '+'."
+      ],
+      [
+        "'+' opens popup quote COMPONENTs (2423133, 2441636, 2423304, 2423256, 2423277, 2441651) not in the snapshot."
+      ],
+      [
+        "Popup quote COMPONENTs not in the snapshot. Some cards share the degree line with the previous card in the DOM (e.g. Arianna Marrou, Iriana Marmol) - read per card container."
+      ],
+      [
+        "Popup quote COMPONENTs not in the snapshot."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [portrait | text]: bold name, degree, \"Role at Company, Country\".",
+    "An optional quote (blockquote, or a paragraph starting with a quotation mark) is hidden behind a \"+\" toggle."
+  ],
+  "reuseGuidance": "Fork of cards; reuse for cards-style content matching the content model above.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

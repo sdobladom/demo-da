@@ -1,0 +1,76 @@
+/* tabs-pills: wrapping row of outlined sky pills (active = filled sky), panel = serif h4 + plain list.
+   Values measured from the source spreads 9 and 20 (1440px flipbook view). Colors come from the
+   section (--text-color is IE blue on white, white on .dark-blue). */
+.tabs-pills .tabs-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 32px;
+}
+
+.tabs-pills .tabs-pills-tab {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 13px;
+  border: 1px solid var(--ie-sky);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--ie-sky);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabs-pills .tabs-pills-tab:hover {
+  background-color: rgb(70 190 255 / 15%);
+}
+
+.tabs-pills .tabs-pills-tab:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: 2px;
+}
+
+.tabs-pills .tabs-pills-tab[aria-selected='true'] {
+  background-color: var(--ie-sky);
+  color: var(--ie-white);
+}
+
+.tabs-pills .tabs-pills-panel[aria-hidden='true'] {
+  display: none;
+}
+
+.tabs-pills .tabs-pills-panel h4 {
+  margin: 0 0 12px;
+  color: var(--ie-sky);
+  font-family: var(--serif-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.tabs-pills .tabs-pills-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs-pills .tabs-pills-panel li {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+@media (width >= 900px) {
+  .tabs-pills .tabs-pills-panel h4 {
+    font-size: 28px;
+  }
+}

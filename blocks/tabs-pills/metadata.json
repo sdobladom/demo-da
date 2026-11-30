@@ -1,0 +1,46 @@
+{
+  "variantName": "tabs-pills",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s09] Pill tabs (10): Architecture and Design, Consulting, Finance, Global Impact, Legal, Marketing and Comms, Operations, Sales, Tech, Other; each panel: H4 + list of positions\n[spread s20] Pill tabs (7): Business, Law, International Relations, Luxury and Retail, Marketing and Communications, Sports, Tech; each panel H4 + list of master programmes",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "tabs",
+      "rows": [
+        [
+          "pill label",
+          "<h4>panel title</h4><ul>items</ul>"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "1957.png ... (pill images)",
+          "role": "decorative"
+        }
+      ],
+      [
+        {
+          "src": "2813.png ... 2851.png",
+          "role": "decorative",
+          "note": "pill images"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "Panel title for International Relations is 'International Relations, Social Impact and Development' while the tab label is 'International Relations'."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [pill label | panel]. The panel usually holds an H4 title and a bulleted list.",
+    "The first tab is selected by default."
+  ],
+  "reuseGuidance": "Self-contained tabs (no base tabs block in repo).",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

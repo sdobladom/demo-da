@@ -1,0 +1,56 @@
+{
+  "variantName": "accordion-plus",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s08] 8 expandable sectors (Finance, Consulting, Diversified Industries*, Consumer, Luxury, Retail, Technology, Legal Services, Architecture / Design / Urbanism / Real Estate, Global Impact**); each panel: 'IEU students in this sector studied' list, 'Some positions include' list, 'Some locations include' list, 'Some nationalities working in this sector' list, 'Some of this year's recruiters' logos (images), photo\n[spread s21] 2 expandable programmes: 'Bachelor's + Master's Accelerated Program (3+1 years)' (text, Key benefits list, Learn more -> ...#3+1) and 'Bachelor's + Master's Combined Program' (text, Bachelor's programs, Master's programs list, Key benefits list)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "accordion",
+      "rows": [
+        [
+          "title (+ optional subtitle e.g. (3+1 years))",
+          "panel: headings, lists, images, links"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "170A0370.webp, IMG_0150.webp, 170A8620_final_60X40_72dpi.webp ...",
+          "role": "content",
+          "note": "panel photos"
+        },
+        {
+          "src": "PricewaterhouseCoopers_Logo.svg.webp, Repsol-Logo.wine.webp, numbered pngs",
+          "role": "content",
+          "note": "recruiter logos; many are outlined glyph pngs (tiny) - only keep logos >= ~40px"
+        },
+        {
+          "src": "1418.webp,1450.webp,... (CSS bg)",
+          "role": "decorative",
+          "note": "panel frames"
+        }
+      ],
+      [
+        {
+          "src": "2930.webp, 2939.webp, 2940.webp (CSS bg)",
+          "role": "decorative"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "Panel list content is duplicated (each state renders all panels); dedupe by sector title. The heading for Marketing & Communications panel exists in text but not as a visible tab - verify count."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [title | panel]. A second paragraph in the title cell is shown as a subtitle (e.g. \"(3+1 years)\").",
+    "Panels accept headings, lists, images (logo rows) and links. Multiple items can be open."
+  ],
+  "reuseGuidance": "Self-contained accordion built on <details>; no base accordion block in repo.",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}

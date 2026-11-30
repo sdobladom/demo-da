@@ -1,0 +1,177 @@
+.carousel-media .carousel-media-slides-container {
+  position: relative;
+}
+
+.carousel-media .carousel-media-slides,
+.carousel-media .carousel-media-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-media .carousel-media-slides {
+  display: flex;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+  scrollbar-width: none;
+}
+
+.carousel-media .carousel-media-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-media .carousel-media-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.carousel-media .carousel-media-slide-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.carousel-media .carousel-media-slide-media picture,
+.carousel-media .carousel-media-slide-media .teaser-loop,
+.carousel-media .carousel-media-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.carousel-media .carousel-media-slide-media img,
+.carousel-media .carousel-media-slide-media .teaser-loop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-media .carousel-media-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.carousel-media .carousel-media-play::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 3px);
+  transform: translate(-50%, -50%);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid #fff;
+}
+
+.carousel-media .carousel-media-slide-content > :first-child {
+  margin-top: 0;
+}
+
+.carousel-media .carousel-media-slide-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.carousel-media .carousel-media-slide-logos img {
+  max-height: 56px;
+  width: auto;
+}
+
+.carousel-media .carousel-media-navigation-buttons {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.carousel-media .carousel-media-navigation-buttons button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(19 19 19 / 40%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.carousel-media .carousel-media-navigation-buttons button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 2px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-bottom: 0;
+  border-left: 0;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.carousel-media .carousel-media-navigation-buttons .slide-next::after {
+  left: calc(50% - 2px);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.carousel-media .carousel-media-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.carousel-media .carousel-media-indicator button {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-media .carousel-media-indicator button:disabled {
+  background-color: currentcolor;
+  cursor: default;
+}
+
+@media (width >= 900px) {
+  .carousel-media .carousel-media-slide {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .carousel-media .carousel-media-slide > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

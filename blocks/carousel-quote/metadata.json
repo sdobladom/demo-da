@@ -1,0 +1,39 @@
+{
+  "variantName": "carousel-quote",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "[spread s19] Quote carousel, 6 slides: portrait + quotation + name + degree + role (Paula Forcano; Tito Hoffer; Paul Hajjar & Charles Padini; Ismael Doukkali-Sadiqui El Abidi; Patrick Keenan; Vera Prohaska)",
+  "contentPattern": {
+    "contentModel": {
+      "baseBlock": "carousel",
+      "rows": [
+        [
+          "portrait",
+          "<p>quotation</p><p><strong>Name</strong></p><p>Degree</p><p>Role</p>"
+        ]
+      ]
+    },
+    "images": [
+      [
+        {
+          "src": "utf-4.webp, Tito_Hoffer.webp, utf-11.webp, utf-1.webp, Patrik_keeran.webp, Vera_Prohaska_pic.webp",
+          "role": "content"
+        }
+      ]
+    ],
+    "flags": [
+      [
+        "Counter text '1 of 6' is chrome. In the DOM the quote 'Persistence is everything...' precedes '6 of 6 Vera Prohaska' - pair quotes to people per slide container, not text order."
+      ]
+    ],
+    "videos": []
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": [
+    "Rows of [portrait | text]: quotation paragraph(s), then bold name, degree, and role.",
+    "Renders one testimonial per slide with prev/next buttons and an \"n of N\" counter."
+  ],
+  "reuseGuidance": "Self-contained carousel (no base carousel block in repo).",
+  "sourceUrl": "https://ieu-brochures.ie.edu/.career-report-2024"
+}
