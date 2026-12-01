@@ -43,6 +43,11 @@ header .nav-brand-link {
   height: 100%;
 }
 
+/* published content wraps each image in a <picture>: let the image size against the link */
+header :is(.nav-brand-link, .nav-tool-link) picture {
+  display: contents;
+}
+
 header .nav-brand-link img {
   display: block;
   width: var(--nav-height);

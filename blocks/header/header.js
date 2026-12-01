@@ -63,6 +63,38 @@ async function sharePage(button, status) {
   }, 2000);
 }
 
+const SEARCH_LABEL = /search|buscador|buscar/i;
+const SHARE_LABEL = /share|compartir/i;
+const slug = (text) => text.toLowerCase().replace(/[^0-9a-z]+/g, '-').replace(/^-|-$/g, '');
+
+/** The heading of this page a tool label names ("Table of contents"), if any. */
+const headingFor = (label) => [...document.querySelectorAll('main :is(h1, h2, h3)')]
+  .find((h) => slug(h.textContent) === slug(label));
+
+/**
+ * What a tool does: "#search" and "#share" links open the search panel and the share control.
+ * Once the nav has been through the authoring tools such links can lose their target and point at
+ * the site root ("/"); the tool label then tells what they were.
+ */
+function toolKind(a, label) {
+  const href = a.getAttribute('href') || '';
+  if (href === '#search') return 'search';
+  if (href === '#share') return 'share';
+  if (href.startsWith('#') && href.length > 1) return 'anchor';
+  if (href !== '/' && href !== '#') return 'link';
+  if (SEARCH_LABEL.test(label)) return 'search';
+  if (SHARE_LABEL.test(label)) return 'share';
+  if (headingFor(label)) return 'anchor';
+  return 'link';
+}
+
+/** Turns to the page (section) of the report that holds a heading. */
+function goToHeading(heading) {
+  const section = heading.closest('main > .section') || heading;
+  section.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' });
+  if (heading.id) window.history.pushState(null, '', `#${heading.id}`);
+}
+
 /** Turns one tool list item into a header tool (link, search or share button). */
 function buildTool(li, status, block) {
   const a = li.querySelector('a');
@@ -71,8 +103,9 @@ function buildTool(li, status, block) {
   const label = (img && img.alt) || a.textContent.trim();
   li.className = 'nav-tool';
   if (img) img.loading = 'eager';
+  const kind = toolKind(a, label);
 
-  if (a.getAttribute('href') === '#search') {
+  if (kind === 'search') {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'nav-tool-link nav-tool-search';
@@ -90,7 +123,7 @@ function buildTool(li, status, block) {
     return;
   }
 
-  if (a.getAttribute('href') === '#share') {
+  if (kind === 'share') {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'nav-tool-link nav-tool-share';
@@ -112,6 +145,18 @@ function buildTool(li, status, block) {
   if (isExternal(a)) {
     a.target = '_blank';
     a.rel = 'noopener';
+  }
+  // in-page tools (table of contents): turn to the page that holds the heading
+  if (kind === 'anchor') {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      const id = href.startsWith('#') ? decodeURIComponent(href.slice(1)) : '';
+      const heading = (id && document.getElementById(id)) || headingFor(label);
+      if (!heading) return;
+      e.preventDefault();
+      goToHeading(heading);
+    });
+    return;
   }
   // the "home" tool links to the site root (the report cover): when already there, scroll up
   if (a.getAttribute('href') === '/') {
