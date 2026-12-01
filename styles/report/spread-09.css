@@ -1,0 +1,140 @@
+/* Report spread 09: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-09.split {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09.split > .split-col {
+    position: absolute;
+    margin: 0;
+  }
+
+  /* left page: title, subtitle, function pills and the selected function's positions */
+  .report-pages main > .section.spread-09.split > .split-col-left {
+    top: 29px;
+    left: calc(var(--x0) + 152px);
+    width: 560px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-left > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09 .default-content-wrapper h2 {
+    width: 480px;
+    margin: 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.9px;
+  }
+
+  .report-pages main > .section.spread-09 .default-content-wrapper h3 {
+    margin: 63px 0 0;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: -0.3px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-left > .tabs-pills-wrapper {
+    margin-top: 24px;
+    padding-left: 3px;
+  }
+
+  /* pills placed as in the original (rows of 4, 4 and 2) */
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-list {
+    position: relative;
+    height: 120px;
+    margin: 0 0 38px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-tab {
+    position: absolute;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 34px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(1) { top: 0; left: 0; width: 206px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(2) { top: 0; left: 212px; width: 106px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(3) { top: 0; left: 323px; width: 84px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(4) { top: 0; left: 413px; width: 131px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(5) { top: 43px; left: 0; width: 67px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(6) { top: 43px; left: 71px; width: 192px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(7) { top: 43px; left: 266px; width: 108px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(8) { top: 43px; left: 380px; width: 67px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(9) { top: 84px; left: 0; width: 60px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(10) { top: 84px; left: 64px; width: 69px; }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-panel h4 {
+    margin: 0 0 9px;
+    font-size: 26.3px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-panel li {
+    padding: 4.4px 0;
+    font-size: 17.5px;
+    line-height: 24px;
+  }
+
+  /* right page: 11 horizontal bars, 527px wide, one every 68px from y 77 */
+  .report-pages main > .section.spread-09.split > .split-col-right {
+    top: 77.6px;
+    left: calc(var(--x0) + 755px);
+    width: 527px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-right > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-item {
+    box-sizing: border-box;
+    height: 68.15px;
+    padding-bottom: 0;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-bar {
+    margin-top: -1px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-text {
+    margin-right: -1px;
+    padding-top: 10px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart .cards-bar-chart-value {
+    font-size: 32.2px;
+    letter-spacing: -0.3px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart .cards-bar-chart-label {
+    margin-top: 1px;
+    font-size: 13.5px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(1) .cards-bar-chart-fill { width: 331px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(2) .cards-bar-chart-fill { width: 220px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(3) .cards-bar-chart-fill { width: 206px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-fill { width: 179px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-fill { width: 124px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-fill { width: 96px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-fill { width: 68px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-fill { width: 56px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(9) .cards-bar-chart-fill { width: 41px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(10) .cards-bar-chart-fill { width: 28px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(11) .cards-bar-chart-fill { width: 28px; }
+}

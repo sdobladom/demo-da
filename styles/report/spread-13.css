@@ -1,0 +1,138 @@
+/* Report spread 13: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+
+/* per-spread layout: later rules deliberately override earlier, more specific ones */
+
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-13 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    height: 855px;
+    padding: 0;
+
+    /* unhinted glyph advances: text widths scale linearly with the page zoom, so the spread's
+     * line breaks hold at every viewport */
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-13 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title + intro: left page */
+  .report-pages main > .section.spread-13 > .default-content-wrapper {
+    top: 34px;
+    left: calc(var(--spread-x) + 152px);
+    width: 495px;
+  }
+
+  .report-pages main > .section.spread-13 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63px;
+    letter-spacing: -0.0505em;
+  }
+
+  /* InDesign tracks the two title lines differently ("Recruiter" looser than "Testimonies") */
+  .report-pages main > .section.spread-13 .default-content-wrapper h2::first-line {
+    letter-spacing: -0.039em;
+  }
+
+  .report-pages main > .section.spread-13 .default-content-wrapper p {
+    display: flow-root;
+    width: 520px;
+    max-width: none;
+    margin: 24px 0 0 1px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 28.8px;
+    letter-spacing: -0.008em;
+  }
+
+  /* the intro's 7 lines break as on the spread: a right float shaped as a staircase gives each
+   * 28.8px line its own measure, well inside the range that keeps the spread's words on it */
+  .report-pages main > .section.spread-13 .default-content-wrapper p::before {
+    content: '';
+    float: right;
+    width: 46px;
+    height: 201.6px;
+    shape-outside: polygon(46px 0, 46px 58.6px, 26px 58.6px, 26px 87.4px, 16px 87.4px, 16px 116.2px, 0 116.2px, 0 143px, 46px 143px, 46px 0);
+  }
+
+  /* 3 recruiters, top right */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(2) {
+    top: 151px;
+    left: calc(var(--spread-x) + 735px);
+  }
+
+  /* 6 recruiters, bottom row (two groups of three) */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) {
+    top: 506px;
+    left: calc(var(--spread-x) + 136px);
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(3, 176px) 11px repeat(3, 176px);
+    gap: 0 15px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card:nth-child(4) {
+    grid-column: 5;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body {
+    padding-top: 12px;
+    line-height: 16px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body p.cards-profile-degree {
+    line-height: 19px;
+    margin-top: 3px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body p.cards-profile-role {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-toggle {
+    top: -7px;
+    right: -9px;
+  }
+
+  /* name tracking per card as on the spread (Rodrigo's name is set larger) */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(2) .cards-profile-card:first-child p.cards-profile-name {
+    font-size: 14.63px;
+    letter-spacing: -0.0037em;
+  }
+
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) .cards-profile-card:nth-child(4) p.cards-profile-name {
+    letter-spacing: -0.0205em;
+  }
+
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) .cards-profile-card:nth-child(6) p.cards-profile-name {
+    letter-spacing: -0.007em;
+  }
+
+  /* "Design Bridge / and Partners" wraps in a narrower text frame on the spread */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) .cards-profile-card:nth-child(6) p.cards-profile-degree {
+    padding-inline: 20px;
+  }
+}

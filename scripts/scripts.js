@@ -1,4 +1,5 @@
 import decoratePageLayout, { layoutPages } from './page-layout.js';
+import decorateSplitSections from './split-columns.js';
 import {
   loadHeader,
   loadFooter,
@@ -184,6 +185,9 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
+  // two-column report sections whose style classes the delivery pipeline already applied
+  // (after decorateBlocks: blocks are found at section > div > div)
+  decorateSplitSections(main);
   decorateButtons(main);
 }
 

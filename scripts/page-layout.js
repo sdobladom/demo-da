@@ -2,9 +2,10 @@
  * Page layout of the report, as the source flipbook viewer renders it.
  * Every section (.spread-NN) is a fixed 1440x855 composition (the viewer's page area at
  * 1440x900; the spread = two 599px pages at x=120..719 and 719..1318), zoomed as a whole:
- * - desktop (window wider than tall): both pages per screen; screens slide horizontally;
- * - tablet (portrait, >= 600px wide): one page per screen; screens slide horizontally;
- * - mobile (portrait, < 600px wide): one page per screen; screens slide vertically.
+ * - desktop (a computer from 600px wide, any screen from 900px): both pages per screen (spread);
+ *   screens slide horizontally;
+ * - tablet (touch screens 600-899px wide): one page per screen; screens slide horizontally;
+ * - mobile (< 600px wide): one page per screen; screens slide vertically.
  * Page scale as the viewer: min((h - bar) / 855, (w - 104) / page width), page centred.
  * In the single-page modes the elements of the right page move to the second screen (transforms
  * only: layout and block behaviour stay the same); a media element that crosses the fold shows
@@ -37,8 +38,13 @@ export function pageMetrics() {
   const w = document.documentElement.clientWidth;
   const vh = window.visualViewport ? window.visualViewport.height * window.visualViewport.scale : 0;
   const h = (vh || window.innerHeight) - barHeight();
+  // desktop always shows the two-page spreads: a computer (fine pointer with hover, whatever the
+  // width of its window or preview pane, from 600px) or any screen from 900px; tablets one page
+  // per screen sliding horizontally; phones (< 600px) one page per screen sliding vertically
+  const computer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let mode = 'spread';
-  if (w <= window.innerHeight) mode = w >= 600 ? 'single-h' : 'single-v';
+  if (w < 600) mode = 'single-v';
+  else if (w < 900 && !computer) mode = 'single-h';
   const zoom = mode === 'spread'
     ? Math.min(h / PAGE_H, (w - 104) / SPREAD_W)
     : Math.min(h / PAGE_H, (w - 104) / PAGE_W);

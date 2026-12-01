@@ -53,6 +53,7 @@ export function boldRuns(h, pEl) {
     let text = r.text.replace(/\s+/g, ' ');
     if (i === 0) text = text.trimStart();
     if (i === runs.length - 1) text = text.trimEnd();
+    if (i > 0 && runs[i - 1].bold) text = text.replace(/^\s+(?=[,.;:])/, '');
     if (!r.bold || !text.trim()) { nodes.push(text); return; }
     const lead = text.match(/^\s*/)[0];
     const trail = text.match(/\s*$/)[0];
@@ -63,6 +64,13 @@ export function boldRuns(h, pEl) {
   return nodes;
 }
 
+/** The paragraphs of a container, each with the source's bold runs (see boldRuns). */
+export function boldParas(h, ref) {
+  const el = h.byId(ref);
+  if (!el) return [];
+  return h.$$('p', el).filter((pe) => h.ws(pe.textContent)).map((pe) => h.p(...boldRuns(h, pe)));
+}
+
 const QUOTE = (t) => (/^[“"«]/.test(t) ? t : `“${t.replace(/^[“"]|[”"]$/g, '')}”`);
 
 /**
@@ -70,7 +78,7 @@ const QUOTE = (t) => (/^[“"«]/.test(t) ? t : `“${t.replace(/^[“"]|[”"]$
  * imgRef: element/id holding the portrait; textRef: element/id holding the text
  * (defaults to imgRef); buttonRef: the "+" popup button (optional).
  */
-export function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = null) {
+export function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = null, opts = {}) {
   // Source line breaks sometimes drop the space between two words ("Bridgeand").
   let lines = h.paras(textRef).map((t) => t.replace(/Bridgeand/g, 'Bridge and'));
   const lineEls = h.$$('p', h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
@@ -93,7 +101,21 @@ export function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = 
   const [name, ...rest] = lines;
   const pop = popupContent(h, popupParam(h, buttonRef), lines);
   // role lines keep the source's bold runs (company names: "at **FAO**, Italy")
-  const body = [h.p(h.strong(name || '')), ...rest.map((t, i) => h.p(...(rich ? boldRuns(h, lineEls[i + 1]) : [t])))];
+  const lineNodes = rest.map((t, i) => h.p(...(rich ? boldRuns(h, lineEls[i + 1]) : [t])));
+  if (opts.roleInQuote) {
+    // recruiter cards show name + company; the role is in the quote popup with the quote
+    const [company, ...roles] = lineNodes;
+    const popup = [
+      ...(pop ? pop.quote.map((t) => h.p(QUOTE(t))) : []),
+      ...roles,
+      ...(pop ? pop.extra.map((t) => h.p(t)) : []),
+    ];
+    const card = [h.p(h.strong(name || '')), company];
+    if (popup.length) card.push(h.el('blockquote', null, popup));
+    const srcR = h.imgSrcs(imgRef).find((u) => !/\.png(\?|$)/i.test(u)) || h.imgSrc(imgRef);
+    return [srcR ? h.img(srcR, alt || (name ? `Portrait of ${name}` : '')) : null, card];
+  }
+  const body = [h.p(h.strong(name || '')), ...lineNodes];
   if (pop) {
     pop.extra.forEach((t) => body.push(h.p(t)));
     pop.quote.forEach((t) => body.push(h.p(QUOTE(t))));
@@ -122,7 +144,7 @@ export default function spread13(h) {
     ...h.paras('_idContainer2608').map((t) => h.p(t)),
     // the spread: title + intro beside the first 3 cards, then the row of 6 cards below
     // (two cards-profile blocks; the layout comes from the spread-13 section style)
-    h.block('cards-profile', cards.slice(0, 3).map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
-    h.block('cards-profile', cards.slice(3).map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
+    h.block('cards-profile', cards.slice(0, 3).map(([img, txt, btn]) => profileRow(h, img, txt, btn, null, { roleInQuote: true }))),
+    h.block('cards-profile', cards.slice(3).map(([img, txt, btn]) => profileRow(h, img, txt, btn, null, { roleInQuote: true }))),
   ];
 }

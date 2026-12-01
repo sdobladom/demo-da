@@ -7,6 +7,7 @@ const SLIDES = [
   { // Young Corporate Program — video slide
     text: '_idContainer3985', video: '_idContainer3986', play: '_idContainer4015',
     stats: [['_idContainer4018', '_idContainer4019'], ['_idContainer4017', '_idContainer4016']],
+    logo: 'logo-ycp-white', // _idContainer4011 (glyph composite, rendered to an icon)
   },
   { // Micro-Internship Program — partner logos as media
     text: '_idContainer4050',
@@ -15,6 +16,7 @@ const SLIDES = [
       ['_idContainer4063', 'Partner company'], ['_idContainer4064', 'Project Worldwide'], ['_idContainer4065', 'Quevana'],
       ['_idContainer4066', 'U4Impact']],
     stats: [['_idContainer4052', '_idContainer4053'], ['_idContainer4054', '_idContainer4055']],
+    logo: 'logo-mip-white', // _idContainer4047
   },
   { // IE Shadowing
     text: '_idContainer4070', image: ['_idContainer4072', 'IE University staff member mentoring a student'],
@@ -23,10 +25,12 @@ const SLIDES = [
   { // IE Projects
     text: '_idContainer4082', image: ['_idContainer4096', 'IE University students working on a project'],
     stats: [['_idContainer4100', '_idContainer4101'], ['_idContainer4097', '_idContainer4098']],
+    logo: 'logo-ie-projects-white', // _idContainer4095
   },
   { // Young Volunteer Experience
     text: '_idContainer4105', image: ['_idContainer4106', 'IE University students volunteering'],
     stats: [['_idContainer4141', '_idContainer4143'], ['_idContainer4142', '_idContainer4144'], ['_idContainer4146', '_idContainer4147']],
+    logo: 'logo-yve-white', // _idContainer4140
   },
 ];
 
@@ -52,7 +56,8 @@ export default function spread23(h) {
       media = h.imgFrom(s.image[0], s.image[1]);
     }
     const stats = s.stats.map(([v, l]) => h.p(h.strong(h.text(v)), ' ', h.text(l)));
-    return [media, [h.h(3, title), ...desc.map((t) => h.p(t)), ...stats]];
+    // programme logo (bottom right of the slide in the source)
+    return [media, [h.h(3, title), ...desc.map((t) => h.p(t)), ...stats, s.logo ? h.p(`:${s.logo}:`) : null]];
   });
 
   return [

@@ -1,0 +1,159 @@
+/* Report spread 07: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-07 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-07 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-07 > .default-content-wrapper:first-child {
+    top: 31px;
+    left: calc(var(--x0) + 152px);
+    width: 480px;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    line-height: 69.5px;
+    letter-spacing: -2.05px;
+  }
+
+  /* bar chart: 8 columns, rules from 215 to 778, bars 382px high */
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper {
+    top: 215px;
+    left: calc(var(--x0) + 145px);
+    width: 930px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-list {
+    gap: 16.85px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-item {
+    box-sizing: border-box;
+    flex: 0 0 101px;
+    min-height: 563px;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-text {
+    padding-left: 7px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-label {
+    width: 87px;
+    font-size: 13.5px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-bar {
+    margin-inline-start: -1px;
+  }
+
+  /* bar heights and label widths measured on the original */
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(1) .cards-bar-chart-fill {
+    height: 381px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(2) .cards-bar-chart-fill {
+    height: 359px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(3) .cards-bar-chart-fill {
+    height: 317px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-fill {
+    height: 307px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-fill {
+    height: 253px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-fill {
+    height: 209px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-fill {
+    height: 82px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-fill {
+    height: 47px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-label {
+    width: 104px;
+  }
+
+  /* "Consumer, / Luxury / & Retail" as in the original */
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-label {
+    width: 56px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-label {
+    width: 93px;
+  }
+
+  /* "Architecture / / Design / / Urbanism / / Real Estate" */
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-label {
+    width: 89px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-label {
+    width: 148px;
+  }
+
+  /* footnotes: left page (two lines) and right page (hanging indent), sky as in the original;
+   * unhinted glyph advances so the lines break the same at every page zoom.
+   * Selected after the chart: the section also gets a .page-snap child in the single-page modes. */
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper ~ .default-content-wrapper {
+    top: 807px;
+    left: calc(var(--x0) + 155px);
+    width: 1119px;
+    display: grid;
+    grid-template-columns: 597px 522px;
+    align-content: start;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper p {
+    grid-column: 1;
+    margin: 0;
+    color: var(--ie-sky);
+    font-size: 11.7px;
+    line-height: 16px;
+    letter-spacing: -0.02px;
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper p em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper ~ .default-content-wrapper > p:nth-child(3),
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper ~ .default-content-wrapper > .prosemirror-editor:nth-child(3) {
+    grid-area: 1 / 2 / span 3;
+  }
+
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper ~ .default-content-wrapper > p:nth-child(3),
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper ~ .default-content-wrapper > .prosemirror-editor:nth-child(3) p {
+    padding: 1.5px 0 0 17px;
+    text-indent: -17px;
+    line-height: 13px;
+    letter-spacing: -0.13px;
+  }
+}

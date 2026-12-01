@@ -1,0 +1,330 @@
+/* Report spread 06: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-06 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-06 > div:not(.page-snap) {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 19.3px (the float shortens the first line to break after "careers") */
+  .report-pages main > .section.spread-06 > .default-content-wrapper:first-child {
+    top: 0;
+    left: calc(var(--x0) + 151px);
+    width: 400px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper h2 {
+    max-width: none;
+    margin: 41px 0 0;
+    font-size: 19.3px;
+    line-height: 21.6px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper h2::before {
+    content: '';
+    float: right;
+    width: 50px;
+    height: 1px;
+  }
+
+  /* logos: each one at the box of the original artwork (boxes include the transparent margin
+   * of the logo files, so the visible mark matches the flipbook's size) */
+  .report-pages main > .section.spread-06 > .cards-logo-grid-wrapper {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid,
+  .report-pages main > .section.spread-06 .cards-logo-grid ul {
+    position: static;
+    display: block;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid .cards-logo-grid-item {
+    position: absolute;
+    display: block;
+    aspect-ratio: auto;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid .cards-logo-grid-logo img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    object-fit: fill;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(1) {
+    /* J.P. Morgan */
+    top: 139px;
+    left: 173px;
+    width: 126px;
+    height: 26px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(2) {
+    /* Morgan Stanley */
+    top: 142px;
+    left: 351px;
+    width: 139px;
+    height: 21px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(3) {
+    /* Citi */
+    top: 135px;
+    left: 585px;
+    width: 52px;
+    height: 34px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(4) {
+    /* Samsung */
+    top: 129px;
+    left: 766px;
+    width: 139px;
+    height: 46px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(5) {
+    /* Warner Music Group */
+    top: 130px;
+    left: 968px;
+    width: 114.5px;
+    height: 44.5px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(6) {
+    /* Publicis Groupe */
+    top: 119px;
+    left: 1179px;
+    width: 67px;
+    height: 65px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(7) {
+    /* Bank of America */
+    top: 283px;
+    left: 150px;
+    width: 173.5px;
+    height: 17px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(8) {
+    /* CBRE */
+    top: 281px;
+    left: 379px;
+    width: 84px;
+    height: 21px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(9) {
+    /* Arup */
+    top: 276px;
+    left: 560px;
+    width: 103px;
+    height: 31px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(10) {
+    /* Eversheds Sutherland */
+    top: 279px;
+    left: 783px;
+    width: 104px;
+    height: 25px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(11) {
+    /* L'Oreal */
+    top: 278px;
+    left: 973px;
+    width: 103px;
+    height: 28px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(12) {
+    /* P&G */
+    top: 274px;
+    left: 1172px;
+    width: 81px;
+    height: 35px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(13) {
+    /* McKinsey */
+    top: 431px;
+    left: 156px;
+    width: 161px;
+    height: 18px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(14) {
+    /* BCG */
+    top: 428px;
+    left: 390px;
+    width: 61px;
+    height: 25px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(15) {
+    /* LVMH */
+    top: 429px;
+    left: 569px;
+    width: 86px;
+    height: 22px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(16) {
+    /* Signify */
+    top: 426px;
+    left: 778px;
+    width: 115px;
+    height: 28px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(17) {
+    /* Radisson Hotels */
+    top: 425px;
+    left: 961.5px;
+    width: 125.5px;
+    height: 30px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(18) {
+    /* Sandoz */
+    top: 428px;
+    left: 1144px;
+    width: 137px;
+    height: 24px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(19) {
+    /* Deloitte */
+    top: 564px;
+    left: 175px;
+    width: 124px;
+    height: 23px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(20) {
+    /* World Economic Forum */
+    top: 551px;
+    left: 381px;
+    width: 80px;
+    height: 49.5px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(21) {
+    /* ICRC */
+    top: 540px;
+    left: 582px;
+    width: 60px;
+    height: 70px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(22) {
+    /* Roche */
+    top: 554.5px;
+    left: 794px;
+    width: 81px;
+    height: 42px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(23) {
+    /* Heidrick & Struggles */
+    top: 571px;
+    left: 940px;
+    width: 157px;
+    height: 9px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(24) {
+    /* UNFPA */
+    top: 549px;
+    left: 1146px;
+    width: 113px;
+    height: 52px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(25) {
+    /* Google */
+    top: 696px;
+    left: 174px;
+    width: 126px;
+    height: 40px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(26) {
+    /* Salesforce */
+    top: 682px;
+    left: 372px;
+    width: 97px;
+    height: 68px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(27) {
+    /* Amazon */
+    top: 701px;
+    left: 562px;
+    width: 100px;
+    height: 30px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(28) {
+    /* Bain & Company */
+    top: 707px;
+    left: 754px;
+    width: 162px;
+    height: 18px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(29) {
+    /* Walt Disney */
+    top: 672px;
+    left: 952px;
+    width: 133px;
+    height: 88px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(30) {
+    /* Andersen Legal */
+    top: 696px;
+    left: 1136px;
+    width: 133px;
+    height: 41px;
+  }
+
+  /* caption, right page bottom (not :last-child: the single-page modes append a .page-snap) */
+  .report-pages main > .section.spread-06 > .cards-logo-grid-wrapper ~ .default-content-wrapper {
+    top: 822px;
+    left: calc(var(--x0) + 1016px);
+    width: 290px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper p {
+    margin: 0;
+    font-size: 12.87px;
+    line-height: 16px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper p em {
+    font-size: inherit;
+    font-style: normal;
+  }
+}

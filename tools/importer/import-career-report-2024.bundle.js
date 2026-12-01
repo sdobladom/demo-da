@@ -758,6 +758,136 @@ var CustomImportScript = (() => {
     ];
   }
 
+  // tools/importer/spreads/spread-13.js
+  function popupParam(h, buttonRef) {
+    if (!buttonRef) return null;
+    const m = h.actions(buttonRef).join(" ").replace(/&quot;/g, '"').match(/"param":\s*"(\d+)\/?"/);
+    return m ? m[1] : null;
+  }
+  function popupContent(h, id, known = []) {
+    if (!id) return null;
+    const pop = h.document.querySelector(`[data-cr-popup="${id}"]`);
+    if (!pop) return null;
+    const ps = h.paras(pop);
+    const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const seen = known.map(norm);
+    const quote = ps.filter((t) => t.length > 80);
+    const extra = ps.filter((t) => t.length <= 80 && !seen.includes(norm(t)));
+    return { quote, extra };
+  }
+  function boldRuns(h, pEl) {
+    const spans = h.$$('span[id^="_idTextSpan"]', pEl);
+    if (!spans.length) return [h.ws(pEl.textContent)];
+    const runs3 = [];
+    let prevTop = null;
+    spans.forEach((sp) => {
+      let t = sp.textContent.replace(/Bridgeand/g, "Bridge and");
+      const m = (sp.getAttribute("style") || "").match(/top:\s*([-\d.]+)px/);
+      const top = m ? m[1] : prevTop;
+      const last = runs3.length ? runs3[runs3.length - 1].text : "";
+      if (last && prevTop !== null && top !== prevTop && !/\s$/.test(last) && !/^\s/.test(t) && !/-$/.test(last)) t = ` ${t}`;
+      prevTop = top;
+      const cs = sp.ownerDocument.defaultView ? sp.ownerDocument.defaultView.getComputedStyle(sp) : null;
+      const bold = !!cs && (/bold/i.test(cs.fontFamily) || Number(cs.fontWeight) >= 600);
+      if (runs3.length && runs3[runs3.length - 1].bold === bold) runs3[runs3.length - 1].text += t;
+      else runs3.push({ text: t, bold });
+    });
+    const nodes = [];
+    runs3.forEach((r, i) => {
+      let text = r.text.replace(/\s+/g, " ");
+      if (i === 0) text = text.trimStart();
+      if (i === runs3.length - 1) text = text.trimEnd();
+      if (i > 0 && runs3[i - 1].bold) text = text.replace(/^\s+(?=[,.;:])/, "");
+      if (!r.bold || !text.trim()) {
+        nodes.push(text);
+        return;
+      }
+      const lead = text.match(/^\s*/)[0];
+      const trail = text.match(/\s*$/)[0];
+      if (lead) nodes.push(lead);
+      nodes.push(h.strong(text.trim()));
+      if (trail) nodes.push(trail);
+    });
+    return nodes;
+  }
+  function boldParas(h, ref) {
+    const el = h.byId(ref);
+    if (!el) return [];
+    return h.$$("p", el).filter((pe) => h.ws(pe.textContent)).map((pe) => h.p(...boldRuns(h, pe)));
+  }
+  var QUOTE = (t) => /^[“"«]/.test(t) ? t : `\u201C${t.replace(/^[“"]|[”"]$/g, "")}\u201D`;
+  function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = null, opts = {}) {
+    let lines = h.paras(textRef).map((t) => t.replace(/Bridgeand/g, "Bridge and"));
+    const lineEls = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
+    let rich = lines.length === lineEls.length;
+    if (lines.length === 2) {
+      const ps = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
+      const spans = ps[1] ? h.$$('span[id^="_idTextSpan"]', ps[1]) : [];
+      const cut = spans.findIndex((sp) => sp.className !== spans[0].className);
+      if (spans.length && cut > 0) {
+        const first = h.ws(spans.slice(0, cut).map((sp) => sp.textContent).join(""));
+        const second = h.ws(spans.slice(cut).map((sp) => sp.textContent).join(""));
+        if (first.length > 10 && second.length > 10) {
+          lines = [lines[0], first, second];
+          rich = false;
+        }
+      }
+    }
+    const [name, ...rest] = lines;
+    const pop = popupContent(h, popupParam(h, buttonRef), lines);
+    const lineNodes = rest.map((t, i) => h.p(...rich ? boldRuns(h, lineEls[i + 1]) : [t]));
+    if (opts.roleInQuote) {
+      const [company, ...roles] = lineNodes;
+      const popup = [
+        ...pop ? pop.quote.map((t) => h.p(QUOTE(t))) : [],
+        ...roles,
+        ...pop ? pop.extra.map((t) => h.p(t)) : []
+      ];
+      const card = [h.p(h.strong(name || "")), company];
+      if (popup.length) card.push(h.el("blockquote", null, popup));
+      const srcR = h.imgSrcs(imgRef).find((u) => !/\.png(\?|$)/i.test(u)) || h.imgSrc(imgRef);
+      return [srcR ? h.img(srcR, alt || (name ? `Portrait of ${name}` : "")) : null, card];
+    }
+    const body = [h.p(h.strong(name || "")), ...lineNodes];
+    if (pop) {
+      pop.extra.forEach((t) => body.push(h.p(t)));
+      pop.quote.forEach((t) => body.push(h.p(QUOTE(t))));
+    }
+    const src = h.imgSrcs(imgRef).find((u) => !/\.png(\?|$)/i.test(u)) || h.imgSrc(imgRef);
+    const image = src ? h.img(src, alt || (name ? `Portrait of ${name}` : "")) : null;
+    return [image, body];
+  }
+  function spread13(h) {
+    const cards = [
+      ["_idContainer2704", "_idContainer2704", "_idContainer2721"],
+      // Rodrigo Albero — Goldman Sachs
+      ["_idContainer2710", "_idContainer2710", "_idContainer2743"],
+      // Francesca Maria Cometti — AlphaSights
+      ["_idContainer2707", "_idContainer2707", "_idContainer2732"],
+      // Silvia Munté — One Trust
+      ["_idContainer2639", "_idContainer2639", "_idContainer2650"],
+      // Laura Borja Mendoza — BNP Paribas
+      ["_idContainer2625", "_idContainer2625", "_idContainer2636"],
+      // Ahmed El Gamal — Jumeirah Hotels
+      ["_idContainer2611", "_idContainer2611", "_idContainer2622"],
+      // Gabriela Ramos — UNESCO
+      ["_idContainer2662", "_idContainer2663", "_idContainer2674"],
+      // Fernando Palomo Toledo — Holcim España
+      ["_idContainer2675", "_idContainer2676", "_idContainer2687"],
+      // Gonzalo Astolfi Espinosa — Resify
+      ["_idContainer2690", "_idContainer2690", "_idContainer2701"]
+      // María Lara Pecero — Design Bridge and Partners
+    ];
+    return [
+      h.h(2, h.text("_idContainer2607")),
+      ...h.paras("_idContainer2608").map((t) => h.p(t)),
+      // the spread: title + intro beside the first 3 cards, then the row of 6 cards below
+      // (two cards-profile blocks; the layout comes from the spread-13 section style)
+      h.block("cards-profile", cards.slice(0, 3).map(([img, txt, btn]) => profileRow(h, img, txt, btn, null, { roleInQuote: true }))),
+      h.block("cards-profile", cards.slice(3).map(([img, txt, btn]) => profileRow(h, img, txt, btn, null, { roleInQuote: true })))
+    ];
+  }
+
   // tools/importer/spreads/spread-12.js
   var BOLD = "CharOverride-48";
   function richPara(h, pEl) {
@@ -802,119 +932,9 @@ var CustomImportScript = (() => {
         h.img(v.poster, "Top employers meet top talent at IE University\u2019s Career Forum"),
         h.p(h.a(v.src, v.src)),
         h.p(h.a("https://ieu-brochures.ie.edu/2429964.mp4", "https://ieu-brochures.ie.edu/2429964.mp4")),
-        h.p(h.text("_idContainer2606"))
+        ...boldParas(h, "_idContainer2606")
+        // "IE University’s Career Forum." is bold in the source
       ]]])
-    ];
-  }
-
-  // tools/importer/spreads/spread-13.js
-  function popupParam(h, buttonRef) {
-    if (!buttonRef) return null;
-    const m = h.actions(buttonRef).join(" ").replace(/&quot;/g, '"').match(/"param":\s*"(\d+)\/?"/);
-    return m ? m[1] : null;
-  }
-  function popupContent(h, id, known = []) {
-    if (!id) return null;
-    const pop = h.document.querySelector(`[data-cr-popup="${id}"]`);
-    if (!pop) return null;
-    const ps = h.paras(pop);
-    const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
-    const seen = known.map(norm);
-    const quote = ps.filter((t) => t.length > 80);
-    const extra = ps.filter((t) => t.length <= 80 && !seen.includes(norm(t)));
-    return { quote, extra };
-  }
-  function boldRuns(h, pEl) {
-    const spans = h.$$('span[id^="_idTextSpan"]', pEl);
-    if (!spans.length) return [h.ws(pEl.textContent)];
-    const runs3 = [];
-    let prevTop = null;
-    spans.forEach((sp) => {
-      let t = sp.textContent.replace(/Bridgeand/g, "Bridge and");
-      const m = (sp.getAttribute("style") || "").match(/top:\s*([-\d.]+)px/);
-      const top = m ? m[1] : prevTop;
-      const last = runs3.length ? runs3[runs3.length - 1].text : "";
-      if (last && prevTop !== null && top !== prevTop && !/\s$/.test(last) && !/^\s/.test(t) && !/-$/.test(last)) t = ` ${t}`;
-      prevTop = top;
-      const cs = sp.ownerDocument.defaultView ? sp.ownerDocument.defaultView.getComputedStyle(sp) : null;
-      const bold = !!cs && (/bold/i.test(cs.fontFamily) || Number(cs.fontWeight) >= 600);
-      if (runs3.length && runs3[runs3.length - 1].bold === bold) runs3[runs3.length - 1].text += t;
-      else runs3.push({ text: t, bold });
-    });
-    const nodes = [];
-    runs3.forEach((r, i) => {
-      let text = r.text.replace(/\s+/g, " ");
-      if (i === 0) text = text.trimStart();
-      if (i === runs3.length - 1) text = text.trimEnd();
-      if (!r.bold || !text.trim()) {
-        nodes.push(text);
-        return;
-      }
-      const lead = text.match(/^\s*/)[0];
-      const trail = text.match(/\s*$/)[0];
-      if (lead) nodes.push(lead);
-      nodes.push(h.strong(text.trim()));
-      if (trail) nodes.push(trail);
-    });
-    return nodes;
-  }
-  var QUOTE = (t) => /^[“"«]/.test(t) ? t : `\u201C${t.replace(/^[“"]|[”"]$/g, "")}\u201D`;
-  function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = null) {
-    let lines = h.paras(textRef).map((t) => t.replace(/Bridgeand/g, "Bridge and"));
-    const lineEls = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
-    let rich = lines.length === lineEls.length;
-    if (lines.length === 2) {
-      const ps = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
-      const spans = ps[1] ? h.$$('span[id^="_idTextSpan"]', ps[1]) : [];
-      const cut = spans.findIndex((sp) => sp.className !== spans[0].className);
-      if (spans.length && cut > 0) {
-        const first = h.ws(spans.slice(0, cut).map((sp) => sp.textContent).join(""));
-        const second = h.ws(spans.slice(cut).map((sp) => sp.textContent).join(""));
-        if (first.length > 10 && second.length > 10) {
-          lines = [lines[0], first, second];
-          rich = false;
-        }
-      }
-    }
-    const [name, ...rest] = lines;
-    const pop = popupContent(h, popupParam(h, buttonRef), lines);
-    const body = [h.p(h.strong(name || "")), ...rest.map((t, i) => h.p(...rich ? boldRuns(h, lineEls[i + 1]) : [t]))];
-    if (pop) {
-      pop.extra.forEach((t) => body.push(h.p(t)));
-      pop.quote.forEach((t) => body.push(h.p(QUOTE(t))));
-    }
-    const src = h.imgSrcs(imgRef).find((u) => !/\.png(\?|$)/i.test(u)) || h.imgSrc(imgRef);
-    const image = src ? h.img(src, alt || (name ? `Portrait of ${name}` : "")) : null;
-    return [image, body];
-  }
-  function spread13(h) {
-    const cards = [
-      ["_idContainer2704", "_idContainer2704", "_idContainer2721"],
-      // Rodrigo Albero — Goldman Sachs
-      ["_idContainer2710", "_idContainer2710", "_idContainer2743"],
-      // Francesca Maria Cometti — AlphaSights
-      ["_idContainer2707", "_idContainer2707", "_idContainer2732"],
-      // Silvia Munté — One Trust
-      ["_idContainer2639", "_idContainer2639", "_idContainer2650"],
-      // Laura Borja Mendoza — BNP Paribas
-      ["_idContainer2625", "_idContainer2625", "_idContainer2636"],
-      // Ahmed El Gamal — Jumeirah Hotels
-      ["_idContainer2611", "_idContainer2611", "_idContainer2622"],
-      // Gabriela Ramos — UNESCO
-      ["_idContainer2662", "_idContainer2663", "_idContainer2674"],
-      // Fernando Palomo Toledo — Holcim España
-      ["_idContainer2675", "_idContainer2676", "_idContainer2687"],
-      // Gonzalo Astolfi Espinosa — Resify
-      ["_idContainer2690", "_idContainer2690", "_idContainer2701"]
-      // María Lara Pecero — Design Bridge and Partners
-    ];
-    return [
-      h.h(2, h.text("_idContainer2607")),
-      ...h.paras("_idContainer2608").map((t) => h.p(t)),
-      // the spread: title + intro beside the first 3 cards, then the row of 6 cards below
-      // (two cards-profile blocks; the layout comes from the spread-13 section style)
-      h.block("cards-profile", cards.slice(0, 3).map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
-      h.block("cards-profile", cards.slice(3).map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
     ];
   }
 
@@ -1292,7 +1312,9 @@ var CustomImportScript = (() => {
       text: "_idContainer3985",
       video: "_idContainer3986",
       play: "_idContainer4015",
-      stats: [["_idContainer4018", "_idContainer4019"], ["_idContainer4017", "_idContainer4016"]]
+      stats: [["_idContainer4018", "_idContainer4019"], ["_idContainer4017", "_idContainer4016"]],
+      logo: "logo-ycp-white"
+      // _idContainer4011 (glyph composite, rendered to an icon)
     },
     {
       // Micro-Internship Program — partner logos as media
@@ -1309,7 +1331,9 @@ var CustomImportScript = (() => {
         ["_idContainer4065", "Quevana"],
         ["_idContainer4066", "U4Impact"]
       ],
-      stats: [["_idContainer4052", "_idContainer4053"], ["_idContainer4054", "_idContainer4055"]]
+      stats: [["_idContainer4052", "_idContainer4053"], ["_idContainer4054", "_idContainer4055"]],
+      logo: "logo-mip-white"
+      // _idContainer4047
     },
     {
       // IE Shadowing
@@ -1321,13 +1345,17 @@ var CustomImportScript = (() => {
       // IE Projects
       text: "_idContainer4082",
       image: ["_idContainer4096", "IE University students working on a project"],
-      stats: [["_idContainer4100", "_idContainer4101"], ["_idContainer4097", "_idContainer4098"]]
+      stats: [["_idContainer4100", "_idContainer4101"], ["_idContainer4097", "_idContainer4098"]],
+      logo: "logo-ie-projects-white"
+      // _idContainer4095
     },
     {
       // Young Volunteer Experience
       text: "_idContainer4105",
       image: ["_idContainer4106", "IE University students volunteering"],
-      stats: [["_idContainer4141", "_idContainer4143"], ["_idContainer4142", "_idContainer4144"], ["_idContainer4146", "_idContainer4147"]]
+      stats: [["_idContainer4141", "_idContainer4143"], ["_idContainer4142", "_idContainer4144"], ["_idContainer4146", "_idContainer4147"]],
+      logo: "logo-yve-white"
+      // _idContainer4140
     }
   ];
   var youtubeWatch2 = (u) => {
@@ -1349,7 +1377,7 @@ var CustomImportScript = (() => {
         media = h.imgFrom(s.image[0], s.image[1]);
       }
       const stats = s.stats.map(([v, l]) => h.p(h.strong(h.text(v)), " ", h.text(l)));
-      return [media, [h.h(3, title), ...desc.map((t) => h.p(t)), ...stats]];
+      return [media, [h.h(3, title), ...desc.map((t) => h.p(t)), ...stats, s.logo ? h.p(`:${s.logo}:`) : null]];
     });
     return [
       h.h(2, h.text("_idContainer3959")),
@@ -1373,7 +1401,7 @@ var CustomImportScript = (() => {
       const value = h.$('p[class^="Quote_"]', state);
       const label = h.$('p[class^="Body_"]', state);
       if (!value) return null;
-      return [h.p(h.ws(value.textContent)), h.p(label ? h.ws(label.textContent) : "")];
+      return [h.p(h.ws(value.textContent)), label ? h.p(...boldRuns(h, label)) : h.p("")];
     }).filter(Boolean);
     const pdf = (h.actions("_idContainer4433").join(" ").match(/goToDestination\('([^']+)'/) || [])[1];
     return [

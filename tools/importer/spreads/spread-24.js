@@ -1,4 +1,5 @@
 /* eslint-disable */
+import { boldRuns } from './spread-13.js';
 // Spread 24 — Young Corporate Program (pages 49-50): H2 + intro | stacked accordion of
 // 4 academic years (students / companies) | bar chart of 6 outcome percentages |
 // closing paragraph + Learn more (PDF).
@@ -23,7 +24,8 @@ export default function spread24(h) {
     const value = h.$('p[class^="Quote_"]', state);
     const label = h.$('p[class^="Body_"]', state);
     if (!value) return null;
-    return [h.p(h.ws(value.textContent)), h.p(label ? h.ws(label.textContent) : '')];
+    // the label keeps its bold run ("positive impact"), as in the source
+    return [h.p(h.ws(value.textContent)), label ? h.p(...boldRuns(h, label)) : h.p('')];
   }).filter(Boolean);
 
   const pdf = (h.actions('_idContainer4433').join(' ').match(/goToDestination\('([^']+)'/) || [])[1];

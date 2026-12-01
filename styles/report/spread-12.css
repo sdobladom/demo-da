@@ -1,0 +1,142 @@
+/* Report spread 12: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-12 {
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* each page column spans the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-12 > .split-col {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720px);
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* the second-page snap point sits exactly one page box down (no section child margin) */
+  .report-pages main > .section.spread-12 > .page-snap {
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12 > .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  /* left page: title (Gotham Bold 69px, two lines) + lead (Gotham Medium 24px) */
+  .report-pages main > .section.spread-12 .split-col-left > .default-content-wrapper {
+    top: 0;
+    left: 153px;
+    width: 540px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper h2 {
+    width: 480px;
+    max-width: none;
+    margin: 33px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper p {
+    width: 535px;
+    max-width: none;
+    margin: 17px 0 0;
+    font-size: 24px;
+    line-height: 28.78px;
+    letter-spacing: -0.22px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper p strong {
+    font-weight: 500;
+  }
+
+  /* gallery: 530x394 frame, arrows and caption below it */
+  .report-pages main > .section.spread-12 .split-col-left > .carousel-media-wrapper {
+    top: 386px;
+    left: 155px;
+    width: 530px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media {
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-slide-media {
+    aspect-ratio: auto;
+    height: 394px;
+    border-radius: 12px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-slide-content.carousel-media-slide-caption {
+    max-width: 228px;
+    min-height: 35px;
+    margin-top: 18px;
+    font-size: 13.46px;
+    line-height: 16.15px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-controls {
+    position: absolute;
+    top: 408px;
+    left: 0;
+    gap: 16px;
+    margin: 0;
+  }
+
+  /* right page: video frame 497x684 + caption */
+  .report-pages main > .section.spread-12 .split-col-right > .video-poster-wrapper {
+    top: 89px;
+    left: 769px;
+    width: 514px;
+  }
+
+  .report-pages main > .section.spread-12.split .split-col-right > .video-poster-wrapper:first-child .video-poster {
+    width: 514px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12.split .split-col-right .video-poster .video-poster-media {
+    width: 497px;
+    max-width: none;
+    height: 684px;
+    margin: 0;
+    border-radius: 14px;
+  }
+
+  .report-pages main > .section.spread-12 .video-poster .video-poster-image,
+  .report-pages main > .section.spread-12 .video-poster .video-poster-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* caption: Gotham Book, the strong part ("IE University's Career Forum.") Gotham Bold sky */
+  .report-pages main > .section.spread-12 .video-poster .video-poster-caption {
+    max-width: 252px;
+    margin-top: 24px;
+    font-size: 13.46px;
+    font-weight: 400;
+    line-height: 17px;
+    letter-spacing: -0.08px;
+  }
+
+  .report-pages main > .section.spread-12 .video-poster .video-poster-caption strong {
+    color: var(--ie-sky);
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,226 @@
+/* Report spread 14: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-14 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+
+    /* unhinted glyph advances: text widths scale linearly with the page zoom, so the spread's
+     * line breaks hold at every viewport */
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-14 > .split-col {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-14 .split-col > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title, intro and button: left page */
+  .report-pages main > .section.spread-14 > .split-col-left {
+    top: 35px;
+    left: calc(var(--spread-x) + 152px);
+    width: 537px;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.5px;
+    letter-spacing: -0.03em;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper p {
+    display: flow-root;
+    max-width: 470px;
+    margin: 58px 0 0 2px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 28.75px;
+    letter-spacing: -0.008em;
+  }
+
+  /* the intro's 9 lines break as on the spread: a right float shaped as a staircase gives each
+   * line its own measure (one per 28.75px line, each well inside the range that keeps the
+   * spread's words on it) */
+  .report-pages main > .section.spread-14 .default-content-wrapper p:not(.button-wrapper)::before {
+    content: '';
+    float: right;
+    width: 50px;
+    height: 258.75px;
+    shape-outside: polygon(10px 0, 10px 27.75px, 50px 27.75px, 50px 58.5px, 0 58.5px, 0 114px, 20px 114px, 20px 144.75px, 0 144.75px, 0 171.5px, 50px 171.5px, 50px 202.25px, 27.5px 202.25px, 27.5px 258.75px, 50px 258.75px, 50px 0);
+  }
+
+  /* "Learn more" at its spread position, whatever the intro's height */
+  .report-pages main > .section.spread-14 .default-content-wrapper p.button-wrapper {
+    position: absolute;
+    top: 553px;
+    left: 2px;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper a.button {
+    box-sizing: border-box;
+    width: 138px;
+    height: 37px;
+    padding: 0 14px;
+    font-size: 14.63px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+
+  /* 6 graduates: right page, 3 x 2 */
+  .report-pages main > .section.spread-14 > .split-col-right {
+    top: 80px;
+    left: calc(var(--spread-x) + 739px);
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-list {
+    grid-template-columns: 188px 191px 176px;
+    grid-template-rows: 390px auto;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body {
+    gap: 4px;
+    padding-top: 16px;
+    margin-inline: -10px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body p.cards-profile-name {
+    white-space: nowrap;
+  }
+
+  /* degree / role lines: greedy wrapping in a centred box sized per card so the lines break
+   * where the spread breaks them (no text-wrap: balance, which re-breaks InDesign's lines); each
+   * width sits inside the range that keeps the spread's breaks at 1440, 768 and 375 */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body p:not(.cards-profile-name) {
+    align-self: center;
+    width: 176px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  /* Charlotte: "Bachelor in Communication / and Digital Media" */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(1) .cards-profile-degree {
+    width: 171px;
+  }
+
+  /* Svietlana: "Bachelor in / International Relations", "Assistant Auditor / at KPMG, Ukraine" */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(3) .cards-profile-degree {
+    width: 136px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(3) .cards-profile-role {
+    width: 108px;
+  }
+
+  /* Ricardo: "Customer Growth Associate / at Google, Ireland" */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-role {
+    width: 170px;
+  }
+
+  /* Araceli: "Dual Degree in Business / Administration & Data / and Business Analytics",
+   * "Development Representative / at Salesforce, Ireland" (condensed as on the spread) */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-degree {
+    width: 145.5px;
+    margin-top: 2px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-role {
+    width: 165.5px;
+    margin-top: -4px;
+    letter-spacing: -0.03em;
+  }
+
+  /* Charlotte: "Mountain Partnership / Secretariat Intern / at FAO, Italy": the first line is wider than the next ones; a right float below the first line
+   * narrows the others, the same negative text-indent widens line 1, and the box is shifted by
+   * half the float to stay centred */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(1) .cards-profile-role {
+    position: relative;
+    left: 10.5px;
+    width: 129px;
+    text-indent: -21px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(1) .cards-profile-role::before {
+    content: '';
+    float: right;
+    width: 21px;
+    height: 42px;
+    shape-outside: inset(14.5px 0 0);
+  }
+
+  /* Tomas: "Associate Consultant / at Mastercard, Portugal": the first line is narrower than the next; a one-line right float plus the
+   * same text-indent on the left narrow only that line and keep it centred */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(2) .cards-profile-role {
+    width: 176px;
+    text-indent: 23px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(2) .cards-profile-role::before {
+    content: '';
+    float: right;
+    width: 23px;
+    height: 14px;
+  }
+
+  /* Ricardo: "Dual Degree in Business / Administration / & International Relations": only the middle line is narrow; one float from each side (card body ::before on
+   * the left, degree ::before on the right), shaped to that line, narrow it symmetrically */
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-card-body {
+    display: block;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-card-body p:not(.cards-profile-name) {
+    margin: 4px auto 0;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-card-body::before {
+    content: '';
+    float: left;
+    width: 52.5px;
+    height: 46px;
+    shape-outside: inset(32.5px 0 0.5px);
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-degree::before {
+    content: '';
+    float: right;
+    width: 42.5px;
+    height: 28px;
+    shape-outside: inset(14.5px 0 0.5px);
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) {
+    margin-left: -1px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(6) {
+    margin-left: 1px;
+  }
+}

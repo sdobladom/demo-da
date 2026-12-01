@@ -1,0 +1,222 @@
+/* Report spread 18: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-18 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+
+    /* unhinted glyph advances: text widths scale linearly with the page zoom, so the spread's
+     * line breaks hold at every viewport */
+    text-rendering: geometricprecision;
+  }
+
+  /* one 599 x 855 box per page; their parts are placed in page coordinates */
+  .report-pages main > .section.spread-18 > .split-col {
+    position: absolute;
+    top: 0;
+    width: 599px;
+    height: 855px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-18 > .split-col-left {
+    left: calc(var(--spread-x) + 120px);
+  }
+
+  .report-pages main > .section.spread-18 > .split-col-right {
+    left: calc(var(--spread-x) + 719px);
+  }
+
+  .report-pages main > .section.spread-18 .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(1) {
+    top: 34px;
+    left: 32px;
+    width: 532px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.2px;
+    letter-spacing: -0.0267em;
+  }
+
+  /* video: 524 x 578 rounded frame */
+  .report-pages main > .section.spread-18 .split-col-left > .video-poster-wrapper {
+    top: 204px;
+    left: 38.5px;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster {
+    width: 524px;
+    max-width: none;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster .video-poster-media {
+    height: 578px;
+    border-radius: 15px;
+  }
+
+  /* poster scaled to the source video frame (542 x 625), cropped by the rounded 524 x 578 mask */
+  .report-pages main > .section.spread-18 .video-poster .video-poster-image img {
+    width: 542px;
+    max-width: none;
+    height: 625px;
+    margin: -21.5px 0 0 -7.6px;
+    object-fit: fill;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster .video-poster-play {
+    top: 289px;
+    left: 261px;
+  }
+
+  /* caption, right-aligned under the frame (measure keeps "…that make / IE a hub…") */
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) {
+    top: 798px;
+    left: 230.7px;
+    width: 318px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) p {
+    margin: 0;
+    font-size: 13.46px;
+    font-weight: 400;
+    line-height: 16.1px;
+    letter-spacing: -0.002em;
+    text-align: right;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) strong {
+    color: var(--ie-sky);
+  }
+
+  /* right page: stacked panels, the open one fills the stack */
+  .report-pages main > .section.spread-18 .split-col-right > .accordion-stacked-wrapper {
+    top: 79.6px;
+    left: 40px;
+    width: 524px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked {
+    --accordion-stacked-inline: 38.1px;
+
+    min-height: 738.8px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] {
+    flex: 1 0 auto;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-label,
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding: 28.3px var(--accordion-stacked-inline) 19px;
+    font-size: 29.12px;
+    line-height: 34.9px;
+    letter-spacing: -0.002em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item:last-child .accordion-stacked-item-label {
+    padding-top: 22.8px;
+    padding-bottom: 23px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding-bottom: 14.6px;
+    letter-spacing: -0.006em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body {
+    gap: 0;
+    padding-bottom: 40px;
+  }
+
+  /* body measure: wide enough for the spread's longest lines (Week, Companies, Townhall break
+   * as on the spread inside 450-470px; the lines stay inside the panel) */
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item-body p {
+    display: flow-root;
+    width: 462px;
+    max-width: none;
+    font-size: 20.31px;
+    font-weight: 400;
+    line-height: 24.4px;
+    letter-spacing: 0.004em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body p.button-wrapper {
+    margin-top: 28.6px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body a.button {
+    justify-content: space-between;
+    width: 134.6px;
+    height: 34.8px;
+    padding: 0 9px 0 12.4px;
+    font-size: 14.48px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body a.button::after {
+    font-size: 24px;
+    font-weight: 300;
+  }
+
+  /* the longer Lab text is set smaller and tighter on the source so the stack keeps its height */
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open]:nth-child(2) .accordion-stacked-item-label {
+    padding-bottom: 8px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p {
+    font-size: 17.41px;
+    line-height: 20.9px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p.button-wrapper {
+    margin-top: 27px;
+  }
+
+  /* Immersive Experience and Lab bodies: the spread's lines need different measures (line 2 of
+   * "At IE…" is short, line 4 long); a right float shaped as a staircase gives each line its own
+   * measure, well inside the range that keeps the spread's words on it at every zoom */
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(1) .accordion-stacked-item-body p:not(.button-wrapper) {
+    width: 460px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item:nth-child(1) .accordion-stacked-item-body p:not(.button-wrapper)::before {
+    content: '';
+    float: right;
+    width: 41px;
+    height: 122px;
+    shape-outside: polygon(41px 0, 41px 25.4px, 0 25.4px, 0 47.8px, 21px 47.8px, 21px 72.2px, 41px 72.2px, 41px 0);
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p:not(.button-wrapper) {
+    width: 440px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p:not(.button-wrapper)::before {
+    content: '';
+    float: right;
+    width: 47px;
+    height: 209px;
+    shape-outside: polygon(37px 0, 37px 19.9px, 47px 19.9px, 47px 63.7px, 32px 63.7px, 32px 82.6px, 37px 82.6px, 37px 103.5px, 47px 103.5px, 47px 126.4px, 4px 126.4px, 4px 147.3px, 0 147.3px, 0 166.2px, 47px 166.2px, 47px 0);
+  }
+}

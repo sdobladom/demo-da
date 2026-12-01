@@ -1,0 +1,114 @@
+/* Report spread 08: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  /* in-flow layout so an opened accordion item grows the page instead of overlapping */
+  .report-pages main > .section.spread-08 {
+    --x0: calc(50% - 720px);
+  }
+
+  .report-pages main > .section.spread-08 > :where(div:not(.page-snap)) {
+    max-width: none;
+    margin: 0 0 0 var(--x0);
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-08 > .default-content-wrapper:first-child {
+    width: 480px;
+    margin-left: calc(var(--x0) + 152px);
+
+    /* padding, not margin: the section is a plain block in the vertical mode (margins collapse) */
+    padding-top: 31px;
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    line-height: 69.5px;
+    letter-spacing: -2.05px;
+  }
+
+  /* accordion: two 398px columns at x 223 and 821, first rule at y 243 */
+  .report-pages main > .section.spread-08 > .accordion-plus-wrapper {
+    width: 996px;
+    margin-top: 73px;
+    margin-left: calc(var(--x0) + 223px);
+  }
+
+  /* fixed 200px gutter (the block's is viewport based) */
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules:has(.accordion-plus-column) {
+    gap: 0 200px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item-label {
+    padding: 27px 7px 31px 25px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item:nth-child(2) .accordion-plus-item-label {
+    padding-bottom: 33px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item-title {
+    font-size: 32.8px;
+    font-weight: 700;
+    position: relative;
+    top: 4px;
+    line-height: 37px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:first-child .accordion-plus-item:nth-child(3) .accordion-plus-item-title {
+    top: 1px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:first-child .accordion-plus-item:nth-child(4) .accordion-plus-item-title {
+    max-width: 260px;
+  }
+
+  /* "Architecture / / Design / Urbanism / / Real Estate": the lines break before the slashes,
+   * so the first line is narrowed (a float on it only) and the others fit one "/ x / y" */
+  .report-pages main > .section.spread-08 .accordion-plus-column:last-child .accordion-plus-item:nth-child(3) .accordion-plus-item-title {
+    top: 1.5px;
+    max-width: 315px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:last-child .accordion-plus-item:nth-child(3) .accordion-plus-item-title::before {
+    content: '';
+    float: right;
+    width: 120px;
+    height: 1px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus .accordion-plus-item-marker {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+  }
+
+  /* footnotes side by side at y 810, sky as in the original (selected after the accordion: the
+   * section also gets a .page-snap child in the single-page modes) */
+  .report-pages main > .section.spread-08 > .accordion-plus-wrapper ~ .default-content-wrapper {
+    display: grid;
+    grid-template-columns: 597px 522px;
+    width: 1120px;
+    margin-top: 103px;
+    margin-left: calc(var(--x0) + 155px);
+    padding-bottom: 30px;
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper p {
+    margin: 0;
+    color: var(--ie-sky);
+    font-size: 11.7px;
+    line-height: 16px;
+    letter-spacing: -0.02px;
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper p em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+}

@@ -1,0 +1,181 @@
+/* Report spread 04: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-04 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-04 > div:not(.page-snap) {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title, region line and map share one wrapper spanning the composition */
+  .report-pages main > .section.spread-04 > .default-content-wrapper:first-child {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-04 .default-content-wrapper h2 {
+    position: absolute;
+    z-index: 1;
+    top: 33px;
+    left: 155px;
+    width: 480px;
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 64.2px;
+    letter-spacing: -2.1px;
+    pointer-events: auto;
+  }
+
+  /* "Employment by Region:" sky, "52 locations" white on the second line */
+  .report-pages main > .section.spread-04 .default-content-wrapper h3 {
+    position: absolute;
+    z-index: 1;
+    top: 240px;
+    left: 156px;
+    width: 400px;
+    max-width: none;
+    margin: 0;
+    color: var(--ie-white);
+    font-size: 35.1px;
+    line-height: 38.6px;
+    letter-spacing: 0;
+    pointer-events: auto;
+  }
+
+  .report-pages main > .section.spread-04 .default-content-wrapper h3::first-line {
+    color: var(--ie-sky);
+  }
+
+  /* dotted world map with the location pins, 1059x596 */
+  .report-pages main > .section.spread-04 .default-content-wrapper p:has(.icon-graphic-employment-map) {
+    position: absolute;
+    top: 126px;
+    left: 186px;
+    width: 1059px;
+    height: 596px;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-04 .icon-graphic-employment-map,
+  .report-pages main > .section.spread-04 .icon-graphic-employment-map img {
+    display: block;
+    width: 1059px;
+    height: 597px;
+  }
+
+  /* destinations panel 555x236 */
+  .report-pages main > .section.spread-04 > .columns-media-wrapper {
+    top: 583px;
+    left: calc(var(--x0) + 152px);
+    width: 555px;
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed.columns-media-1-cols {
+    width: 555px;
+    height: 236px;
+    padding: 28px 22px 0;
+    background-color: var(--ie-blue);
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed .columns-media-col-list h4 {
+    margin: 0 0 15.5px;
+    font-size: 26.33px;
+    line-height: 30px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed .columns-media-plain {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 155px 170px auto;
+    grid-template-rows: repeat(7, 19.9px);
+    columns: auto;
+    gap: 0;
+    margin-left: 1px;
+    font-size: 14.62px;
+    line-height: 19.9px;
+  }
+
+  /* "See full list" pill; the full list opens above it, over the map */
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper {
+    z-index: 2;
+    top: 607px;
+    left: calc(var(--x0) + 541px);
+    width: 138px;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item {
+    position: relative;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-label {
+    gap: 11px;
+    width: 138px;
+    height: 35px;
+    padding: 0 0 0 14px;
+    border-width: 1px;
+    justify-content: flex-start;
+    font-size: 14.62px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-marker::before {
+    font-size: 22px;
+    font-weight: 300;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-body {
+    position: absolute;
+    bottom: 47px;
+    left: -389px;
+    box-sizing: border-box;
+    width: 555px;
+    padding: 22px 22px 18px;
+    border: 1px solid color-mix(in srgb, var(--ie-sky) 55%, transparent);
+    border-radius: 18px;
+    background-color: var(--ie-blue);
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns {
+    margin: 0;
+    columns: 3;
+    column-gap: 16px;
+    font-size: 14.62px;
+    font-weight: 700;
+    line-height: 19.9px;
+  }
+
+  /* caption, right aligned at the bottom of the right page */
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper ~ .default-content-wrapper {
+    top: 759px;
+    left: calc(var(--x0) + 861px);
+    width: 420px;
+  }
+
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper ~ .default-content-wrapper p {
+    margin: 0;
+    font-size: 21.06px;
+    line-height: 25.3px;
+    letter-spacing: -0.05px;
+    text-align: right;
+  }
+}

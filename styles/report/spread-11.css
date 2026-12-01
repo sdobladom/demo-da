@@ -1,0 +1,154 @@
+/* Report spread 11: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  .report-pages main > .section.spread-11 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-11 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-11 > .default-content-wrapper {
+    top: 33px;
+    left: calc(var(--x0) + 152px);
+    width: 480px;
+  }
+
+  .report-pages main > .section.spread-11 .default-content-wrapper h2 {
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2px;
+  }
+
+  /* rankings: four cards on a 1440x855 stage, each closed by its rule */
+  .report-pages main > .section.spread-11 > .cards-stats-wrapper {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats,
+  .report-pages main > .section.spread-11 .cards-stats ul {
+    position: static;
+    display: block;
+    height: 100%;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card {
+    position: absolute;
+    top: 0;
+    left: 152px;
+    width: 446px;
+    height: 517px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(2n) {
+    left: 749px;
+    width: 450px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) {
+    top: 517px;
+    height: 231px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body {
+    position: static;
+    display: block;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body p {
+    position: absolute;
+    left: 6px;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  /* source line: Gotham Book 19.3px, two lines */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-eyebrow {
+    top: 236px;
+    width: 300px;
+    font-size: 19.3px;
+    line-height: 26.3px;
+    text-wrap: wrap;
+  }
+
+  /* ranking name: Gotham Bold 28px, white */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-title {
+    top: 296px;
+    width: 440px;
+    font-size: 28.08px;
+    line-height: 34px;
+  }
+
+  /* number: Gotham Light "#" + Gotham Bold digits, 175.5px */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-value {
+    top: 354px;
+    left: 252px;
+    font-size: 175.5px;
+    line-height: 175.5px;
+  }
+
+  /* region: Gotham Bold 14.6px, above the rule */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-label {
+    top: 491px;
+    margin: 0;
+    font-size: 14.6px;
+    line-height: 18px;
+  }
+
+  /* second row: the first row's source lines are shared, so the duplicates sit on top of them */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-eyebrow {
+    top: -281px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(3) .cards-stats-card-body .cards-stats-title {
+    top: 22px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-card-body .cards-stats-title {
+    top: -221px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-value {
+    top: 68px;
+  }
+
+  /* numbers sit at their own x in the original */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(2) .cards-stats-card-body .cards-stats-value {
+    left: 207px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(3) .cards-stats-card-body .cards-stats-value {
+    left: 262px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-card-body .cards-stats-value {
+    left: 170px;
+    letter-spacing: -0.5px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-value .cards-stats-prefix {
+    letter-spacing: -10.5px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-label {
+    top: 204px;
+  }
+}

@@ -1,0 +1,190 @@
+/* Report spread 21: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  /* the left page is placed on the page; the right page flows so an opened program grows the section */
+  .report-pages main > .section.spread-21 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    min-height: 855px;
+    padding: 0;
+
+    /* glyph advances scale linearly with the page zoom: the same line breaks at every zoom */
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-21 .split-col {
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left {
+    position: absolute;
+    top: 0;
+    left: calc(var(--spread-x) + 152px);
+    width: 481px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-right {
+    width: 529px;
+    margin-left: calc(var(--spread-x) + 754px);
+    padding-bottom: 30px;
+  }
+
+  /* left page: kicker, title, lead, IENYC logo, street photo */
+  .report-pages main > .section.spread-21 .split-col-left p {
+    margin: 32.1px 0 0 3px;
+    font-size: 24.6px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left h2 {
+    max-width: 440px;
+    margin: 6.8px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2.2px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left p:has(picture) {
+    position: absolute;
+    top: 498.42px;
+    left: 3.1px;
+    width: 528.47px;
+    height: 322.92px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left p:has(picture) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  /* right page: building photo, "Choose your path", Learn more pill */
+  .report-pages main > .section.spread-21 .columns-media .columns-media-col {
+    position: relative;
+    display: block;
+    padding-top: 75px;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media .columns-media-img img {
+    width: 529px;
+    height: 288px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media h4 {
+    margin: 27.1px 0 0 1px;
+    font-size: 24.6px;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media p:has(strong) {
+    margin: 0.4px 0 0 1px;
+    font-size: 21.6px;
+    line-height: 25px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media p.button-wrapper {
+    position: absolute;
+    top: 407px;
+    right: 0;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media a.button {
+    width: 138px;
+    height: 35px;
+    padding: 2.6px 12px 0 13px;
+    border-width: 1px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 17px;
+    justify-content: space-between;
+  }
+
+  /* right page: the two programs, outlined boxes with a "+" */
+  .report-pages main > .section.spread-21 .split-col > .accordion-plus-wrapper {
+    margin-top: 37.5px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed {
+    gap: 18px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item {
+    min-height: 161px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-label {
+    padding: 25px 27.5px 20px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-title {
+    max-width: 280px;
+    font-size: 24.6px;
+    line-height: 26.3px;
+    letter-spacing: -0.6px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-title .accordion-plus-item-subtitle {
+    margin-top: 12.7px;
+    letter-spacing: -0.4px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus .accordion-plus-item-marker {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+    margin-top: 3.5px;
+  }
+
+  /* left page: IENYC logo and lead (most specific rules last) */
+  .report-pages main > .section.spread-21 .split-col-left p:has(.icon) {
+    margin: 19.3px 0 0 4px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left .icon img {
+    display: block;
+    width: 108px;
+    height: 36px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > h2 + p,
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > .prosemirror-editor:has(h2) + .prosemirror-editor p {
+    margin: 16.3px -9px 0 0;
+    font-size: 21.6px;
+    font-weight: 400;
+    line-height: 25.14px;
+    letter-spacing: -0.33px;
+    word-spacing: 1.3px;
+  }
+
+  /* the source line breaks of the lead (InDesign composer), via a stepped float shape */
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > h2 + p::before,
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > .prosemirror-editor:has(h2) + .prosemirror-editor p::before {
+    content: "";
+    float: right;
+    width: 490px;
+    height: 200px;
+    shape-outside: polygon(490px 0, 490px 200px, 490px 174.98px, 488px 174.98px, 488px 149.84px, 459px 149.84px, 459px 124.7px, 427px 124.7px, 427px 101.56px, 463px 101.56px, 463px 74.42px, 377px 74.42px, 377px 51.28px, 420px 51.28px, 420px 26.14px, 471px 26.14px, 471px 0);
+  }
+}

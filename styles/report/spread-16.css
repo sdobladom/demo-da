@@ -1,0 +1,177 @@
+/* Report spread 16: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+/* stylelint-disable no-descending-specificity */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-16 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    height: 855px;
+    padding: 0;
+
+    /* unhinted glyph advances: text widths scale linearly with the page zoom, so the spread's
+     * line breaks hold at every viewport */
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-16 > .cards-profile-wrapper {
+    position: absolute;
+    top: 81px;
+    left: calc(var(--spread-x) + 137px);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 12 graduates: 2 rows of two groups of three, at the spread's frame positions */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-list {
+    grid-template-columns: 190px 191px 219px 189px 191px 176px;
+    grid-template-rows: 389px auto;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(7) {
+    margin-left: -1px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(9) {
+    margin: -1px 0 0 9px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(10) {
+    margin: -1px 0 0 -4px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(11) {
+    margin-left: 1px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body {
+    gap: 4px;
+    padding-top: 16px;
+    margin-inline: -10px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body p.cards-profile-name {
+    white-space: nowrap;
+  }
+
+  /* degree / role lines: greedy wrapping in a centred box sized per card so the lines break
+   * where the spread breaks them (no text-wrap: balance, which re-breaks InDesign's lines); each
+   * width sits inside the range that keeps the spread's breaks at 1440, 768 and 375 */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body p:not(.cards-profile-name) {
+    align-self: center;
+    width: 176px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  /* "Investment Outreach Analyst / at KPMG, Jordan" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(1) .cards-profile-role {
+    width: 177px;
+  }
+
+  /* "Young Professional in Content / Creation at EPO, Germany" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(2) .cards-profile-role {
+    width: 200px;
+  }
+
+  /* "Investment Banking Off-cycle / Analyst at EFG Hermes, Egypt" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(4) .cards-profile-role {
+    width: 199px;
+  }
+
+  /* "Junior Development Program / at CBRE, Spain" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(5) .cards-profile-role {
+    width: 179px;
+  }
+
+  /* "Deals Associate M&A Transaction / Services at PwC, Spain" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-role {
+    width: 218px;
+  }
+
+  /* "Bachelor in Philosophy, / Politics, Law and Economics", "Analyst at Brunswick / Group, Italy" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(7) .cards-profile-degree {
+    width: 173px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(7) .cards-profile-role {
+    width: 145px;
+  }
+
+  /* "Credit Risk CIB Intern / at BBVA, Spain" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(8) .cards-profile-role {
+    width: 132px;
+  }
+
+  /* "Research Analyst / at IPSOS, Jordan" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(9) .cards-profile-role {
+    width: 107.5px;
+  }
+
+  /* "ETP Product Development at / VANECK, Germany" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(11) .cards-profile-role {
+    width: 200px;
+  }
+
+  /* "Bachelor in Communication / and Digital Media", "Business Development Assistant / at Landor, France" */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(12) .cards-profile-degree {
+    width: 171px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(12) .cards-profile-role {
+    width: 195px;
+  }
+
+  /* Ziad: "Dual Degree in Law / & International Relations": the first line is narrower than the next; a one-line right float plus the
+   * same text-indent on the left narrow only that line and keep it centred */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(2) .cards-profile-degree {
+    width: 176px;
+    text-indent: 28px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(2) .cards-profile-degree::before {
+    content: '';
+    float: right;
+    width: 28px;
+    height: 14px;
+  }
+
+  /* "Dual Degree in Business / Administration / & International Relations": only the middle line is narrow; one float from each side (card body ::before on
+   * the left, degree ::before on the right), shaped to that line, narrow it symmetrically */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-card-body {
+    display: block;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-card-body p:not(.cards-profile-name) {
+    margin: 4px auto 0;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-card-body::before {
+    content: '';
+    float: left;
+    width: 52.5px;
+    height: 46px;
+    shape-outside: inset(32.5px 0 0.5px);
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(6) .cards-profile-degree::before {
+    content: '';
+    float: right;
+    width: 42.5px;
+    height: 28px;
+    shape-outside: inset(14.5px 0 0.5px);
+  }
+}

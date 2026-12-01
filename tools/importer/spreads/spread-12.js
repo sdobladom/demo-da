@@ -1,4 +1,5 @@
 /* eslint-disable */
+import { boldParas } from './spread-13.js';
 // Spread 12 — Partner Companies (pages 25-26): heading, lead paragraph, photo carousel
 // (12 states of a multi-state object) | Career Forum video with caption.
 
@@ -46,7 +47,7 @@ export default function spread12(h) {
       h.img(v.poster, 'Top employers meet top talent at IE University’s Career Forum'),
       h.p(h.a(v.src, v.src)),
       h.p(h.a('https://ieu-brochures.ie.edu/2429964.mp4', 'https://ieu-brochures.ie.edu/2429964.mp4')),
-      h.p(h.text('_idContainer2606')),
+      ...boldParas(h, '_idContainer2606'), // "IE University’s Career Forum." is bold in the source
     ]]]),
   ];
 }
