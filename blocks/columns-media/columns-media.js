@@ -10,11 +10,23 @@ function optimizeImages(block) {
 
 const SOCIAL_HOST = /(^|\.)(facebook|twitter|x|linkedin|youtube|tiktok|instagram)\.com$/i;
 
+/** Path of a page without its trailing "index" (`/index` and `/` are the same page). */
+const pagePath = (pathname) => pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+
+/** The home page, wherever the site is previewed from (`/`, `/index`, `/content/index`). */
+const isHome = (pathname) => pathname === '/' || /\/index(\.html)?$/.test(pathname);
+
+/**
+ * A link to a place in this page. Authored as `#anchor`; once the content has been through the
+ * authoring tools such links can lose the hash and point at the page itself (`/` on the home page),
+ * so a link to this very page counts too.
+ */
 function isSamePageAnchor(a) {
   const url = new URL(a.href, window.location.href);
   return url.origin === window.location.origin
-    && url.pathname === window.location.pathname
-    && !!url.hash;
+    && (pagePath(url.pathname) === pagePath(window.location.pathname)
+      || (isHome(url.pathname) && isHome(window.location.pathname)))
+    && (!!url.hash || !url.search);
 }
 
 function isSocialLink(a) {
@@ -26,14 +38,21 @@ function isSocialLink(a) {
  * Resolve an in-page anchor. Falls back to a heading whose auto-generated id
  * matches the slug of the hash, so TOC links survive small id differences.
  */
-function findAnchorTarget(hash) {
-  const id = decodeURIComponent(hash.replace(/^#/, ''));
-  if (!id) return null;
-  const direct = document.getElementById(id);
-  if (direct) return direct;
-  const slug = toClassName(id);
-  return [...document.querySelectorAll('main h1, main h2, main h3')]
-    .find((h) => h.id === slug || toClassName(h.textContent) === slug) || null;
+function findAnchorTarget(hash, text) {
+  const headings = [...document.querySelectorAll('main h1, main h2, main h3')];
+  const id = decodeURIComponent((hash || '').replace(/^#/, ''));
+  if (id) {
+    const direct = document.getElementById(id);
+    if (direct) return direct;
+    const slug = toClassName(id);
+    const found = headings.find((h) => h.id === slug || toClassName(h.textContent) === slug);
+    if (found) return found;
+  }
+  // a link without its anchor: the heading that carries the link text
+  const label = toClassName(text || '');
+  if (!label) return null;
+  return headings.find((h) => toClassName(h.textContent) === label)
+    || headings.find((h) => toClassName(h.textContent).includes(label)) || null;
 }
 
 function decorateAnchors(block) {
@@ -42,10 +61,14 @@ function decorateAnchors(block) {
     const url = new URL(a.href, window.location.href);
     a.classList.add('columns-media-anchor');
     a.addEventListener('click', (e) => {
-      const target = findAnchorTarget(url.hash);
-      if (!target) return;
+      const target = findAnchorTarget(url.hash, a.textContent.trim());
+      if (!target) {
+        if (!url.hash) e.preventDefault(); // the page itself: don't reload it
+        return;
+      }
       e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // report pages: turn to the page (section) that holds the target
+      (target.closest('main > .section') || target).scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' });
       window.history.pushState(null, '', `#${target.id || url.hash.slice(1)}`);
     });
   });
