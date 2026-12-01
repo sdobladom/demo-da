@@ -1,15 +1,21 @@
+/*
+ * carousel-media — flipbook multi-state frames (spreads 12 and 23).
+ * Sizes are on-screen sizes of the 1440px flipbook view: InDesign px x 0.05 x 0.585.
+ * Media frame: 529 x 393, radius 16px. Arrows: 35px sky outline rings.
+ */
+.carousel-media {
+  position: relative;
+  container-type: inline-size;
+}
+
 .carousel-media .carousel-media-slides-container {
   position: relative;
 }
 
-.carousel-media .carousel-media-slides,
-.carousel-media .carousel-media-indicators {
+.carousel-media .carousel-media-slides {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.carousel-media .carousel-media-slides {
   display: flex;
   scroll-snap-type: x mandatory;
   overflow: scroll clip;
@@ -25,15 +31,16 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 24px;
   width: 100%;
 }
 
+/* media frame */
 .carousel-media .carousel-media-slide-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 529 / 393;
   overflow: hidden;
+  border-radius: var(--radius-m);
 }
 
 .carousel-media .carousel-media-slide-media picture,
@@ -43,30 +50,70 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
   border: 0;
+}
+
+.carousel-media .carousel-media-slide-media p {
+  margin: 0;
+}
+
+/* EDS wraps a cell's bare images in one paragraph: lay the logos out directly */
+.carousel-media .carousel-media-slide-media-logos p {
+  display: contents;
 }
 
 .carousel-media .carousel-media-slide-media img,
 .carousel-media .carousel-media-slide-media .teaser-loop {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+.carousel-media .carousel-media-embed {
+  background-color: #000;
+}
+
+/* logo wall: white rounded panel, 3 columns of 139 x 68 logos */
+.carousel-media .carousel-media-slide-media.carousel-media-slide-media-logos {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background-color: var(--ie-white);
+}
+
+.carousel-media .carousel-media-slide-media-logos picture {
+  position: static;
+  flex: 0 0 calc((100% - 24px) / 3);
+  width: auto;
+  height: auto;
+  aspect-ratio: 139 / 68;
+}
+
+.carousel-media .carousel-media-slide-media-logos img {
+  object-fit: contain;
+}
+
+/* play button: 99px white outline ring with a 43 x 51 triangle */
 .carousel-media .carousel-media-play {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
-  width: 64px;
-  height: 64px;
+  width: 99px;
+  height: 99px;
   margin: 0;
   padding: 0;
-  border: 2px solid #fff;
+  border: 2px solid var(--ie-white);
   border-radius: 50%;
-  background-color: rgb(0 0 0 / 25%);
+  background-color: transparent;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .carousel-media .carousel-media-play::before {
@@ -75,13 +122,77 @@
   top: 50%;
   left: calc(50% + 3px);
   transform: translate(-50%, -50%);
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 20px solid #fff;
+  border-top: 25px solid transparent;
+  border-bottom: 25px solid transparent;
+  border-left: 43px solid var(--ie-white);
 }
 
-.carousel-media .carousel-media-slide-content > :first-child {
-  margin-top: 0;
+.carousel-media .carousel-media-play:hover {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+.carousel-media .carousel-media-play:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: 4px;
+}
+
+/* content: Gotham Bold sky h3, Gotham Book white text */
+.carousel-media .carousel-media-slide-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 35px;
+  color: var(--ie-white);
+}
+
+.carousel-media .carousel-media-slide-content h1,
+.carousel-media .carousel-media-slide-content h2,
+.carousel-media .carousel-media-slide-content h3,
+.carousel-media .carousel-media-slide-content h4,
+.carousel-media .carousel-media-slide-content p {
+  flex: 0 0 100%;
+}
+
+.carousel-media .carousel-media-slide-content h1,
+.carousel-media .carousel-media-slide-content h2,
+.carousel-media .carousel-media-slide-content h3,
+.carousel-media .carousel-media-slide-content h4 {
+  margin: 0 0 19px;
+  color: var(--ie-sky);
+  font-family: var(--heading-font-family);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.carousel-media .carousel-media-slide-content p {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+/* stats: "**value** label" — 41px Gotham Bold value over the label, 1px dividers */
+.carousel-media .carousel-media-slide-content p.carousel-media-stat {
+  flex: 0 0 auto;
+  margin-top: 25px;
+  padding: 0 24px;
+  border-left: 1px solid rgb(255 255 255 / 58%);
+  line-height: 22px;
+  text-align: center;
+}
+
+.carousel-media .carousel-media-slide-content p.carousel-media-stat-first {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.carousel-media .carousel-media-stat-value {
+  display: block;
+  font-size: 41px;
+  font-weight: 700;
+  line-height: 52px;
 }
 
 .carousel-media .carousel-media-slide-logos {
@@ -96,82 +207,150 @@
   width: auto;
 }
 
-.carousel-media .carousel-media-navigation-buttons {
-  position: absolute;
-  top: 50%;
-  left: 8px;
-  right: 8px;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 2;
+/* caption (photo gallery look): right-aligned Gotham Book, sky bold names */
+.carousel-media .carousel-media-slide-content.carousel-media-slide-caption {
+  display: block;
+  max-width: 214px;
+  margin: 19px 0 0 auto;
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 17px;
+  text-align: right;
 }
 
-.carousel-media .carousel-media-navigation-buttons button {
+.carousel-media .carousel-media-slide-content.carousel-media-slide-caption p {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.carousel-media .carousel-media-slide-caption strong {
+  color: var(--ie-sky);
+  font-weight: 700;
+}
+
+/* controls: 35px sky outline arrows, slide dots or "n of N" counter */
+.carousel-media .carousel-media-controls {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 32px;
+  color: var(--ie-sky);
+}
+
+.carousel-media .carousel-media-controls .slide-prev,
+.carousel-media .carousel-media-controls .slide-next {
   position: relative;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 auto;
+  width: 35px;
+  height: 35px;
   margin: 0;
   padding: 0;
-  border: 0;
+  border: 1.5px solid var(--ie-sky);
   border-radius: 50%;
-  background-color: rgb(19 19 19 / 40%);
-  pointer-events: auto;
+  background-color: transparent;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.carousel-media .carousel-media-navigation-buttons button::after {
+.carousel-media .carousel-media-controls .slide-prev::after,
+.carousel-media .carousel-media-controls .slide-next::after {
   content: '';
   position: absolute;
-  top: 50%;
-  left: calc(50% + 2px);
-  width: 12px;
-  height: 12px;
-  border: 2px solid #fff;
-  border-bottom: 0;
-  border-left: 0;
-  transform: translate(-50%, -50%) rotate(-135deg);
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  background-color: var(--ie-sky);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M16 10H4m5-5.5L3.5 10 9 15.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.carousel-media .carousel-media-navigation-buttons .slide-next::after {
-  left: calc(50% - 2px);
-  transform: translate(-50%, -50%) rotate(45deg);
+.carousel-media .carousel-media-controls .slide-next::after {
+  transform: scaleX(-1);
 }
 
-.carousel-media .carousel-media-indicators {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  padding: 16px 0;
+.carousel-media .carousel-media-controls .slide-prev:hover,
+.carousel-media .carousel-media-controls .slide-next:hover {
+  background-color: rgb(70 190 255 / 15%);
 }
 
-.carousel-media .carousel-media-indicator button {
-  width: 12px;
-  height: 12px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentcolor;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
+.carousel-media .carousel-media-counter {
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.carousel-media .carousel-media-indicator button:disabled {
-  background-color: currentcolor;
-  cursor: default;
+.carousel-media .carousel-media-controls .slide-prev:focus-visible,
+.carousel-media .carousel-media-controls .slide-next:focus-visible {
+  outline: 2px solid var(--ie-white);
+  outline-offset: 2px;
+}
+
+/* gallery look: frame width matches the video frame beside it; arrows only, no counter */
+.carousel-media.carousel-media-captioned {
+  max-width: 530px;
+  margin-inline: auto;
+}
+
+.carousel-media.carousel-media-captioned .carousel-media-controls {
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.carousel-media.carousel-media-captioned .carousel-media-counter {
+  display: none;
 }
 
 @media (width >= 900px) {
-  .carousel-media .carousel-media-slide {
-    flex-direction: row;
-    align-items: center;
-    gap: 48px;
+  .carousel-media .carousel-media-slide-content p.carousel-media-stat {
+    padding: 0 41px;
   }
 
-  .carousel-media .carousel-media-slide > * {
-    flex: 1 1 0;
-    min-width: 0;
+  .carousel-media .carousel-media-slide-content p.carousel-media-stat-first {
+    padding-left: 0;
+  }
+
+  .carousel-media .carousel-media-slide-media.carousel-media-slide-media-logos {
+    gap: 22px 21px;
+    padding: 24px 35px;
+  }
+
+  .carousel-media .carousel-media-slide-media-logos picture {
+    flex-basis: calc((100% - 42px) / 3);
+  }
+
+  /* gallery look: arrows on the caption row, 15px under the frame */
+  .carousel-media.carousel-media-captioned .carousel-media-slide-caption {
+    min-height: 35px;
+    margin-top: 19px;
+  }
+
+  .carousel-media.carousel-media-captioned .carousel-media-controls {
+    position: absolute;
+    top: calc(100cqi * 393 / 529 + 15px);
+    left: 0;
+    margin: 0;
+  }
+}
+
+/*
+ * content look in a wide block (full-width section): media frame beside the text.
+ * In a narrow block (split column, mobile) the media stays stacked above the text.
+ */
+@container (width >= 700px) {
+  .carousel-media:not(.carousel-media-captioned) .carousel-media-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 530px) minmax(0, 1fr);
+    gap: 0 64px;
+    align-items: center;
+  }
+
+  .carousel-media:not(.carousel-media-captioned) .carousel-media-slide-content {
+    margin-top: 0;
+  }
+
+  .carousel-media:not(.carousel-media-captioned) .carousel-media-controls {
+    margin-left: calc(min(530px, 100%) + 64px);
   }
 }

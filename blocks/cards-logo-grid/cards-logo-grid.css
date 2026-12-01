@@ -14,7 +14,7 @@
   --logo-color: var(--ie-white);
 }
 
-.cards-logo-grid > ul {
+.cards-logo-grid ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -24,13 +24,13 @@
 }
 
 @container cards-logo-grid (width >= 480px) {
-  .cards-logo-grid > ul {
+  .cards-logo-grid ul {
     --logo-columns: 4;
   }
 }
 
 @container cards-logo-grid (width >= 960px) {
-  .cards-logo-grid > ul {
+  .cards-logo-grid ul {
     --logo-columns: 6;
   }
 }
@@ -64,11 +64,23 @@
 
 .cards-logo-grid .cards-logo-grid-logo img {
   display: block;
-  width: min(100%, calc(var(--logo-size) * sqrt(var(--logo-ratio, 3))));
+  width: min(100%, calc(var(--logo-size) * var(--logo-scale, 1) * sqrt(var(--logo-ratio, 3))));
   max-width: 100%;
   height: auto;
-  max-height: min(100%, calc(var(--logo-size) * 1.15));
+  max-height: min(100%, calc(var(--logo-size) * var(--logo-scale, 1) * 1.15));
   object-fit: contain;
+}
+
+/*
+ * Optical size corrections, matched to the source spread: illustrated or padded artwork
+ * reads smaller than a plain wordmark of the same area.
+ */
+.cards-logo-grid .cards-logo-grid-item:has(img[alt*="disney" i]) {
+  --logo-scale: 1.55;
+}
+
+.cards-logo-grid .cards-logo-grid-item:has(img[alt^="andersen" i]) {
+  --logo-scale: 1.1;
 }
 
 /* text logos (company name only, no image) */

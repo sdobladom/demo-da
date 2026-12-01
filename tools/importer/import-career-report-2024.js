@@ -118,7 +118,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"0\"]",
         "[data-spread=\"0\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-00",
       "blocks": [
         "hero-cover"
       ],
@@ -133,7 +133,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"1\"]",
         "[data-spread=\"1\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-01",
       "blocks": [
         "columns-media"
       ],
@@ -148,7 +148,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"2\"]",
         "[data-spread=\"2\"]"
       ],
-      "style": null,
+      "style": "split-3, spread-02",
       "blocks": [
         "cards-stats",
         "video-poster"
@@ -164,7 +164,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"3\"]",
         "[data-spread=\"3\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split-2, spread-03",
       "blocks": [
         "cards-stats"
       ],
@@ -179,8 +179,10 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"4\"]",
         "[data-spread=\"4\"]"
       ],
-      "style": "dark-blue",
-      "blocks": [],
+      "style": "dark-blue, spread-04",
+      "blocks": [
+        "columns-media"
+      ],
       "defaultContent": [
         "section.cr-spread[data-spread=\"4\"] .cr-default"
       ]
@@ -192,9 +194,10 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"5\"]",
         "[data-spread=\"5\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split-2, spread-05",
       "blocks": [
-        "cards-stats"
+        "cards-stats",
+        "columns-media"
       ],
       "defaultContent": [
         "section.cr-spread[data-spread=\"5\"] .cr-default"
@@ -207,7 +210,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"6\"]",
         "[data-spread=\"6\"]"
       ],
-      "style": null,
+      "style": "heading-navy, heading-small, spread-06",
       "blocks": [
         "cards-logo-grid"
       ],
@@ -222,7 +225,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"7\"]",
         "[data-spread=\"7\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-07",
       "blocks": [
         "cards-bar-chart"
       ],
@@ -237,7 +240,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"8\"]",
         "[data-spread=\"8\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-08",
       "blocks": [
         "accordion-plus"
       ],
@@ -252,7 +255,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"9\"]",
         "[data-spread=\"9\"]"
       ],
-      "style": "dark-blue, split",
+      "style": "dark-blue, split-2, spread-09",
       "blocks": [
         "tabs-pills",
         "cards-bar-chart"
@@ -268,7 +271,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"10\"]",
         "[data-spread=\"10\"]"
       ],
-      "style": "dark-blue, split",
+      "style": "dark-blue, split, spread-10",
       "blocks": [
         "cards-stats"
       ],
@@ -283,7 +286,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"11\"]",
         "[data-spread=\"11\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-11",
       "blocks": [
         "cards-stats"
       ],
@@ -298,7 +301,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"12\"]",
         "[data-spread=\"12\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split-2, heading-white, spread-12",
       "blocks": [
         "carousel-media",
         "video-poster"
@@ -314,7 +317,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"13\"]",
         "[data-spread=\"13\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, heading-white, spread-13",
       "blocks": [
         "cards-profile"
       ],
@@ -329,7 +332,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"14\"]",
         "[data-spread=\"14\"]"
       ],
-      "style": "split",
+      "style": "split, heading-navy, spread-14",
       "blocks": [
         "cards-profile"
       ],
@@ -344,7 +347,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"15\"]",
         "[data-spread=\"15\"]"
       ],
-      "style": null,
+      "style": "spread-15",
       "blocks": [
         "cards-profile"
       ],
@@ -359,7 +362,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"16\"]",
         "[data-spread=\"16\"]"
       ],
-      "style": null,
+      "style": "spread-16",
       "blocks": [
         "cards-profile"
       ],
@@ -374,7 +377,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"17\"]",
         "[data-spread=\"17\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split-4, heading-white, spread-17",
       "blocks": [
         "cards-logo-grid",
         "cards-profile"
@@ -390,7 +393,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"18\"]",
         "[data-spread=\"18\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split-3, heading-white, spread-18",
       "blocks": [
         "video-poster",
         "accordion-stacked"
@@ -406,7 +409,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"19\"]",
         "[data-spread=\"19\"]"
       ],
-      "style": "dark-blue, split",
+      "style": "dark-blue, split-2, spread-19",
       "blocks": [
         "carousel-quote",
         "accordion-stacked"
@@ -422,7 +425,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"20\"]",
         "[data-spread=\"20\"]"
       ],
-      "style": null,
+      "style": "split-2, spread-20",
       "blocks": [
         "tabs-pills"
       ],
@@ -437,9 +440,10 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"21\"]",
         "[data-spread=\"21\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split, spread-21",
       "blocks": [
-        "accordion-plus"
+        "accordion-plus",
+        "columns-media"
       ],
       "defaultContent": [
         "section.cr-spread[data-spread=\"21\"] .cr-default"
@@ -452,7 +456,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"22\"]",
         "[data-spread=\"22\"]"
       ],
-      "style": "dark-blue, split",
+      "style": "dark-blue, split, spread-22",
       "blocks": [
         "cards-stats"
       ],
@@ -467,7 +471,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"23\"]",
         "[data-spread=\"23\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, split, spread-23",
       "blocks": [
         "carousel-media"
       ],
@@ -482,7 +486,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"24\"]",
         "[data-spread=\"24\"]"
       ],
-      "style": "dark-blue, split",
+      "style": "dark-blue, split-2, spread-24",
       "blocks": [
         "accordion-stacked",
         "cards-bar-chart"
@@ -498,7 +502,7 @@ const PAGE_TEMPLATE = {
         "section.cr-spread[data-spread=\"25\"]",
         "[data-spread=\"25\"]"
       ],
-      "style": "dark-blue",
+      "style": "dark-blue, spread-25",
       "blocks": [
         "columns-media"
       ],

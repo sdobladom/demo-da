@@ -9,13 +9,17 @@ export default function spread03(h) {
   };
   const firstP = (id) => h.paras(h.normal(id))[0] || '';
   const stat = (value, label) => [[h.p(value), h.p(label)]];
-  const graphic = h.imgFrom(h.normal('_idContainer118'), 'Class of 2024 graduates and nationalities');
+  // the radial graphic is layered from three containers (rays, 859 glyph dots, centre): rendered
+  // once from the flipbook into the site icon graphic-class-of-2024-ring
   return [
     h.h(2, h.text('_idContainer107')),
-    graphic && h.p(graphic),
+    h.p(':graphic-class-of-2024-ring:'),
+    // left page: graduates + nationalities under the graphic; right page: the other figures
     h.block('cards-stats', [
       stat(firstP('_idContainer121'), h.text('_idContainer110')),
       stat(firstP('_idContainer116'), h.text('_idContainer113')),
+    ]),
+    h.block('cards-stats', [
       stat(counter('_idContainer991'), h.text('_idContainer985')),
       stat(h.text('_idContainer993'), h.text('_idContainer994')),
       stat(h.paras('_idContainer998')[0], h.paras('_idContainer998').slice(1).join(' ')),

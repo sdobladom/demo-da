@@ -2,6 +2,8 @@
 // Spread 16 — Graduate testimonials 2 (pages 33-34): 12 graduate profile cards (no heading).
 import { profileRow } from './spread-13.js';
 
+const SPREAD_ORDER = [0, 1, 2, 6, 7, 8, 3, 4, 5, 9, 10, 11];
+
 export default function spread16(h) {
   // [portrait, text, "+" button]; visual order page by page, top row then bottom row, left → right.
   const cards = [
@@ -19,6 +21,8 @@ export default function spread16(h) {
     ['_idContainer3130', '_idContainer3128', '_idContainer3153'], // Tancrede Thoma — Landor
   ];
   return [
-    h.block('cards-profile', cards.map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
+    // read across the spread: top row of both pages, then bottom row (6 per row)
+    h.block('cards-profile', SPREAD_ORDER.map((i) => cards[i]).filter(Boolean)
+      .map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
   ];
 }

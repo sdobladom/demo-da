@@ -58,3 +58,28 @@
   font-display: swap;
   src: url('https://ieu-brochures.ie.edu/.career-report-2024/publication/contents/media-epub/font/BerlingskeText-Regular.otf') format('opentype');
 }
+
+/* Roboto (bundled in /fonts): UI font of the source viewer, used by the header search panel */
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/roboto-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/roboto-medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: roboto;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/roboto-bold.woff2') format('woff2');
+}

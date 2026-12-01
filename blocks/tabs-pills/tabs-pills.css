@@ -5,20 +5,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 32px;
+  margin: 0 0 36px;
 }
 
 .tabs-pills .tabs-pills-tab {
   box-sizing: border-box;
   max-width: 100%;
   margin: 0;
-  padding: 9px 13px;
+  padding: 9px 12px;
   border: 1px solid var(--ie-sky);
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--ie-sky);
   font-family: var(--body-font-family);
-  font-size: 14px;
+  font-size: var(--body-font-size-s);
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0;
@@ -46,7 +46,7 @@
 }
 
 .tabs-pills .tabs-pills-panel h4 {
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   color: var(--ie-sky);
   font-family: var(--serif-font-family);
   font-size: 24px;
@@ -63,14 +63,21 @@
 
 .tabs-pills .tabs-pills-panel li {
   margin: 0;
+  padding: 4px 0;
   color: var(--text-color);
   font-size: var(--body-font-size-m);
   font-weight: 400;
-  line-height: 1.85;
+  line-height: 1.4;
 }
 
 @media (width >= 900px) {
   .tabs-pills .tabs-pills-panel h4 {
-    font-size: 28px;
+    font-size: 26px;
+  }
+
+  .tabs-pills .tabs-pills-panel li {
+    padding: 4.5px 0;
+    font-size: 17.5px;
+    line-height: 24px;
   }
 }

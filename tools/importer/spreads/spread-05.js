@@ -10,8 +10,8 @@ export default function spread05(h) {
   return [
     h.h(2, h.text('_idContainer1163')),
     photo && h.p(photo),
-    ...list('_idContainer1167'),
-    ...list('_idContainer1171'),
+    // both nationality lists sit side by side in one bordered panel (columns-media boxed)
+    h.block('columns-media', [[list('_idContainer1167'), list('_idContainer1171')]], ['boxed']),
     h.block('cards-stats', [
       [[h.p(h.text('_idContainer1174')), h.p(h.text('_idContainer1176'))]],
       [[h.p(h.text('_idContainer1191')), h.p(h.text('_idContainer1192'))]],

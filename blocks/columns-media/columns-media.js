@@ -52,13 +52,17 @@ function decorateAnchors(block) {
 }
 
 /**
- * Tag link lists by role so CSS can style them: in-page TOC rows, social icons,
- * or (default) outlined pills.
+ * Tag lists by role so CSS can style them: plain text lists (no links), in-page
+ * TOC rows, social icons, or (default) outlined pills.
  */
 function classifyLists(col) {
   col.querySelectorAll('ul, ol').forEach((list) => {
     const links = [...list.querySelectorAll('a[href]')];
-    if (!links.length) return;
+    if (!links.length) {
+      list.classList.add('columns-media-plain');
+      col.classList.add('columns-media-col-list');
+      return;
+    }
     if (links.every(isSamePageAnchor)) {
       list.classList.add('columns-media-toc');
       col.classList.add('columns-media-col-toc');

@@ -2,6 +2,8 @@
 // Spread 25 — Back cover (pages 51-52): H2 | columns-media
 //   row 1: [photo | Talent & Careers, blog, e-mail links]
 //   row 2: [social links + @goingtoieu + disclaimer | two campus addresses with phone links]
+//   Row 2 is the site footer (the source flipbook has no footer): it is written as the separate
+//   /footer document (a columns-media block), not into the page.
 
 /** Target of a viewer button: goToDestination('https://...') or openNewTab param (mailto:/tel:). */
 function target(h, id) {
@@ -59,14 +61,17 @@ export default function spread25(h) {
     ];
   });
 
+  h.fragment('/footer', [
+    h.block('columns-media', [[
+      [h.ul(social), handle ? h.p(h.a(target(h, insta[0]), handle)) : null, h.p(h.text('_idContainer4446'))],
+      campuses,
+    ]]),
+  ]);
+
   return [
     h.h(2, h.text('_idContainer4444')),
     h.block('columns-media', [
       [h.imgFrom('_idContainer4445', 'IE University graduates celebrating on campus'), h.ul(pills)],
-      [
-        [h.ul(social), handle ? h.p(h.a(target(h, insta[0]), handle)) : null, h.p(h.text('_idContainer4446'))],
-        campuses,
-      ],
     ]),
   ];
 }

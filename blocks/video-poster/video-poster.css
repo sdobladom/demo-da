@@ -82,9 +82,11 @@
   outline-offset: 4px;
 }
 
-/* caption: Gotham Book, right-aligned under the frame */
+/* caption: Gotham Book 13px, right-aligned under the frame, wraps within ~240px */
 .video-poster .video-poster-caption {
+  max-width: 240px;
   margin-top: 24px;
+  margin-left: auto;
   font-size: var(--body-font-size-xs);
   font-weight: 300;
   line-height: 1.3;
@@ -98,4 +100,20 @@
 .video-poster .video-poster-caption strong {
   color: var(--ie-sky);
   font-weight: 700;
+}
+
+/*
+ * right page of a split spread: the source frame is 498px wide, centred in the column, and
+ * starts below the spread title (level with the lead paragraph), not at the column top.
+ * The caption keeps the full block width so it stays aligned with the column edge.
+ */
+@media (width >= 900px) {
+  main .section.split .split-col-right > .video-poster-wrapper:first-child .video-poster {
+    margin-top: 48px;
+  }
+
+  main .section.split .split-col-right .video-poster .video-poster-media {
+    max-width: 498px;
+    margin-inline: auto;
+  }
 }

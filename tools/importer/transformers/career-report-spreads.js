@@ -58,7 +58,7 @@ export default function transform(hookName, element, payload) {
     let nodes = [];
     if (recipe) {
       try {
-        nodes = (recipe(makeHelpers(sec, document)) || []).filter(Boolean);
+        nodes = (recipe(makeHelpers(sec, document, payload)) || []).filter(Boolean);
       } catch (e) {
         console.error(`career-report-spreads: recipe for spread ${n} failed`, e);
       }

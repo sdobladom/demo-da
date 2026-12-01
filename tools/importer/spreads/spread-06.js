@@ -15,10 +15,19 @@ const LOGOS = [
   ['_idContainer1458', 'Bain & Company'], ['_idContainer1487', 'The Walt Disney Company'], ['_idContainer1488', 'Andersen Legal'],
 ];
 
-export function logoRows(h, logos) {
+/**
+ * Glyph-composite logos were rendered once from the flipbook into site icons
+ * (icons/logo-<slug>[-white].svg, migration-work/capture/logos.mjs): they are authored as the
+ * icon token plus the company name (used as the logo's alt text).
+ */
+export const slugify = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export function logoRows(h, logos, suffix = '') {
   return logos.map(([id, name]) => {
-    const srcs = [...new Set(h.imgSrcs(id))];
-    return srcs.length === 1 ? [h.img(srcs[0], name)] : [name];
+    const srcs = id ? [...new Set(h.imgSrcs(id))] : [];
+    if (srcs.length === 1) return [h.img(srcs[0], name)];
+    return [[h.p(`:logo-${slugify(name)}${suffix}:`), h.p(name)]];
   });
 }
 

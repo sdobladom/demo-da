@@ -6,7 +6,7 @@
  * Source: https://ieu-brochures.ie.edu/.career-report-2024 (InDesign flipbook).
  * The career-report-spreads transformer rebuilds each spread as semantic HTML and emits this block
  * as a placeholder: div.cr-block--cards-logo-grid > div.cr-row > div.cr-cell (one row per block row, one
- * cell per block column). This parser turns it into the Cards Logo Grid block table.
+ * cell per block column; optional data-options = variant classes). This parser turns it into the Cards Logo Grid block table.
  */
 export default function parse(element, { document }) {
   const rows = [...element.children].filter((r) => r.classList.contains('cr-row'));
@@ -17,6 +17,9 @@ export default function parse(element, { document }) {
     element.remove();
     return;
   }
-  const block = WebImporter.Blocks.createBlock(document, { name: 'Cards Logo Grid', cells });
+  // optional variant classes from the recipe, e.g. data-options="boxed" -> "Cards Logo Grid (boxed)"
+  const options = (element.getAttribute('data-options') || '').trim();
+  const name = options ? `Cards Logo Grid (${options.split(/\s+/).join(', ')})` : 'Cards Logo Grid';
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

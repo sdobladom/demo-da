@@ -149,7 +149,7 @@
 .cards-stats.cards-stats-dense ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px 32px;
+  gap: 36px 32px;
 }
 
 .cards-stats.cards-stats-dense .cards-stats-card {
@@ -162,7 +162,7 @@
 }
 
 .cards-stats.cards-stats-dense .cards-stats-card-body .cards-stats-label {
-  margin-top: 16px;
+  margin-top: 10px;
   padding-inline-start: 12px;
   font-size: var(--body-font-size-s);
   text-wrap: pretty;
@@ -183,6 +183,19 @@
 @container cards-stats (width >= 1000px) {
   .cards-stats.cards-stats-dense ul {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/*
+ * dense in a .section.split column (one page of the spread): the stats run down the
+ * page in columns (185, +1,200, 81% ... then the next column), as in the source.
+ * --cards-stats-rows is set by cards-stats.js (half the stats, rounded up).
+ */
+@container cards-stats (width >= 400px) {
+  .section.split .cards-stats.cards-stats-dense ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--cards-stats-rows, 5), auto);
+    grid-auto-flow: column;
   }
 }
 
@@ -244,4 +257,50 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: min(152px, 10cqi);
   }
+}
+
+/*
+ * grid of 5+ stats (Class of 2024): the first two stats are the legend of the chart -
+ * side by side, left aligned, sky numbers, white labels with a dot / dash marker.
+ * The rest follow in green then sky-pale.
+ */
+.cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card:nth-child(-n + 2) {
+  --cards-stats-value-max: var(--stat-font-size-l);
+  --cards-stats-value-fit: 140cqi;
+
+  flex: 1 1 calc((100% - 48px) / 2);
+  text-align: start;
+}
+
+.cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card:nth-child(-n + 2) .cards-stats-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background-color: var(--ie-sky);
+  vertical-align: 0.15em;
+}
+
+.cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card:nth-child(2) .cards-stats-label::before {
+  width: 14px;
+  height: 2px;
+  border-radius: 0;
+  vertical-align: 0.3em;
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card {
+  --cards-stats-value-color: var(--ie-sky-pale);
+  --cards-stats-label-color: var(--ie-sky-pale);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card:nth-child(-n + 2) {
+  --cards-stats-value-color: var(--ie-sky);
+  --cards-stats-label-color: var(--ie-white);
+}
+
+.section.dark-blue .cards-stats.cards-stats-grid:has(.cards-stats-card:nth-child(5)) .cards-stats-card:nth-child(3) {
+  --cards-stats-value-color: var(--ie-green);
+  --cards-stats-label-color: var(--ie-green);
 }

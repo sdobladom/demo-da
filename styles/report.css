@@ -1,0 +1,4082 @@
+/*
+ * IE Career Report: one page per flipbook spread on desktop (section .spread-NN = spread NN).
+ * Spread compositions (1440x855 each) follow the viewer layout rules below.
+ */
+
+
+/*
+ * Viewer layout (scripts/page-layout.js sets html.report-pages, the mode classes and --page-*):
+ * every section is the 1440x855 composition of its spread, zoomed as a whole (--page-zoom).
+ * - report-spread: both pages per screen, screens slide horizontally (desktop);
+ * - report-single-h: one page per screen, slide horizontally (tablet): a section = 2 screens;
+ * - report-single-v: one page per screen, slide vertically (mobile): page 2 below page 1.
+ * --page-screen / --page-box = one screen's width / the page area's height, in composition px.
+ */
+.report-pages body {
+  overflow-x: clip;
+}
+
+html.report-pages main > .section[class*="spread-"] {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: var(--page-screen);
+  height: var(--page-box);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  zoom: var(--page-zoom);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* horizontal modes: main is the page scroller under the fixed bar */
+html.report-horizontal,
+html.report-horizontal body {
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+html.report-horizontal main {
+  display: flex;
+  height: calc(100dvh - var(--nav-height));
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+html.report-single-h main > .section[class*="spread-"] {
+  width: calc(var(--page-screen) * 2);
+}
+
+/* vertical mode: page 2 lies below the section, painted with the page background */
+html.report-single-v {
+  scroll-snap-type: y mandatory;
+}
+
+html.report-single-v main > .section[class*="spread-"] {
+  --report-page-bg: var(--ie-white);
+
+  margin-bottom: var(--page-box);
+  overflow: clip visible;
+  box-shadow: 0 var(--page-box) 0 0 var(--report-page-bg);
+}
+
+html.report-single-v main > .section.dark-blue[class*="spread-"] {
+  --report-page-bg: var(--ie-blue);
+}
+
+/* centre the composition: vertically in the page box, horizontally on the shown page */
+.report-pages main > .section[class*="spread-"] > :not(.page-snap) {
+  translate: var(--page-shift) var(--page-top);
+}
+
+/* second page of a spread in the single-page modes: a snap point and a page for the arrows */
+.report-pages main > .section > .page-snap {
+  position: absolute;
+  top: 0;
+  left: var(--page-screen);
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
+.report-single-v main > .section > .page-snap {
+  top: var(--page-box);
+  left: 0;
+}
+
+/* the footer row lives in the last page (back cover); nothing follows the last page */
+html.report-footer-placed footer {
+  display: none;
+}
+
+/* dialogs (quote popups) open at their normal size, not at the page zoom */
+.report-pages main > .section[class*="spread-"] dialog {
+  zoom: var(--page-unzoom);
+}
+
+/* per-spread layouts: later rules deliberately override earlier, more specific ones */
+/* stylelint-disable no-descending-specificity */
+
+/* Report spread 00: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-00 {
+    position: relative;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover-wrapper {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-00 .hero-cover {
+    position: relative;
+    display: block;
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    left: calc(50% - 720px);
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-title,
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-media,
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-subtitle {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-title {
+    top: 59px;
+    left: 145px;
+    width: 362px;
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-media {
+    top: 104px;
+    left: 372px;
+    width: 695px;
+    height: 695px;
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-subtitle {
+    top: 664px;
+    left: 155px;
+    width: 270px;
+  }
+
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-subtitle p {
+    max-width: none;
+    line-height: 62px;
+    text-wrap: wrap;
+  }
+
+  /* the flipbook breaks after "Class": a wide first-line word gap pushes "of" to line two */
+  .report-pages main > .section.spread-00 .hero-cover .hero-cover-subtitle p::first-line {
+    word-spacing: 40px;
+  }
+}
+
+/* Report spread 01: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-01 {
+    position: relative;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-01 .columns-media-wrapper {
+    position: absolute;
+    top: 0;
+
+    /* centred 1440 composition (no translate: the page layout offsets use it) */
+    left: calc(50% - 720px);
+    width: 1440px;
+    max-width: none;
+    height: 855px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media,
+  .report-pages main > .section.spread-01 .columns-media .columns-media-row {
+    display: block;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col {
+    position: absolute;
+    top: 0;
+  }
+
+  /* left page: title + rounded photo */
+  .report-pages main > .section.spread-01 .columns-media .columns-media-has-img {
+    left: 155px;
+    width: 529px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-has-img h2 {
+    margin: 34px 0 0;
+    font-size: 69px;
+    line-height: 63px;
+    word-spacing: 5px;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-has-img picture {
+    position: absolute;
+    top: 232px;
+    left: 0;
+    width: 529px;
+    height: 587px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-has-img img {
+    width: 583px;
+    max-width: none;
+    height: 647.5px;
+    margin: -30.5px 0 0 -26.5px;
+    border-radius: 0;
+  }
+
+  /* right page: chapter list */
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc {
+    top: 18.5px;
+    left: 754px;
+    width: 520px;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc li {
+    padding: 19.5px 0 15.65px;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc li a:any-link {
+    font-size: 31.3px;
+    line-height: 35.65px;
+    letter-spacing: 0.05px;
+  }
+
+  /* "Rankings" sits 3px lower in the flipbook */
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc li:nth-child(5) {
+    padding-top: 22.5px;
+  }
+
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc li:nth-child(6) {
+    padding-top: 16.5px;
+  }
+
+  /* tighter InDesign tracking on the last chapter */
+  .report-pages main > .section.spread-01 .columns-media .columns-media-col-toc li:nth-child(11) a:any-link {
+    letter-spacing: -0.53px;
+  }
+}
+
+/* Report spread 02: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+
+/* per-spread layout: later rules deliberately override earlier, more specific ones */
+
+@media screen {
+  .report-pages main > .section.spread-02 {
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* each page column spans the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-02 > .split-col {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720px);
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-02 > .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  /* left page: title + lead */
+  .report-pages main > .section.spread-02 .split-col-left > .default-content-wrapper:first-child {
+    top: 0;
+    left: 151px;
+    width: 560px;
+  }
+
+  .report-pages main > .section.spread-02 .split-col-left .default-content-wrapper h2 {
+    max-width: none;
+    margin: 31px 0 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.9px;
+  }
+
+  .report-pages main > .section.spread-02 .split-col-left .default-content-wrapper p {
+    width: 452px;
+    margin: 8px 0 0 5px;
+    font-size: 26.9px;
+    line-height: 32.25px;
+    letter-spacing: -0.85px;
+  }
+
+  /* 95% stat */
+  .report-pages main > .section.spread-02 .split-col-left > .cards-stats-wrapper {
+    top: 515px;
+    left: 156px;
+    width: 490px;
+  }
+
+  .report-pages main > .section.spread-02 .cards-stats .cards-stats-card {
+    text-align: left;
+  }
+
+  .report-pages main > .section.spread-02 .cards-stats .cards-stats-value {
+    font-size: 231.7px;
+    line-height: 232px;
+  }
+
+  .report-pages main > .section.spread-02 .cards-stats .cards-stats-card-body .cards-stats-label {
+    max-width: 431px;
+    margin: -19px 0 0 13px;
+    font-size: 17.5px;
+    line-height: 21px;
+    text-wrap: wrap;
+  }
+
+  /* footnote */
+  .report-pages main > .section.spread-02 .split-col-left > .default-content-wrapper:last-child {
+    top: 786px;
+    left: 168px;
+    width: 529px;
+  }
+
+  .report-pages main > .section.spread-02 .split-col-left > .default-content-wrapper:last-child p {
+    width: auto;
+    margin: 0;
+    font-size: 12.9px;
+    line-height: 16px;
+    letter-spacing: -0.15px;
+    word-spacing: 1px;
+  }
+
+  .report-pages main > .section.spread-02 .split-col-left > .default-content-wrapper:last-child em {
+    font-size: inherit;
+  }
+
+  /* right page: video frame */
+  .report-pages main > .section.spread-02 .split-col-right > .video-poster-wrapper {
+    top: 78px;
+    left: 768px;
+    width: 501px;
+  }
+
+  .report-pages main > .section.spread-02.split .split-col-right > .video-poster-wrapper:first-child .video-poster,
+  .report-pages main > .section.spread-02.split .split-col-right .video-poster .video-poster-media {
+    width: 501px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-02 .video-poster .video-poster-media {
+    height: 710px;
+  }
+
+  .report-pages main > .section.spread-02 .video-poster .video-poster-image,
+  .report-pages main > .section.spread-02 .video-poster .video-poster-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Report spread 03: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-03 {
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+    text-rendering: geometricprecision;
+  }
+
+  /* each page column spans the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-03 > .split-col {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720px);
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-03 > .split-col > div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    max-width: none;
+    height: 855px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-03 .split-col h2,
+  .report-pages main > .section.spread-03 .split-col p,
+  .report-pages main > .section.spread-03 .cards-stats-card {
+    pointer-events: auto;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-03 .split-col-left .default-content-wrapper h2 {
+    position: absolute;
+    top: 31px;
+    left: 153px;
+    width: 560px;
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.1px;
+  }
+
+  /* ring graphic 529x529 */
+  .report-pages main > .section.spread-03 .split-col-left .default-content-wrapper p {
+    position: absolute;
+    top: 151px;
+    left: 155px;
+    width: 529px;
+    height: 529px;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-03 .icon-graphic-class-of-2024-ring,
+  .report-pages main > .section.spread-03 .icon-graphic-class-of-2024-ring img {
+    display: block;
+    width: 529px;
+    height: 529px;
+  }
+
+  /* stats: absolutely placed cards */
+  .report-pages main > .section.spread-03 .cards-stats {
+    position: absolute;
+    inset: 0;
+    container-type: normal;
+  }
+
+  .report-pages main > .section.spread-03 .cards-stats ul {
+    display: block;
+  }
+
+  .report-pages main > .section.spread-03 .cards-stats .cards-stats-card {
+    position: absolute;
+    container-type: normal;
+  }
+
+  .report-pages main > .section.spread-03 .cards-stats .cards-stats-value {
+    font-size: 134.55px;
+    line-height: 134px;
+    letter-spacing: -0.22px;
+  }
+
+  .report-pages main > .section.spread-03 .cards-stats .cards-stats-label {
+    font-size: 17.55px;
+    line-height: 21px;
+    letter-spacing: 0;
+    text-wrap: wrap;
+  }
+
+  /* left page legend: 1,092 graduating students, 78 nationalities */
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card {
+    --cards-stats-value-color: var(--ie-sky);
+    --cards-stats-label-color: var(--ie-white);
+
+    top: 700px;
+    text-align: start;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card:nth-child(1) {
+    left: 155px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card:nth-child(2) {
+    left: 523px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats .cards-stats-value {
+    font-size: 87.75px;
+    line-height: 88px;
+    letter-spacing: -0.5px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats .cards-stats-label {
+    margin-top: 10px;
+    padding-left: 33px;
+    white-space: nowrap;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card:nth-child(1) .cards-stats-label {
+    margin-left: 16px;
+    padding-left: 17px;
+    letter-spacing: -0.15px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card:nth-child(2) .cards-stats-label {
+    margin-top: 12px;
+    margin-left: -18px;
+    padding-left: 24px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats .cards-stats-label::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 9px 0 -17px;
+    border-radius: 50%;
+    background-color: var(--ie-sky);
+    vertical-align: 0.15em;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-left .cards-stats-card:nth-child(2) .cards-stats-label::before {
+    width: 16px;
+    height: 1.5px;
+    margin: 0 8px 0 -24px;
+    border-radius: 0;
+    vertical-align: 0.3em;
+  }
+
+  /* right page: three centred stats */
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(n) {
+    left: 769px;
+    width: 500px;
+    text-align: center;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(1) {
+    --cards-stats-value-color: var(--ie-green);
+    --cards-stats-label-color: var(--ie-green);
+
+    top: 140px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(2) {
+    --cards-stats-value-color: var(--ie-sky-pale);
+    --cards-stats-label-color: var(--ie-sky-pale);
+
+    top: 342px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(3) {
+    top: 563px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats .cards-stats-value {
+    letter-spacing: -0.22px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(1) .cards-stats-value {
+    margin-left: -20px;
+    letter-spacing: -2.7px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(n) .cards-stats-label {
+    max-width: 380px;
+    margin: -3px auto 0;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(3) .cards-stats-label {
+    margin-top: -8px;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .cards-stats-card:nth-child(1) .cards-stats-label {
+    max-width: none;
+    margin-top: -1px;
+  }
+
+  /* footnote */
+  .report-pages main > .section.spread-03 .split-col-right .default-content-wrapper p {
+    position: absolute;
+    top: 804px;
+    left: 769px;
+    width: 500px;
+    margin: 0;
+    color: rgb(70 190 255 / 85%);
+    font-size: 12.85px;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .report-pages main > .section.spread-03 .split-col-right .default-content-wrapper em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+}
+
+/* Report spread 04: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-04 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+    text-rendering: geometricprecision;
+  }
+
+  .report-pages main > .section.spread-04 > div:not(.page-snap) {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title, region line and map share one wrapper spanning the composition */
+  .report-pages main > .section.spread-04 > .default-content-wrapper:first-child {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-04 .default-content-wrapper h2 {
+    position: absolute;
+    z-index: 1;
+    top: 33px;
+    left: 155px;
+    width: 480px;
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 64.2px;
+    letter-spacing: -2.1px;
+    pointer-events: auto;
+  }
+
+  /* "Employment by Region:" sky, "52 locations" white on the second line */
+  .report-pages main > .section.spread-04 .default-content-wrapper h3 {
+    position: absolute;
+    z-index: 1;
+    top: 240px;
+    left: 156px;
+    width: 400px;
+    max-width: none;
+    margin: 0;
+    color: var(--ie-white);
+    font-size: 35.1px;
+    line-height: 38.6px;
+    letter-spacing: 0;
+    pointer-events: auto;
+  }
+
+  .report-pages main > .section.spread-04 .default-content-wrapper h3::first-line {
+    color: var(--ie-sky);
+  }
+
+  /* dotted world map with the location pins, 1059x596 */
+  .report-pages main > .section.spread-04 .default-content-wrapper p:has(.icon-graphic-employment-map) {
+    position: absolute;
+    top: 126px;
+    left: 186px;
+    width: 1059px;
+    height: 596px;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-04 .icon-graphic-employment-map,
+  .report-pages main > .section.spread-04 .icon-graphic-employment-map img {
+    display: block;
+    width: 1059px;
+    height: 597px;
+  }
+
+  /* destinations panel 555x236 */
+  .report-pages main > .section.spread-04 > .columns-media-wrapper {
+    top: 583px;
+    left: calc(var(--x0) + 152px);
+    width: 555px;
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed.columns-media-1-cols {
+    width: 555px;
+    height: 236px;
+    padding: 28px 22px 0;
+    background-color: var(--ie-blue);
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed .columns-media-col-list h4 {
+    margin: 0 0 16px;
+    font-size: 26.33px;
+    line-height: 30px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-04 .columns-media.boxed .columns-media-plain {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 156px 170px auto;
+    grid-template-rows: repeat(7, 19.9px);
+    columns: auto;
+    gap: 0;
+    font-size: 14.62px;
+    line-height: 19.9px;
+  }
+
+  /* "See full list" pill; the full list opens above it, over the map */
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper {
+    z-index: 2;
+    top: 607px;
+    left: calc(var(--x0) + 541px);
+    width: 138px;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item {
+    position: relative;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-label {
+    gap: 11px;
+    width: 138px;
+    height: 35px;
+    padding: 0 0 0 14px;
+    border-width: 1px;
+    justify-content: flex-start;
+    font-size: 14.62px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-marker::before {
+    font-size: 22px;
+    font-weight: 300;
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus.accordion-plus-pill .accordion-plus-item-body {
+    position: absolute;
+    bottom: 47px;
+    left: -389px;
+    box-sizing: border-box;
+    width: 555px;
+    padding: 22px 22px 18px;
+    border: 1px solid color-mix(in srgb, var(--ie-sky) 55%, transparent);
+    border-radius: 18px;
+    background-color: var(--ie-blue);
+  }
+
+  .report-pages main > .section.spread-04 .accordion-plus .accordion-plus-item-body ul.accordion-plus-list-columns {
+    margin: 0;
+    columns: 3;
+    column-gap: 16px;
+    font-size: 14.62px;
+    font-weight: 700;
+    line-height: 19.9px;
+  }
+
+  /* caption, right aligned at the bottom of the right page */
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper ~ .default-content-wrapper {
+    top: 759px;
+    left: calc(var(--x0) + 861px);
+    width: 420px;
+  }
+
+  .report-pages main > .section.spread-04 > .accordion-plus-wrapper ~ .default-content-wrapper p {
+    margin: 0;
+    font-size: 21.06px;
+    line-height: 25.3px;
+    letter-spacing: -0.05px;
+    text-align: right;
+  }
+}
+
+/* Report spread 05: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-05 {
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+    text-rendering: geometricprecision;
+  }
+
+  /* each page column spans the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-05 > .split-col {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720px);
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-05 > .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-05 > .split-col > div * {
+    pointer-events: auto;
+  }
+
+  /* footnote */
+  .report-pages main > .section.spread-05 .split-col-right > .default-content-wrapper {
+    top: 807px;
+    left: 769px;
+    width: 500px;
+  }
+
+  .report-pages main > .section.spread-05 .split-col-right .default-content-wrapper p {
+    margin: 0;
+    color: rgb(70 190 255 / 85%);
+    font-size: 12.85px;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .report-pages main > .section.spread-05 .split-col-right .default-content-wrapper em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+
+  /* left page: title + photo share the first wrapper */
+  .report-pages main > .section.spread-05 .split-col-left > .default-content-wrapper {
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-05 .split-col-left .default-content-wrapper h2 {
+    position: absolute;
+    top: 33px;
+    left: 152px;
+    width: 480px;
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 64.2px;
+    letter-spacing: -2.1px;
+  }
+
+  /* photo 567x327, rounded */
+  .report-pages main > .section.spread-05 .split-col-left .default-content-wrapper p:has(picture) {
+    position: absolute;
+    top: 243px;
+    left: 138px;
+    width: 568px;
+    height: 328px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-05 .split-col-left .default-content-wrapper p:has(picture) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  /* nationalities panel 567x246 */
+  .report-pages main > .section.spread-05 .split-col-left > .columns-media-wrapper {
+    top: 589px;
+    left: 138px;
+    width: 568px;
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed {
+    width: 568px;
+    max-width: none;
+    height: 247px;
+    padding: 24px 0 0 30px;
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed .columns-media-row {
+    display: flex;
+    flex-direction: row;
+    gap: 22px;
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed .columns-media-col {
+    flex: 0 0 249px;
+    width: 249px;
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed .columns-media-col + .columns-media-col::before {
+    inset: 1px auto auto -19px;
+    width: 1px;
+    height: 195px;
+    background-color: rgb(70 190 255 / 80%);
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed .columns-media-col-list h3 {
+    max-width: 229px;
+    margin: 0 0 17px;
+    font-size: 23.4px;
+    line-height: 26.3px;
+    letter-spacing: -0.88px;
+  }
+
+  .report-pages main > .section.spread-05 .columns-media.boxed .columns-media-plain {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 136px auto;
+    grid-template-rows: repeat(5, 20.3px);
+    columns: auto;
+    gap: 0;
+    font-size: 14.62px;
+    line-height: 20.3px;
+  }
+
+  /* right page: three centred stats */
+  .report-pages main > .section.spread-05 .split-col-right > .cards-stats-wrapper {
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats {
+    position: absolute;
+    inset: 0;
+    container-type: normal;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats ul {
+    display: block;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats .cards-stats-card {
+    position: absolute;
+    left: 769px;
+    width: 500px;
+    container-type: normal;
+    text-align: center;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats-card:nth-child(1) {
+    top: 85px;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats-card:nth-child(2) {
+    top: 306px;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats-card:nth-child(3) {
+    top: 535px;
+    left: 772px;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats .cards-stats-value {
+    font-size: 175.5px;
+    line-height: 175px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats .cards-stats-label {
+    max-width: 390px;
+    margin: -10px auto 0;
+    font-size: 17.55px;
+    line-height: 21px;
+    letter-spacing: 0;
+    text-wrap: wrap;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats-card:nth-child(1) .cards-stats-label {
+    margin-top: -9px;
+    letter-spacing: 0.05px;
+  }
+
+  .report-pages main > .section.spread-05 .cards-stats-card:nth-child(3) .cards-stats-label {
+    max-width: 458px;
+  }
+}
+
+/* Report spread 06: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-06 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-06 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 19.3px (the float shortens the first line to break after "careers") */
+  .report-pages main > .section.spread-06 > .default-content-wrapper:first-child {
+    top: 0;
+    left: calc(var(--x0) + 151px);
+    width: 400px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper h2 {
+    max-width: none;
+    margin: 41px 0 0;
+    font-size: 19.3px;
+    line-height: 21.6px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper h2::before {
+    content: '';
+    float: right;
+    width: 50px;
+    height: 1px;
+  }
+
+  /* logos: each one at the box of the original artwork */
+  .report-pages main > .section.spread-06 > .cards-logo-grid-wrapper {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid,
+  .report-pages main > .section.spread-06 .cards-logo-grid ul {
+    position: static;
+    display: block;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid .cards-logo-grid-item {
+    position: absolute;
+    display: block;
+    aspect-ratio: auto;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid .cards-logo-grid-logo img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    object-fit: fill;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(1) {
+    /* J.P. Morgan */
+    top: 139px;
+    left: 173px;
+    width: 126px;
+    height: 26px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(2) {
+    /* Morgan Stanley */
+    top: 142px;
+    left: 351px;
+    width: 139px;
+    height: 21px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(3) {
+    /* Citi */
+    top: 135px;
+    left: 585px;
+    width: 52px;
+    height: 34px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(4) {
+    /* Samsung */
+    top: 129px;
+    left: 766px;
+    width: 139px;
+    height: 46px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(5) {
+    /* Warner Music Group */
+    top: 131px;
+    left: 971px;
+    width: 108px;
+    height: 42px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(6) {
+    /* Publicis Groupe */
+    top: 119px;
+    left: 1179px;
+    width: 67px;
+    height: 65px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(7) {
+    /* Bank of America */
+    top: 283px;
+    left: 155px;
+    width: 164px;
+    height: 16px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(8) {
+    /* CBRE */
+    top: 281px;
+    left: 380px;
+    width: 81px;
+    height: 20px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(9) {
+    /* Arup */
+    top: 276px;
+    left: 560px;
+    width: 103px;
+    height: 31px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(10) {
+    /* Eversheds Sutherland */
+    top: 279px;
+    left: 786px;
+    width: 100px;
+    height: 24px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(11) {
+    /* L'Oreal */
+    top: 278px;
+    left: 973px;
+    width: 103px;
+    height: 28px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(12) {
+    /* P&G */
+    top: 274px;
+    left: 1172px;
+    width: 81px;
+    height: 35px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(13) {
+    /* McKinsey */
+    top: 431px;
+    left: 156px;
+    width: 161px;
+    height: 18px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(14) {
+    /* BCG */
+    top: 428px;
+    left: 390px;
+    width: 61px;
+    height: 25px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(15) {
+    /* LVMH */
+    top: 430px;
+    left: 570px;
+    width: 83px;
+    height: 21px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(16) {
+    /* Signify */
+    top: 426px;
+    left: 778px;
+    width: 115px;
+    height: 28px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(17) {
+    /* Radisson Hotels */
+    top: 426px;
+    left: 966px;
+    width: 118px;
+    height: 28px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(18) {
+    /* Sandoz */
+    top: 428px;
+    left: 1146px;
+    width: 132px;
+    height: 23px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(19) {
+    /* Deloitte */
+    top: 564px;
+    left: 177px;
+    width: 120px;
+    height: 22px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(20) {
+    /* World Economic Forum */
+    top: 552px;
+    left: 381px;
+    width: 78px;
+    height: 48px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(21) {
+    /* ICRC */
+    top: 540px;
+    left: 582px;
+    width: 60px;
+    height: 70px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(22) {
+    /* Roche */
+    top: 555px;
+    left: 796px;
+    width: 79px;
+    height: 41px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(23) {
+    /* Heidrick & Struggles */
+    top: 571px;
+    left: 940px;
+    width: 157px;
+    height: 9px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(24) {
+    /* UNFPA */
+    top: 549px;
+    left: 1146px;
+    width: 113px;
+    height: 52px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(25) {
+    /* Google */
+    top: 697px;
+    left: 175px;
+    width: 123px;
+    height: 39px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(26) {
+    /* Salesforce */
+    top: 682px;
+    left: 372px;
+    width: 97px;
+    height: 68px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(27) {
+    /* Amazon */
+    top: 701px;
+    left: 563px;
+    width: 97px;
+    height: 29px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(28) {
+    /* Bain & Company */
+    top: 707px;
+    left: 754px;
+    width: 162px;
+    height: 18px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(29) {
+    /* Walt Disney */
+    top: 672px;
+    left: 952px;
+    width: 133px;
+    height: 88px;
+  }
+
+  .report-pages main > .section.spread-06 .cards-logo-grid-item:nth-child(30) {
+    /* Andersen Legal */
+    top: 696px;
+    left: 1136px;
+    width: 133px;
+    height: 41px;
+  }
+
+  /* caption, right page bottom */
+  .report-pages main > .section.spread-06 > .default-content-wrapper:last-child {
+    top: 822px;
+    left: calc(var(--x0) + 1016px);
+    width: 290px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper p {
+    margin: 0;
+    font-size: 12.87px;
+    line-height: 16px;
+  }
+
+  .report-pages main > .section.spread-06 .default-content-wrapper p em {
+    font-size: inherit;
+    font-style: normal;
+  }
+}
+
+/* Report spread 07: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-07 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-07 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-07 > .default-content-wrapper:first-child {
+    top: 29px;
+    left: calc(var(--x0) + 152px);
+    width: 480px;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.9px;
+  }
+
+  /* bar chart: 8 columns, rules from 215 to 778, bars 382px high */
+  .report-pages main > .section.spread-07 > .cards-bar-chart-wrapper {
+    top: 215px;
+    left: calc(var(--x0) + 145px);
+    width: 930px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-list {
+    gap: 16.85px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-item {
+    box-sizing: border-box;
+    flex: 0 0 101px;
+    min-height: 563px;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-text {
+    padding-left: 7px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-label {
+    width: 87px;
+    font-size: 13.5px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-bar {
+    margin-inline-start: -1px;
+  }
+
+  /* bar heights and label widths measured on the original */
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(1) .cards-bar-chart-fill {
+    height: 381px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(2) .cards-bar-chart-fill {
+    height: 359px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(3) .cards-bar-chart-fill {
+    height: 317px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-fill {
+    height: 307px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-fill {
+    height: 253px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-fill {
+    height: 209px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-fill {
+    height: 82px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-fill {
+    height: 47px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-label {
+    width: 104px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-label {
+    width: 70px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-label {
+    width: 93px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-label {
+    width: 97px;
+  }
+
+  .report-pages main > .section.spread-07 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-label {
+    width: 148px;
+  }
+
+  /* footnotes (dimmed by the page-bottom fade of the original) */
+  .report-pages main > .section.spread-07 > .default-content-wrapper:last-child {
+    top: 803px;
+    left: calc(var(--x0) + 155px);
+    width: 1120px;
+    display: grid;
+    grid-template-columns: 597px 522px;
+    align-content: start;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper p {
+    grid-column: 1;
+    margin: 0;
+    color: rgb(70 190 255 / 30%);
+    font-size: 11.7px;
+    line-height: 16px;
+    letter-spacing: -0.15px;
+  }
+
+  .report-pages main > .section.spread-07 .default-content-wrapper p em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+
+  .report-pages main > .section.spread-07 > .default-content-wrapper:last-child > p:nth-child(3),
+  .report-pages main > .section.spread-07 > .default-content-wrapper:last-child > .prosemirror-editor:nth-child(3) {
+    grid-area: 1 / 2 / span 3;
+  }
+}
+
+/* Report spread 08: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* in-flow layout so an opened accordion item grows the page instead of overlapping */
+  .report-pages main > .section.spread-08 {
+    --x0: calc(50% - 720px);
+
+    padding: 29px 0 0;
+  }
+
+  .report-pages main > .section.spread-08 > div {
+    max-width: none;
+    margin: 0 0 0 var(--x0);
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-08 > .default-content-wrapper:first-child {
+    width: 480px;
+    margin-left: calc(var(--x0) + 152px);
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.9px;
+  }
+
+  /* accordion: two 398px columns at x 223 and 821, first rule at y 243 */
+  .report-pages main > .section.spread-08 > .accordion-plus-wrapper {
+    width: 996px;
+    margin-top: 76px;
+    margin-left: calc(var(--x0) + 223px);
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item-label {
+    padding: 27px 7px 31px 25px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item:nth-child(2) .accordion-plus-item-label {
+    padding-bottom: 33px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus.accordion-plus-rules .accordion-plus-item-title {
+    font-size: 32.8px;
+    font-weight: 700;
+    position: relative;
+    top: 4px;
+    line-height: 37px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:first-child .accordion-plus-item:nth-child(3) .accordion-plus-item-title {
+    top: 1px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:first-child .accordion-plus-item:nth-child(4) .accordion-plus-item-title {
+    max-width: 260px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus-column:last-child .accordion-plus-item:nth-child(3) .accordion-plus-item-title {
+    max-width: 310px;
+  }
+
+  .report-pages main > .section.spread-08 .accordion-plus .accordion-plus-item-marker {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+  }
+
+  /* footnotes side by side at y 815 (dimmed as in the original) */
+  .report-pages main > .section.spread-08 > .default-content-wrapper:last-child {
+    display: grid;
+    grid-template-columns: 597px 522px;
+    width: 1120px;
+    margin-top: 98px;
+    margin-left: calc(var(--x0) + 155px);
+    padding-bottom: 30px;
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper p {
+    margin: 0;
+    color: rgb(70 190 255 / 20%);
+    font-size: 11.7px;
+    line-height: 16px;
+    letter-spacing: -0.15px;
+  }
+
+  .report-pages main > .section.spread-08 .default-content-wrapper p em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+
+  .report-pages main > .section.spread-08 > .default-content-wrapper:last-child > p:nth-child(2),
+  .report-pages main > .section.spread-08 > .default-content-wrapper:last-child > .prosemirror-editor:nth-child(2) p {
+    color: rgb(70 190 255 / 60%);
+  }
+}
+
+/* Report spread 09: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-09.split {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09.split > .split-col {
+    position: absolute;
+    margin: 0;
+  }
+
+  /* left page: title, subtitle, function pills and the selected function's positions */
+  .report-pages main > .section.spread-09.split > .split-col-left {
+    top: 29px;
+    left: calc(var(--x0) + 152px);
+    width: 560px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-left > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09 .default-content-wrapper h2 {
+    width: 480px;
+    margin: 0;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -2.9px;
+  }
+
+  .report-pages main > .section.spread-09 .default-content-wrapper h3 {
+    margin: 63px 0 0;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 44px;
+    letter-spacing: -0.3px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-left > .tabs-pills-wrapper {
+    margin-top: 24px;
+    padding-left: 3px;
+  }
+
+  /* pills placed as in the original (rows of 4, 4 and 2) */
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-list {
+    position: relative;
+    height: 120px;
+    margin: 0 0 38px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-tab {
+    position: absolute;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 34px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(1) { top: 0; left: 0; width: 206px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(2) { top: 0; left: 212px; width: 106px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(3) { top: 0; left: 323px; width: 84px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(4) { top: 0; left: 413px; width: 131px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(5) { top: 43px; left: 0; width: 67px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(6) { top: 43px; left: 71px; width: 192px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(7) { top: 43px; left: 266px; width: 108px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(8) { top: 43px; left: 380px; width: 67px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(9) { top: 84px; left: 0; width: 60px; }
+  .report-pages main > .section.spread-09 .tabs-pills-tab:nth-child(10) { top: 84px; left: 64px; width: 69px; }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-panel h4 {
+    margin: 0 0 9px;
+    font-size: 26.3px;
+  }
+
+  .report-pages main > .section.spread-09 .tabs-pills .tabs-pills-panel li {
+    padding: 4.4px 0;
+    font-size: 17.5px;
+    line-height: 24px;
+  }
+
+  /* right page: 11 horizontal bars, 527px wide, one every 68px from y 77 */
+  .report-pages main > .section.spread-09.split > .split-col-right {
+    top: 77.6px;
+    left: calc(var(--x0) + 755px);
+    width: 527px;
+  }
+
+  .report-pages main > .section.spread-09 .split-col-right > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-item {
+    box-sizing: border-box;
+    height: 68.15px;
+    padding-bottom: 0;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-bar {
+    margin-top: -1px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart.cards-bar-chart-share .cards-bar-chart-text {
+    margin-right: -1px;
+    padding-top: 10px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart .cards-bar-chart-value {
+    font-size: 32.2px;
+    letter-spacing: -0.3px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart .cards-bar-chart-label {
+    margin-top: 1px;
+    font-size: 13.5px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(1) .cards-bar-chart-fill { width: 331px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(2) .cards-bar-chart-fill { width: 220px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(3) .cards-bar-chart-fill { width: 206px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(4) .cards-bar-chart-fill { width: 179px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(5) .cards-bar-chart-fill { width: 124px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(6) .cards-bar-chart-fill { width: 96px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(7) .cards-bar-chart-fill { width: 68px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(8) .cards-bar-chart-fill { width: 56px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(9) .cards-bar-chart-fill { width: 41px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(10) .cards-bar-chart-fill { width: 28px; }
+  .report-pages main > .section.spread-09 .cards-bar-chart-item:nth-child(11) .cards-bar-chart-fill { width: 28px; }
+}
+
+/* Report spread 10: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+
+/* per-spread layout: later rules deliberately override earlier, more specific ones */
+
+@media screen {
+  .report-pages main > .section.spread-10.split {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-10.split > .split-col {
+    position: absolute;
+    top: 0;
+    height: 855px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-10 .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title, lead and photo */
+  .report-pages main > .section.spread-10.split > .split-col-left {
+    left: calc(var(--x0) + 137px);
+    width: 567px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-left > .default-content-wrapper {
+    inset: 29px 0 auto;
+  }
+
+  .report-pages main > .section.spread-10 .default-content-wrapper h2 {
+    width: 560px;
+    margin: 0 0 0 15px;
+    font-size: 69px;
+    line-height: 69px;
+    letter-spacing: -4.4px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-left .default-content-wrapper p:not(:has(picture)) {
+    width: 500px;
+    margin: 9px 0 0 15px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 29px;
+    letter-spacing: -0.27px;
+  }
+
+  /* the original breaks the first line before "IE": narrow that line only */
+  .report-pages main > .section.spread-10 .split-col-left .default-content-wrapper p:not(:has(picture))::before {
+    content: '';
+    float: right;
+    width: 90px;
+    height: 29px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-left .default-content-wrapper p:has(picture) {
+    position: absolute;
+    top: 424px;
+    left: 0.5px;
+    width: 568px;
+    height: 366px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-left .default-content-wrapper p:has(picture) img {
+    display: block;
+    width: 568px;
+    height: 366px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  /* right page: four big numbers centred in a 529px column */
+  .report-pages main > .section.spread-10.split > .split-col-right {
+    left: calc(var(--x0) + 752px);
+    width: 541px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-right > .cards-stats-wrapper {
+    inset: 0 auto auto 6px;
+    width: 529px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats ul {
+    position: relative;
+    display: block;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats .cards-stats-card {
+    position: absolute;
+    left: 0;
+    width: 529px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(1) {
+    top: 50px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(2) {
+    top: 221px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(3) {
+    top: 428px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(4) {
+    top: 613px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats .cards-stats-value {
+    font-size: 134.5px;
+    line-height: 134.5px;
+    letter-spacing: -2px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats .cards-stats-card-body .cards-stats-label {
+    width: 480px;
+    margin: -2px auto 0;
+    font-size: 17.5px;
+    line-height: 21px;
+    text-wrap: wrap;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(1) .cards-stats-label {
+    width: 529px;
+  }
+
+  .report-pages main > .section.spread-10 .cards-stats-card:nth-child(2) .cards-stats-label {
+    width: 458px;
+  }
+
+  /* footnote (bottom right, dimmed as in the original) */
+  .report-pages main > .section.spread-10 .split-col-right > .default-content-wrapper {
+    inset: 803px auto auto 0;
+    width: 541px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-right .default-content-wrapper p {
+    margin: 0;
+    color: rgb(70 190 255 / 30%);
+    font-size: 11.7px;
+    line-height: 16px;
+    letter-spacing: -0.15px;
+  }
+
+  .report-pages main > .section.spread-10 .split-col-right .default-content-wrapper p em {
+    color: inherit;
+    font-size: inherit;
+    font-style: normal;
+  }
+}
+
+/* Report spread 11: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-11 {
+    --x0: calc(50% - 720px);
+
+    position: relative;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-11 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title: two lines, Gotham Bold 69px */
+  .report-pages main > .section.spread-11 > .default-content-wrapper {
+    top: 33px;
+    left: calc(var(--x0) + 152px);
+    width: 480px;
+  }
+
+  .report-pages main > .section.spread-11 .default-content-wrapper h2 {
+    max-width: none;
+    margin: 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2px;
+  }
+
+  /* rankings: four cards on a 1440x855 stage, each closed by its rule */
+  .report-pages main > .section.spread-11 > .cards-stats-wrapper {
+    top: 0;
+    left: var(--x0);
+    width: 1440px;
+    height: 855px;
+    pointer-events: none;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats,
+  .report-pages main > .section.spread-11 .cards-stats ul {
+    position: static;
+    display: block;
+    height: 100%;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card {
+    position: absolute;
+    top: 0;
+    left: 152px;
+    width: 446px;
+    height: 517px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(2n) {
+    left: 749px;
+    width: 450px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) {
+    top: 517px;
+    height: 231px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body {
+    position: static;
+    display: block;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body p {
+    position: absolute;
+    left: 6px;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  /* source line: Gotham Book 19.3px, two lines */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-eyebrow {
+    top: 236px;
+    width: 300px;
+    font-size: 19.3px;
+    line-height: 26.3px;
+    text-wrap: wrap;
+  }
+
+  /* ranking name: Gotham Bold 28px, white */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-title {
+    top: 296px;
+    width: 440px;
+    font-size: 28.08px;
+    line-height: 34px;
+  }
+
+  /* number: Gotham Light "#" + Gotham Bold digits, 175.5px */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-value {
+    top: 354px;
+    left: 252px;
+    font-size: 175.5px;
+    line-height: 175.5px;
+  }
+
+  /* region: Gotham Bold 14.6px, above the rule */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card-body .cards-stats-label {
+    top: 491px;
+    margin: 0;
+    font-size: 14.6px;
+    line-height: 18px;
+  }
+
+  /* second row: the first row's source lines are shared, so the duplicates sit on top of them */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-eyebrow {
+    top: -281px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(3) .cards-stats-card-body .cards-stats-title {
+    top: 22px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-card-body .cards-stats-title {
+    top: -221px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-value {
+    top: 68px;
+  }
+
+  /* numbers sit at their own x in the original */
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(2) .cards-stats-card-body .cards-stats-value {
+    left: 207px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(3) .cards-stats-card-body .cards-stats-value {
+    left: 262px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-card-body .cards-stats-value {
+    left: 170px;
+    letter-spacing: -0.5px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(4) .cards-stats-value .cards-stats-prefix {
+    letter-spacing: -10.5px;
+  }
+
+  .report-pages main > .section.spread-11 .cards-stats .cards-stats-card:nth-child(n + 3) .cards-stats-card-body .cards-stats-label {
+    top: 204px;
+  }
+}
+
+/* Report spread 12: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-12 {
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* each page column spans the 1440x855 page, centred on wider/narrower desktops */
+  .report-pages main > .section.spread-12 > .split-col {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720px);
+    width: 1440px;
+    height: 855px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* the second-page snap point sits exactly one page box down (no section child margin) */
+  .report-pages main > .section.spread-12 > .page-snap {
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12 > .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  /* left page: title (Gotham Bold 69px, two lines) + lead (Gotham Medium 24px) */
+  .report-pages main > .section.spread-12 .split-col-left > .default-content-wrapper {
+    top: 0;
+    left: 153px;
+    width: 540px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper h2 {
+    width: 480px;
+    max-width: none;
+    margin: 33px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper p {
+    width: 535px;
+    max-width: none;
+    margin: 17px 0 0;
+    font-size: 24px;
+    line-height: 28.78px;
+    letter-spacing: -0.22px;
+  }
+
+  .report-pages main > .section.spread-12 .split-col-left .default-content-wrapper p strong {
+    font-weight: 500;
+  }
+
+  /* gallery: 530x394 frame, arrows and caption below it */
+  .report-pages main > .section.spread-12 .split-col-left > .carousel-media-wrapper {
+    top: 386px;
+    left: 155px;
+    width: 530px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media {
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-slide-media {
+    aspect-ratio: auto;
+    height: 394px;
+    border-radius: 12px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-slide-content.carousel-media-slide-caption {
+    max-width: 228px;
+    min-height: 35px;
+    margin-top: 18px;
+    font-size: 13.46px;
+    line-height: 16.15px;
+  }
+
+  .report-pages main > .section.spread-12 .carousel-media .carousel-media-controls {
+    position: absolute;
+    top: 408px;
+    left: 0;
+    gap: 16px;
+    margin: 0;
+  }
+
+  /* right page: video frame 497x684 + caption */
+  .report-pages main > .section.spread-12 .split-col-right > .video-poster-wrapper {
+    top: 89px;
+    left: 769px;
+    width: 514px;
+  }
+
+  .report-pages main > .section.spread-12.split .split-col-right > .video-poster-wrapper:first-child .video-poster {
+    width: 514px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-12.split .split-col-right .video-poster .video-poster-media {
+    width: 497px;
+    max-width: none;
+    height: 684px;
+    margin: 0;
+    border-radius: 14px;
+  }
+
+  .report-pages main > .section.spread-12 .video-poster .video-poster-image,
+  .report-pages main > .section.spread-12 .video-poster .video-poster-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .report-pages main > .section.spread-12 .video-poster .video-poster-caption {
+    max-width: 252px;
+    margin-top: 24px;
+    font-size: 13.46px;
+    font-weight: 400;
+    line-height: 16.15px;
+  }
+}
+
+/* Report spread 13: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+
+/* per-spread layout: later rules deliberately override earlier, more specific ones */
+
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-13 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-13 > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title + intro: left page */
+  .report-pages main > .section.spread-13 > .default-content-wrapper {
+    top: 34px;
+    left: calc(var(--spread-x) + 152px);
+    width: 495px;
+  }
+
+  .report-pages main > .section.spread-13 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63px;
+    letter-spacing: -0.0265em;
+  }
+
+  .report-pages main > .section.spread-13 .default-content-wrapper p {
+    max-width: 489px;
+    margin: 24px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 28.8px;
+    letter-spacing: -0.008em;
+  }
+
+  /* 3 recruiters, top right */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(2) {
+    top: 151px;
+    left: calc(var(--spread-x) + 735px);
+  }
+
+  /* 6 recruiters, bottom row (two groups of three) */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) {
+    top: 506px;
+    left: calc(var(--spread-x) + 136px);
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-list {
+    grid-template-columns: repeat(3, 176px) 11px repeat(3, 176px);
+    gap: 0 15px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card:nth-child(4) {
+    grid-column: 5;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body {
+    padding-top: 12px;
+    line-height: 16px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body p.cards-profile-degree {
+    line-height: 19px;
+    margin-top: 3px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-card-body p.cards-profile-role {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .report-pages main > .section.spread-13 .cards-profile .cards-profile-toggle {
+    top: -7px;
+    right: -9px;
+  }
+
+  /* "Design Bridge / and Partners" wraps in a narrower text frame on the spread */
+  .report-pages main > .section.spread-13 > .cards-profile-wrapper:nth-child(3) .cards-profile-card:nth-child(6) p.cards-profile-degree {
+    padding-inline: 20px;
+  }
+}
+
+/* Report spread 14: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-14 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-14 > .split-col {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-14 .split-col > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* title, intro and button: left page */
+  .report-pages main > .section.spread-14 > .split-col-left {
+    top: 35px;
+    left: calc(var(--spread-x) + 152px);
+    width: 537px;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.5px;
+    letter-spacing: -0.03em;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper p {
+    max-width: 449px;
+    margin: 58px 0 0 2px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 28.75px;
+    letter-spacing: -0.008em;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper p.button-wrapper {
+    margin: 17px 0 0 2px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-14 .default-content-wrapper a.button {
+    box-sizing: border-box;
+    width: 138px;
+    height: 37px;
+    padding: 0 14px;
+    font-size: 14.63px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+
+  /* 6 graduates: right page, 3 x 2 */
+  .report-pages main > .section.spread-14 > .split-col-right {
+    top: 80px;
+    left: calc(var(--spread-x) + 739px);
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-list {
+    grid-template-columns: 188px 191px 176px;
+    grid-template-rows: 390px auto;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body {
+    gap: 4px;
+    padding-top: 16px;
+    margin-inline: -10px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body p.cards-profile-name {
+    white-space: nowrap;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card-body p:not(.cards-profile-name) {
+    padding-inline: 10px;
+    text-wrap: balance;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(5) {
+    margin-left: -1px;
+  }
+
+  .report-pages main > .section.spread-14 .cards-profile .cards-profile-card:nth-child(6) {
+    margin-left: 1px;
+  }
+}
+
+/* Report spread 15: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-15 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-15 > .cards-profile-wrapper {
+    position: absolute;
+    top: 81px;
+    left: calc(var(--spread-x) + 135px);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 12 graduates: 2 rows of two groups of three, at the spread's frame positions */
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-list {
+    grid-template-columns: 191px 190px 221px 190px 192px 176px;
+    grid-template-rows: 389px auto;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card:nth-child(5) {
+    margin-top: -1px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card:nth-child(7) {
+    margin: -2px 0 0 5px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card:nth-child(9) {
+    margin-left: 1px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card:nth-child(10) {
+    margin-left: 2px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card:nth-child(11) {
+    margin-left: 1px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card-body {
+    gap: 4px;
+    padding-top: 16px;
+    margin-inline: -10px;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card-body p.cards-profile-name {
+    white-space: nowrap;
+  }
+
+  .report-pages main > .section.spread-15 .cards-profile .cards-profile-card-body p:not(.cards-profile-name) {
+    padding-inline: 10px;
+    text-wrap: balance;
+  }
+}
+
+/* Report spread 16: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-16 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-16 > .cards-profile-wrapper {
+    position: absolute;
+    top: 81px;
+    left: calc(var(--spread-x) + 137px);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 12 graduates: 2 rows of two groups of three, at the spread's frame positions */
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-list {
+    grid-template-columns: 190px 191px 219px 189px 191px 176px;
+    grid-template-rows: 389px auto;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 176px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(7) {
+    margin-left: -1px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(9) {
+    margin: -1px 0 0 9px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(10) {
+    margin: -1px 0 0 -4px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card:nth-child(11) {
+    margin-left: 1px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-image {
+    height: 257px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body {
+    gap: 4px;
+    padding-top: 16px;
+    margin-inline: -10px;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body p.cards-profile-name {
+    white-space: nowrap;
+  }
+
+  .report-pages main > .section.spread-16 .cards-profile .cards-profile-card-body p:not(.cards-profile-name) {
+    padding-inline: 10px;
+    text-wrap: balance;
+  }
+}
+
+/* Report spread 17: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-17 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+  }
+
+  /* one 599 x 855 box per page; their parts are placed in page coordinates */
+  .report-pages main > .section.spread-17 > .split-col {
+    position: absolute;
+    top: 0;
+    width: 599px;
+    height: 855px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-17 > .split-col-left {
+    left: calc(var(--spread-x) + 120px);
+  }
+
+  .report-pages main > .section.spread-17 > .split-col-right {
+    left: calc(var(--spread-x) + 719px);
+  }
+
+  .report-pages main > .section.spread-17 .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-17 .split-col-left > div:nth-child(1) {
+    top: 34px;
+    left: 32px;
+    width: 532px;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-left h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.2px;
+    letter-spacing: -0.0267em;
+  }
+
+  /* roles | locations */
+  .report-pages main > .section.spread-17 .split-col-left > .columns-media-wrapper {
+    top: 212.6px;
+    left: 32.8px;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-row {
+    flex-direction: row;
+    gap: 36.7px;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-col {
+    flex: none;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-col:nth-child(1) {
+    width: 267px;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-col:nth-child(2) {
+    width: 205px;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-col-list h3 {
+    margin: 0;
+    font-size: 26.33px;
+    line-height: 29.25px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-plain {
+    margin: 13.3px 0 0;
+    padding-left: 3.3px;
+    gap: 9.3px;
+    font-size: 17.55px;
+    line-height: 21.1px;
+    letter-spacing: -0.003em;
+  }
+
+  .report-pages main > .section.spread-17 .columns-media .columns-media-col:nth-child(2) .columns-media-plain {
+    margin-top: 15.7px;
+    padding-left: 0;
+    gap: 5.8px;
+  }
+
+  /* "Selection of Companies ..." */
+  .report-pages main > .section.spread-17 .split-col-left > div:nth-child(3) {
+    top: 530.8px;
+    left: 35.1px;
+    width: 347px;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-left > div:nth-child(3) h3 {
+    margin: 0;
+    font-size: 26.33px;
+    line-height: 29.3px;
+    text-wrap: balance;
+  }
+
+  /* logos: 4 x 138px columns, rows centred on the source logo centres */
+  .report-pages main > .section.spread-17 .split-col-left > .cards-logo-grid-wrapper {
+    top: 592px;
+    left: 22.5px;
+  }
+
+  .report-pages main > .section.spread-17 .cards-logo-grid ul {
+    grid-template-columns: repeat(4, 138px);
+    grid-template-rows: 60px 60.7px 61.3px 51px;
+    gap: 0;
+  }
+
+  .report-pages main > .section.spread-17 .cards-logo-grid .cards-logo-grid-item {
+    aspect-ratio: auto;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-17 .cards-logo-grid .cards-logo-grid-logo img {
+    width: var(--logo-w);
+    max-width: none;
+    height: auto;
+    max-height: none;
+  }
+
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(1) { --logo-w: 117px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(2) { --logo-w: 98px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(3) { --logo-w: 36px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(4) { --logo-w: 102px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(5) { --logo-w: 59px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(6) { --logo-w: 104px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(7) { --logo-w: 108px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(8) { --logo-w: 60px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(9) { --logo-w: 118px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(10) { --logo-w: 89px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(11) { --logo-w: 108px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(12) { --logo-w: 81px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(13) { --logo-w: 93px; }
+  .report-pages main > .section.spread-17 .cards-logo-grid-item:nth-child(14) { --logo-w: 104px; }
+
+  /* right page: eyebrow, title, intro */
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(1) {
+    top: 71.3px;
+    left: 55px;
+    width: 470px;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(1) h3 {
+    margin: 0;
+    font-size: 26.33px;
+    line-height: 29.25px;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(1) h4 {
+    width: 380px;
+    margin: 7.9px 0 0;
+    color: var(--ie-sky);
+    font-size: 46.8px;
+    font-weight: 700;
+    line-height: 44.5px;
+    letter-spacing: -0.028em;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(1) p {
+    width: 459px;
+    margin: 21.9px 0 0;
+    color: var(--ie-white);
+    font-size: 26.91px;
+    font-weight: 500;
+    line-height: 32.3px;
+    letter-spacing: -0.0036em;
+  }
+
+  /* founder card */
+  .report-pages main > .section.spread-17 .split-col-right > .cards-profile-wrapper {
+    top: 557.5px;
+    left: 55px;
+  }
+
+  .report-pages main > .section.spread-17 .cards-profile .cards-profile-list {
+    grid-template-columns: 162px;
+  }
+
+  .report-pages main > .section.spread-17 .cards-profile .cards-profile-card {
+    gap: 0;
+    width: 162px;
+  }
+
+  .report-pages main > .section.spread-17 .cards-profile .cards-profile-card-image {
+    height: 168.5px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-17 .cards-profile .cards-profile-card-body {
+    width: 240px;
+    gap: 5.9px;
+    padding-top: 12.75px;
+    font-size: 14.63px;
+    line-height: 17.5px;
+  }
+
+  .report-pages main > .section.spread-17 .cards-profile .cards-profile-toggle {
+    top: -13.2px;
+    right: -15.9px;
+  }
+
+  /* Aire Verde logo, bottom right */
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(3) {
+    top: 762.1px;
+    left: 478.4px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(3) p {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-17 .split-col-right > div:nth-child(3) img {
+    display: block;
+    width: 85.6px;
+    height: auto;
+  }
+}
+
+/* Report spread 18: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-18 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+  }
+
+  /* one 599 x 855 box per page; their parts are placed in page coordinates */
+  .report-pages main > .section.spread-18 > .split-col {
+    position: absolute;
+    top: 0;
+    width: 599px;
+    height: 855px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-18 > .split-col-left {
+    left: calc(var(--spread-x) + 120px);
+  }
+
+  .report-pages main > .section.spread-18 > .split-col-right {
+    left: calc(var(--spread-x) + 719px);
+  }
+
+  .report-pages main > .section.spread-18 .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(1) {
+    top: 34px;
+    left: 32px;
+    width: 532px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.2px;
+    letter-spacing: -0.0267em;
+  }
+
+  /* video: 524 x 578 rounded frame */
+  .report-pages main > .section.spread-18 .split-col-left > .video-poster-wrapper {
+    top: 204px;
+    left: 38.5px;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster {
+    width: 524px;
+    max-width: none;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster .video-poster-media {
+    height: 578px;
+    border-radius: 15px;
+  }
+
+  /* poster scaled to the source video frame (542 x 625), cropped by the rounded 524 x 578 mask */
+  .report-pages main > .section.spread-18 .video-poster .video-poster-image img {
+    width: 542px;
+    max-width: none;
+    height: 625px;
+    margin: -21.5px 0 0 -7.6px;
+    object-fit: fill;
+  }
+
+  .report-pages main > .section.spread-18 .video-poster .video-poster-play {
+    top: 289px;
+    left: 261px;
+  }
+
+  /* caption, right-aligned under the frame */
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) {
+    top: 798px;
+    left: 236.7px;
+    width: 312px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) p {
+    margin: 0;
+    font-size: 13.46px;
+    font-weight: 400;
+    line-height: 16.1px;
+    letter-spacing: -0.002em;
+    text-align: right;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-left > div:nth-child(3) strong {
+    color: var(--ie-sky);
+  }
+
+  /* right page: stacked panels, the open one fills the stack */
+  .report-pages main > .section.spread-18 .split-col-right > .accordion-stacked-wrapper {
+    top: 79.6px;
+    left: 40px;
+    width: 524px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked {
+    --accordion-stacked-inline: 38.1px;
+
+    min-height: 738.8px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] {
+    flex: 1 0 auto;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-label,
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding: 28.3px var(--accordion-stacked-inline) 19px;
+    font-size: 29.12px;
+    line-height: 34.9px;
+    letter-spacing: -0.002em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item:last-child .accordion-stacked-item-label {
+    padding-top: 22.8px;
+    padding-bottom: 23px;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding-bottom: 14.6px;
+    letter-spacing: -0.006em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body {
+    gap: 0;
+    padding-bottom: 40px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item-body p {
+    max-width: 441px;
+    font-size: 20.31px;
+    font-weight: 400;
+    line-height: 24.4px;
+    letter-spacing: 0.004em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body p.button-wrapper {
+    margin-top: 28.6px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body a.button {
+    justify-content: space-between;
+    width: 134.6px;
+    height: 34.8px;
+    padding: 0 9px 0 12.4px;
+    font-size: 14.48px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item-body a.button::after {
+    font-size: 24px;
+    font-weight: 300;
+  }
+
+  /* the longer Lab text is set smaller and tighter on the source so the stack keeps its height */
+  .report-pages main > .section.spread-18 .accordion-stacked .accordion-stacked-item[open]:nth-child(2) .accordion-stacked-item-label {
+    padding-bottom: 8px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p {
+    font-size: 17.41px;
+    line-height: 20.9px;
+  }
+
+  .report-pages main > .section.spread-18 .split-col-right .accordion-stacked .accordion-stacked-item:nth-child(2) .accordion-stacked-item-body p.button-wrapper {
+    margin-top: 27px;
+  }
+}
+
+/* Report spread 19: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* fixed 1440 x 855 page, composition centred horizontally */
+  .report-pages main > .section.spread-19 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    height: 855px;
+    padding: 0;
+  }
+
+  /* one 599 x 855 box per page; their parts are placed in page coordinates */
+  .report-pages main > .section.spread-19 > .split-col {
+    position: absolute;
+    top: 0;
+    width: 599px;
+    height: 855px;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-19 > .split-col-left {
+    left: calc(var(--spread-x) + 120px);
+  }
+
+  .report-pages main > .section.spread-19 > .split-col-right {
+    left: calc(var(--spread-x) + 719px);
+  }
+
+  .report-pages main > .section.spread-19 .split-col > div {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-19 .split-col-left > div:nth-child(1) {
+    top: 34px;
+    left: 32px;
+    width: 532px;
+  }
+
+  .report-pages main > .section.spread-19 .split-col-left h2 {
+    margin: 0;
+    font-size: 69px;
+    font-weight: 700;
+    line-height: 63.2px;
+    letter-spacing: -0.028em;
+  }
+
+  /* quote carousel: quotation, portrait and attribution share the bottom line (y 811) */
+  .report-pages main > .section.spread-19 .split-col-left > .carousel-quote-wrapper {
+    top: 189.2px;
+    left: 35.7px;
+    width: 556.3px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote {
+    --cq-hang: 23.4px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide {
+    min-height: 622px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-quotation {
+    min-height: 361.8px;
+    margin: 0;
+    font-size: 49.14px;
+    line-height: 51.5px;
+    letter-spacing: 0;
+  }
+
+  /* the portrait sits at the same height on every slide (y 551) */
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide:first-of-type .carousel-quote-quotation {
+    line-height: 49.73px;
+  }
+
+  /* source text frames of the other quotes are narrower */
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide:nth-of-type(2) .carousel-quote-quotation {
+    max-width: 470.3px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide:nth-of-type(4) .carousel-quote-quotation {
+    max-width: 486.6px;
+  }
+
+  /* the longest quote is tracked tighter on the source so it keeps to seven lines */
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide:nth-of-type(5) .carousel-quote-quotation {
+    letter-spacing: -0.03em;
+  }
+
+  /*
+   * first quote: InDesign breaks "commitment, I built / a career" and "creative and / help" (ragged
+   * lines 2 and 4); an empty float whose shape only covers those lines reproduces it (text stays editable).
+   */
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide:first-of-type .carousel-quote-quotation::before {
+    content: '';
+    float: right;
+    width: 86px;
+    height: 198.92px;
+    shape-outside: polygon(100% 0, 100% 55px, 0 55px, 0 94px, 100% 94px, 100% 155px, 0 155px, 0 194px, 100% 194px);
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-slide-image {
+    width: 162.2px;
+    height: 168.5px;
+    margin: 0 0 9.95px -0.7px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 5.9px;
+    max-width: 320px;
+    margin-left: -0.8px;
+    font-size: 14.63px;
+    line-height: 17.5px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-attribution p {
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-controls {
+    right: 28.1px;
+    bottom: -10px;
+  }
+
+  .report-pages main > .section.spread-19 .carousel-quote .carousel-quote-counter {
+    font-size: 14.63px;
+  }
+
+  /* right page: photo */
+  .report-pages main > .section.spread-19 .split-col-right > div:nth-child(1) {
+    top: 70.2px;
+    left: 39.4px;
+    width: 525px;
+  }
+
+  .report-pages main > .section.spread-19 .split-col-right > div:nth-child(1) p {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-19 .split-col-right > div:nth-child(1) img {
+    display: block;
+    width: 525px;
+    height: 170px;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+
+  /* stacked panels, the open one fills the stack */
+  .report-pages main > .section.spread-19 .split-col-right > .accordion-stacked-wrapper {
+    top: 248.6px;
+    left: 39.2px;
+    width: 525.9px;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked {
+    --accordion-stacked-inline: 38.1px;
+
+    min-height: 569.8px;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item[open] {
+    flex: 1 0 auto;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item-label,
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding: 28.3px var(--accordion-stacked-inline) 19px;
+    font-size: 29.12px;
+    line-height: 34.9px;
+    letter-spacing: -0.002em;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item:last-child .accordion-stacked-item-label {
+    padding-top: 23.8px;
+    padding-bottom: 24px;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding-top: 25.3px;
+    padding-bottom: 14.6px;
+    letter-spacing: -0.006em;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item-body {
+    gap: 0;
+    padding-bottom: 40px;
+  }
+
+  .report-pages main > .section.spread-19 .split-col-right .accordion-stacked .accordion-stacked-item-body p {
+    max-width: 441px;
+    font-size: 20.31px;
+    font-weight: 400;
+    line-height: 24.4px;
+    letter-spacing: 0.004em;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item-body p.button-wrapper {
+    margin-top: 28.6px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item-body a.button {
+    justify-content: space-between;
+    width: 134.6px;
+    height: 34.8px;
+    padding: 0 9px 0 12.4px;
+    font-size: 14.48px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .report-pages main > .section.spread-19 .accordion-stacked .accordion-stacked-item-body a.button::after {
+    font-size: 24px;
+    font-weight: 300;
+  }
+}
+
+/* Report spread 20: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+
+/* per-spread layout: later rules deliberately override earlier, more specific ones */
+
+@media screen {
+  .report-pages main > .section.spread-20 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: 855px;
+    min-height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-20 .split-col {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-left {
+    left: calc(var(--spread-x) + 152px);
+    width: 536px;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-right {
+    left: calc(var(--spread-x) + 754px);
+    width: 529px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-20 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title, subtitle, programme pills */
+  .report-pages main > .section.spread-20 .split-col-left h2 {
+    margin: 33.25px 0 0;
+    font-size: 69px;
+    line-height: 63.5px;
+    letter-spacing: -1.6px;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-left h3 {
+    max-width: 450px;
+    margin: 26.75px 0 0;
+    font-size: 38px;
+    line-height: 38px;
+    letter-spacing: -0.5px;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-left .tabs-pills-wrapper {
+    margin-top: 52.5px;
+  }
+
+  .report-pages main > .section.spread-20 .tabs-pills .tabs-pills-list {
+    gap: 10px 5px;
+    margin: 0 0 30px -2px;
+  }
+
+  .report-pages main > .section.spread-20 .tabs-pills .tabs-pills-tab {
+    height: 34px;
+    padding: 0 12.5px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+
+  .report-pages main > .section.spread-20 .tabs-pills .tabs-pills-panel {
+    padding-left: 3px;
+  }
+
+  .report-pages main > .section.spread-20 .tabs-pills .tabs-pills-panel h4 {
+    margin: 0 0 7.5px;
+    font-size: 26.3px;
+    line-height: 31px;
+  }
+
+  .report-pages main > .section.spread-20 .tabs-pills .tabs-pills-panel li {
+    padding: 0;
+    color: var(--ie-navy);
+    font-size: 17.5px;
+    line-height: 33px;
+  }
+
+  /* right page: schools in three columns, photo */
+  .report-pages main > .section.spread-20 .split-col-right h3 {
+    max-width: 431px;
+    margin: 76px 0 0;
+    font-size: 26.3px;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-right ul {
+    display: grid;
+    grid-template-columns: repeat(3, 165px);
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    gap: 11px 17px;
+    margin: 18px 0 0;
+    columns: auto;
+    color: var(--ie-navy);
+    font-size: 11.7px;
+    line-height: 14px;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-right li {
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-right p:has(picture) {
+    position: absolute;
+    top: 427px;
+    left: 0;
+    width: 529px;
+    height: 391px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-20 .split-col-right p:has(picture) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
+
+/* Report spread 21: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  /* the left page is placed on the page; the right page flows so an opened program grows the section */
+  .report-pages main > .section.spread-21 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    min-height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col {
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left {
+    position: absolute;
+    top: 0;
+    left: calc(var(--spread-x) + 152px);
+    width: 481px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-right {
+    width: 529px;
+    margin-left: calc(var(--spread-x) + 754px);
+    padding-bottom: 30px;
+  }
+
+  /* left page: kicker, title, lead, IENYC logo, street photo */
+  .report-pages main > .section.spread-21 .split-col-left p {
+    margin: 32.1px 0 0 3px;
+    font-size: 24.6px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left h2 {
+    max-width: 440px;
+    margin: 6.8px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2.2px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left p:has(picture) {
+    position: absolute;
+    top: 498.42px;
+    left: 3.1px;
+    width: 528.47px;
+    height: 322.92px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left p:has(picture) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  /* right page: building photo, "Choose your path", Learn more pill */
+  .report-pages main > .section.spread-21 .columns-media .columns-media-col {
+    position: relative;
+    display: block;
+    padding-top: 75px;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media .columns-media-img img {
+    width: 529px;
+    height: 288px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media h4 {
+    margin: 27.1px 0 0 1px;
+    font-size: 24.6px;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media p:has(strong) {
+    margin: 0.4px 0 0 1px;
+    font-size: 21.6px;
+    line-height: 25px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media p.button-wrapper {
+    position: absolute;
+    top: 407px;
+    right: 0;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-21 .columns-media a.button {
+    width: 138px;
+    height: 35px;
+    padding: 2.6px 12px 0 13px;
+    border-width: 1px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 17px;
+    justify-content: space-between;
+  }
+
+  /* right page: the two programs, outlined boxes with a "+" */
+  .report-pages main > .section.spread-21 .split-col > .accordion-plus-wrapper {
+    margin-top: 37.5px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed {
+    gap: 18px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item {
+    min-height: 161px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-label {
+    padding: 25px 27.5px 20px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-title {
+    max-width: 280px;
+    font-size: 24.6px;
+    line-height: 26.3px;
+    letter-spacing: -0.6px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus.accordion-plus-boxed .accordion-plus-item-title .accordion-plus-item-subtitle {
+    margin-top: 12.7px;
+    letter-spacing: -0.4px;
+  }
+
+  .report-pages main > .section.spread-21 .accordion-plus .accordion-plus-item-marker {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+    margin-top: 3.5px;
+  }
+
+  /* left page: IENYC logo and lead (most specific rules last) */
+  .report-pages main > .section.spread-21 .split-col-left p:has(.icon) {
+    margin: 19.3px 0 0 4px;
+    line-height: 0;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left .icon img {
+    display: block;
+    width: 108px;
+    height: 36px;
+  }
+
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > h2 + p,
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > .prosemirror-editor:has(h2) + .prosemirror-editor p {
+    margin: 16.3px -9px 0 0;
+    font-size: 21.6px;
+    font-weight: 400;
+    line-height: 25.14px;
+    letter-spacing: 0;
+  }
+
+  /* the source line breaks of the lead (InDesign composer), via a stepped float shape */
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > h2 + p::before,
+  .report-pages main > .section.spread-21 .split-col-left .default-content-wrapper > .prosemirror-editor:has(h2) + .prosemirror-editor p::before {
+    content: "";
+    float: right;
+    width: 490px;
+    height: 200px;
+    shape-outside: polygon(490px 0, 490px 200px, 490px 174.98px, 488px 174.98px, 488px 149.84px, 459px 149.84px, 459px 124.7px, 427px 124.7px, 427px 101.56px, 463px 101.56px, 463px 74.42px, 377px 74.42px, 377px 51.28px, 420px 51.28px, 420px 26.14px, 471px 26.14px, 471px 0);
+  }
+}
+
+/* Report spread 22: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-22 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: 855px;
+    min-height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-22 .split-col {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-22 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title and campus photo */
+  .report-pages main > .section.spread-22 .split-col-left {
+    left: calc(var(--spread-x) + 152px);
+    width: 560px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-22 .split-col-left h2 {
+    margin: 33.25px 0 0;
+    font-size: 69px;
+    line-height: 63.15px;
+    letter-spacing: -1.9px;
+  }
+
+  .report-pages main > .section.spread-22 .split-col-left p:has(picture) {
+    position: absolute;
+    top: 245.7px;
+    left: 3.1px;
+    width: 528.84px;
+    height: 573.3px;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-22 .split-col-left p:has(picture) img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 11px;
+    object-fit: cover;
+  }
+
+  /* right page: "Our 2024 stats" and ten numbers over sky rules, two columns */
+  .report-pages main > .section.spread-22 .split-col-right {
+    left: calc(var(--spread-x) + 741.85px);
+    width: 549px;
+  }
+
+  .report-pages main > .section.spread-22 .split-col-right h3 {
+    margin: 35.3px 0 0 12.15px;
+    font-size: 38px;
+    line-height: 38px;
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-22 .split-col > .cards-stats-wrapper {
+    margin-top: 29.2px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats.cards-stats-dense ul {
+    grid-template-columns: repeat(2, 254.48px);
+    grid-template-rows: 146.3px 146.2px 145.1px 145.7px auto;
+    grid-auto-flow: row;
+    gap: 0 39.78px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(1) { grid-area: 1 / 1; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(2) { grid-area: 2 / 1; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(3) { grid-area: 3 / 1; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(4) { grid-area: 2 / 2; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(5) { grid-area: 4 / 1; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(6) { grid-area: 3 / 2; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(7) { grid-area: 5 / 1; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(8) { grid-area: 5 / 2; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(9) { grid-area: 1 / 2; }
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(10) { grid-area: 4 / 2; }
+
+  .report-pages main > .section.spread-22 .cards-stats.cards-stats-dense .cards-stats-value {
+    padding: 0 0 0 10.15px;
+    border-bottom-width: 1.75px;
+    font-size: 56.6px;
+    line-height: 66px;
+    letter-spacing: -1.9px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(1) .cards-stats-value,
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(3) .cards-stats-value,
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(6) .cards-stats-value {
+    letter-spacing: 0;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(4) .cards-stats-value {
+    letter-spacing: -0.2px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(10) .cards-stats-value {
+    letter-spacing: -0.6px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats.cards-stats-dense .cards-stats-card-body .cards-stats-label {
+    max-width: 217px;
+    margin-top: 9.2px;
+    padding-inline-start: 10.15px;
+    font-size: 15.8px;
+    line-height: 19px;
+    text-wrap: wrap;
+  }
+
+  /* the source line breaks of some labels */
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(2) .cards-stats-card-body .cards-stats-label {
+    max-width: 236px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(4) .cards-stats-card-body .cards-stats-label {
+    max-width: 190px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(5) .cards-stats-card-body .cards-stats-label {
+    max-width: 165px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(3) .cards-stats-label::before,
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(6) .cards-stats-label::before {
+    content: "";
+    float: right;
+    width: 217px;
+    height: 19px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(3) .cards-stats-label::before {
+    width: 47px;
+  }
+
+  .report-pages main > .section.spread-22 .cards-stats li:nth-child(6) .cards-stats-label::before {
+    width: 105px;
+  }
+}
+
+/* Report spread 23: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-23 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: 855px;
+    min-height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-23 .split-col {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-23 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title, "Our Pre-internship Programs", intro */
+  .report-pages main > .section.spread-23 .split-col-left {
+    left: calc(var(--spread-x) + 152px);
+    width: 560px;
+  }
+
+  .report-pages main > .section.spread-23 .split-col-left h2 {
+    margin: 34.25px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2px;
+  }
+
+  .report-pages main > .section.spread-23 .split-col-left h3 {
+    margin: 44px 0 0 4px;
+    color: var(--ie-sky);
+    font-family: var(--heading-font-family);
+    font-size: 26.9px;
+    font-weight: 700;
+    line-height: 32.3px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-23 .split-col-left p {
+    margin: 19px 0 0 4px;
+    color: var(--ie-white);
+    font-size: 26.9px;
+    font-weight: 500;
+    line-height: 32.3px;
+    letter-spacing: -0.27px;
+  }
+
+  /* the source line breaks of the intro (InDesign composer), via a stepped float shape */
+  .report-pages main > .section.spread-23 .split-col-left p::before {
+    content: "";
+    float: right;
+    width: 556px;
+    height: 258.4px;
+    shape-outside: polygon(556px 0, 556px 258.4px, 480px 258.4px, 480px 177.65px, 448px 177.65px, 448px 113.05px, 480px 113.05px, 480px 0);
+  }
+
+  /* right page: programme carousel (video / logo wall / photo, title, text, stats, counter) */
+  .report-pages main > .section.spread-23 .split-col-right {
+    left: calc(var(--spread-x) + 754px);
+    width: 529px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-media {
+    width: 528.8px;
+    height: 392.5px;
+    margin: 80.7px 0 0;
+    border-radius: 10px;
+    aspect-ratio: auto;
+  }
+
+  /* the video frame sits a little inside the photo frame */
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-media.carousel-media-slide-video {
+    width: 518.6px;
+    height: 393.5px;
+    margin: 80.7px 0 -1px 4.6px;
+  }
+
+  /* logo wall: white panel, 3 columns of 138.7 x 68.4 logos, last row centred */
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-media.carousel-media-slide-media-logos {
+    align-content: flex-start;
+    gap: 21.1px 21px;
+    padding: 24.6px 35.3px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-media-logos picture {
+    flex: 0 0 138.7px;
+    height: 68.4px;
+    aspect-ratio: auto;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-content {
+    margin-top: 36px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-content h3 {
+    margin: 0 0 19px;
+    font-size: 26.9px;
+    line-height: 26.9px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-content p {
+    box-sizing: border-box;
+    padding-right: 84px;
+    font-size: 17.55px;
+    line-height: 21.05px;
+    letter-spacing: -0.05px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-content p.carousel-media-stat {
+    margin-top: 28px;
+    padding: 0 37.7px 6px 41.7px;
+    border-left: 0;
+    background: linear-gradient(rgb(255 255 255 / 58%), rgb(255 255 255 / 58%)) no-repeat 0 2px / 1px 66px;
+    font-size: 18.9px;
+    line-height: 22px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide-content p.carousel-media-stat-first {
+    padding-left: 0;
+    background: none;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-stat-value {
+    padding-bottom: 6px;
+    font-size: 45px;
+    line-height: 44px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-controls {
+    gap: 10.3px;
+    margin: 60px 0 0;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-counter {
+    padding-top: 2px;
+    font-size: 14.6px;
+    word-spacing: 1px;
+  }
+
+  /* the source line breaks of each programme text */
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide:nth-child(2) .carousel-media-slide-content p:not(.carousel-media-stat) {
+    padding-right: 164px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide:nth-child(3) .carousel-media-slide-content p:not(.carousel-media-stat) {
+    padding-right: 67px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide:nth-child(4) .carousel-media-slide-content p:not(.carousel-media-stat) {
+    padding-right: 149px;
+  }
+
+  .report-pages main > .section.spread-23 .carousel-media .carousel-media-slide:nth-child(5) .carousel-media-slide-content p:not(.carousel-media-stat) {
+    padding-right: 91px;
+  }
+}
+
+/* Report spread 24: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). */
+@media screen {
+  .report-pages main > .section.spread-24 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    height: 855px;
+    min-height: 855px;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-24 .split-col {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-24 .split-col > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title, intro, the four programme years as stacked pastel panels */
+  .report-pages main > .section.spread-24 .split-col-left {
+    left: calc(var(--spread-x) + 152px);
+    width: 560px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col-left h2 {
+    margin: 33px 0 0 3.5px;
+    font-size: 66.24px;
+    line-height: 60.6px;
+    letter-spacing: -2px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col-left .default-content-wrapper p {
+    max-width: 445px;
+    margin: 18.4px 0 0 3.5px;
+    color: var(--ie-white);
+    font-size: 23.4px;
+    font-weight: 500;
+    line-height: 28.67px;
+    letter-spacing: -0.3px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col > .accordion-stacked-wrapper {
+    position: absolute;
+    top: 322.5px;
+    left: 3.6px;
+    width: 526.6px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked {
+    --accordion-stacked-radius: 28.5px;
+    --accordion-stacked-inline: 40px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked .accordion-stacked-item-label {
+    padding: 26px 40px 23.7px 38px;
+    font-size: 28.9px;
+    line-height: 32.3px;
+    letter-spacing: -0.1px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked .accordion-stacked-item[open] .accordion-stacked-item-label {
+    padding-bottom: 24.2px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked .accordion-stacked-item-body-stats {
+    margin: 0 0 0 28px;
+    padding: 2px 0 35px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked .accordion-stacked-item-body-stats p {
+    flex: 0 0 245px;
+    box-sizing: border-box;
+    padding: 0 17px 3px 0;
+    font-size: 17.75px;
+    line-height: 21px;
+  }
+
+  .report-pages main > .section.spread-24 .accordion-stacked .accordion-stacked-item-body-stats strong {
+    margin: -3px 0 7px;
+    font-size: 107.5px;
+    line-height: 97px;
+    letter-spacing: -1.4px;
+  }
+
+  /* right page: active rate header, six progress bars, closing text, Learn more pill */
+  .report-pages main > .section.spread-24 .split-col-right {
+    left: calc(var(--spread-x) + 754px);
+    width: 529px;
+    height: 855px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col > .cards-bar-chart-wrapper {
+    margin-top: 84px;
+  }
+
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-detail {
+    margin-bottom: 30px;
+    padding-bottom: 7px;
+    border-bottom-width: 2px;
+  }
+
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-detail-label {
+    max-width: 225px;
+    font-size: 14.04px;
+    line-height: 16.85px;
+  }
+
+  /* the source line breaks of the label: a shorter first line */
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-detail-label::before {
+    content: "";
+    float: right;
+    width: 20px;
+    height: 8px;
+  }
+
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-detail-value {
+    margin-bottom: 2.5px;
+    font-size: 123.7px;
+    line-height: 84.5px;
+    letter-spacing: -1.9px;
+  }
+
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-list {
+    gap: 12px;
+    margin-left: 0.5px;
+  }
+
+  .report-pages main > .section.spread-24 .cards-bar-chart.cards-bar-chart-progress .cards-bar-chart-bar {
+    width: 528px;
+    height: 80.5px;
+    border-radius: 12px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col-right .default-content-wrapper p {
+    max-width: 331px;
+    margin: 18px 0 0;
+    font-size: 14.6px;
+    line-height: 17.55px;
+    letter-spacing: -0.03px;
+  }
+
+  .report-pages main > .section.spread-24 .split-col-right .default-content-wrapper p.button-wrapper {
+    position: absolute;
+    top: 783px;
+    right: 0;
+    max-width: none;
+    margin: 0;
+  }
+
+  .report-pages main > .section.spread-24 .split-col-right a.button {
+    width: 138px;
+    height: 35px;
+    padding: 3.1px 12px 0 13px;
+    border-width: 1px;
+    font-size: 14.6px;
+    font-weight: 700;
+    line-height: 17px;
+    justify-content: space-between;
+  }
+}
+
+/* Report spread 25: page layout matching the source flipbook spread (1440x855 page area; scaled
+ * by scripts/page-layout.js at every viewport through .report-pages). The bottom row of the
+ * back cover (social icons, disclaimer, campus addresses) is the site footer block, which
+ * scripts/page-layout.js moves into this page (.report-footer-row). */
+@media screen {
+  .report-pages main > .section.spread-25 {
+    --spread-x: calc(50% - 720px);
+
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    padding: 0;
+  }
+
+  .report-pages main > .section.spread-25 > div:not(.page-snap) {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* left page: title */
+  .report-pages main > .section.spread-25 .default-content-wrapper {
+    top: 0;
+    left: calc(var(--spread-x) + 152px);
+    width: 560px;
+  }
+
+  .report-pages main > .section.spread-25 .default-content-wrapper h2 {
+    margin: 34.25px 0 0;
+    font-size: 69px;
+    line-height: 63.2px;
+    letter-spacing: -2.2px;
+  }
+
+  /* photo across the spread, pill links on the right page */
+  .report-pages main > .section.spread-25 .columns-media-wrapper {
+    top: 140px;
+    left: calc(var(--spread-x) + 155px);
+    width: 1128px;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 56px;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-col {
+    flex: 0 0 254px;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-col.columns-media-img-col {
+    flex: 0 0 818px;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-img-col img {
+    width: 818px;
+    height: 527px;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-col ul.columns-media-links {
+    gap: 14px;
+    margin-top: 1px;
+  }
+
+  .report-pages main > .section.spread-25 .columns-media .columns-media-links li a:any-link {
+    height: 35px;
+    padding: 0 13px;
+    border-width: 1.5px;
+    font-size: 15px;
+    line-height: 18px;
+  }
+}

@@ -48,12 +48,16 @@ export default function spread21(h) {
     h.p(h.text('_idContainer3813')),
     h.h(2, title),
     h.p(intro),
-    h.p(h.strong('IENYC')),
+    h.p(':logo-ienyc-white:'), // IENYC wordmark (glyph composite in the source, rendered to an icon)
     h.p(h.imgFrom('_idContainer3811', 'Street in New York City')),
-    h.p(h.imgFrom('_idContainer3840', 'IENYC building with IENYC flags in New York')),
-    h.h(3, chooseTitle),
-    h.p(chooseSub),
-    h.p(h.a(LEARN_MORE, 'Learn more')),
+    // right page: flag photo, "Choose your path:" (bold sans) + bold subtitle + Learn more, then
+    // the two programmes; grouped in a one-cell columns-media so they open the right column
+    h.block('columns-media', [[[
+      h.p(h.imgFrom('_idContainer3840', 'IENYC building with IENYC flags in New York')),
+      h.h(4, chooseTitle),
+      h.p(h.strong(chooseSub)),
+      h.p(h.em(h.a(LEARN_MORE, 'Learn more'))),
+    ]]], ['intro']),
     h.block('accordion-plus', [
       [accTitle.map((t) => h.p(t)), [...panel(h, accPs), accLink ? h.p(h.a(accLink, 'Learn more')) : null]],
       [comTitle.map((t) => h.p(t)), panel(h, comPs)],

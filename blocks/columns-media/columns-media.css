@@ -87,7 +87,7 @@
   text-decoration: none;
 }
 
-.columns-media .columns-media-col ul:not(.columns-media-toc, .columns-media-social) {
+.columns-media .columns-media-col ul:not(.columns-media-toc, .columns-media-social, .columns-media-plain) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -255,6 +255,100 @@
   line-height: 1.35;
 }
 
+/*
+ * plain text lists (no links), e.g. roles / locations side by side:
+ * Berlingske Serif DemiBold 26.3px sky heading, Gotham Bold 17.5px white items, no bullets
+ */
+.columns-media .columns-media-row:has(.columns-media-col-list) {
+  gap: 36px;
+}
+
+.columns-media .columns-media-col-list :is(h3, h4) {
+  margin: 0 0 14px;
+  color: var(--ie-sky);
+  font-family: var(--serif-font-family);
+  font-size: 26.3px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.columns-media .columns-media-plain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ie-white);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* boxed panels and long lists use the compact 14.6px item size */
+.columns-media.boxed .columns-media-plain,
+.columns-media .columns-media-plain:has(> li:nth-child(8)) {
+  row-gap: 0;
+  font-size: 14.6px;
+  line-height: 1.35;
+}
+
+/* long lists (countries, nationalities) flow in compact columns */
+.columns-media .columns-media-plain:has(> li:nth-child(8)) {
+  display: block;
+  columns: 2;
+  column-gap: 32px;
+}
+
+.columns-media .columns-media-plain li {
+  break-inside: avoid;
+}
+
+/*
+ * boxed: lists in a thin sky rounded panel; side-by-side columns split by a 1px sky rule.
+ * One-column panel (destinations): 555px wide, 3 list columns on desktop.
+ */
+.columns-media.boxed {
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--ie-sky) 55%, transparent);
+  border-radius: 18px;
+  padding: 25px 22px 28px;
+}
+
+/* side-by-side panel columns: 32px gutter with the divider centred in it */
+.columns-media.boxed .columns-media-row {
+  gap: 32px;
+}
+
+.columns-media.boxed.columns-media-1-cols {
+  max-width: 555px;
+  padding: 28px 22px 24px;
+}
+
+.columns-media.boxed .columns-media-col-list :is(h3, h4) {
+  margin-bottom: 18px;
+}
+
+.columns-media.boxed:not(.columns-media-1-cols) .columns-media-col-list :is(h3, h4) {
+  font-size: 23.4px;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+
+.columns-media.boxed:not(.columns-media-1-cols) .columns-media-plain:has(> li:nth-child(8)) {
+  column-gap: 24px;
+}
+
+.columns-media.boxed .columns-media-col + .columns-media-col {
+  position: relative;
+}
+
+.columns-media.boxed .columns-media-col + .columns-media-col::before {
+  content: '';
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 1px;
+  background-color: var(--ie-sky);
+}
+
 @media (width >= 600px) {
   .columns-media .columns-media-col-groups {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -303,5 +397,16 @@
 
   .columns-media .columns-media-col-toc li a:any-link {
     font-size: 31px;
+  }
+
+  .columns-media.columns-media-1-cols .columns-media-plain:has(> li:nth-child(8)) {
+    columns: 3;
+    column-gap: 12px;
+  }
+
+  .columns-media.boxed .columns-media-col + .columns-media-col::before {
+    inset: 0 auto 0 -16px;
+    width: 1px;
+    height: auto;
   }
 }

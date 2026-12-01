@@ -62,7 +62,7 @@
   --radius-pill: 999px;
 
   /* nav height */
-  --nav-height: 64px;
+  --nav-height: 45px;
 }
 
 @media (width >= 900px) {

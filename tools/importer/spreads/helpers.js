@@ -25,7 +25,7 @@ export function slug(text) {
     .replace(/^-+|-+$/g, '');
 }
 
-export function makeHelpers(sec, document) {
+export function makeHelpers(sec, document, payload = null) {
   const base = 'https://ieu-brochures.ie.edu/.career-report-2024/';
   const abs = (u) => {
     if (!u) return u;
@@ -166,12 +166,52 @@ export function makeHelpers(sec, document) {
   /**
    * Block placeholder consumed by tools/importer/parsers/<variant>.js.
    * rows: array of rows, each an array of cells; a cell is a string, a Node or an array of them.
+   * options: optional block variant classes (e.g. ['boxed'] -> "Columns Media (boxed)").
    */
-  const block = (variant, rows) => el('div', { class: `cr-block cr-block--${variant}`, 'data-block': variant },
+  const block = (variant, rows, options = []) => el('div', {
+    class: `cr-block cr-block--${variant}`,
+    'data-block': variant,
+    'data-options': options.length ? options.join(' ') : null,
+  },
     rows.map((row) => el('div', { class: 'cr-row' }, row.map((cell) => el('div', { class: 'cr-cell' }, cell)))));
 
+  /**
+   * Separate document written by the import next to the page (e.g. '/footer'). `nodes` may hold
+   * block() placeholders: they are turned into block tables here, because fragments are not part
+   * of the page the parsers run on. Section breaks: pass the string '---' between sections.
+   */
+  const fragment = (path, nodes) => {
+    const params = payload && payload.params;
+    if (!params) return;
+    params.fragments = params.fragments || [];
+    const element = document.createElement('div');
+    nodes.filter(Boolean).forEach((n) => element.append(n === '---' ? document.createElement('hr') : n));
+    if (typeof WebImporter !== 'undefined') {
+      element.querySelectorAll('div.cr-block').forEach((ph) => {
+        const name = ph.getAttribute('data-block').split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+        const cells = [...ph.children].map((row) => [...row.children].map((cell) => [...cell.childNodes]));
+        ph.replaceWith(WebImporter.Blocks.createBlock(document, { name, cells }));
+      });
+    }
+    params.fragments.push({ element, path });
+  };
+
+  /**
+   * Splits one spread into two page sections: returns the Section Metadata table (when a style is
+   * given) for the part before the break, followed by the section break (<hr>). The part after
+   * the break gets the spread's style from the sections transformer.
+   */
+  const sectionBreak = (style) => {
+    const nodes = [];
+    if (style && typeof WebImporter !== 'undefined') {
+      nodes.push(WebImporter.Blocks.createBlock(document, { name: 'Section Metadata', cells: { style } }));
+    }
+    nodes.push(document.createElement('hr'));
+    return nodes;
+  };
+
   return {
-    sec, document, abs, byId, normal, $, $$, text, paras, el, h, p, strong, em, a, ul, ol, br,
+    fragment, sectionBreak, sec, document, abs, byId, normal, $, $$, text, paras, el, h, p, strong, em, a, ul, ol, br,
     img, imgSrc, imgSrcs, imgFrom, video, actions, actionUrls, block, slug, ws,
   };
 }

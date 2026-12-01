@@ -4,6 +4,7 @@ import {
 } from '../../scripts/video-embed.js';
 
 const C = 'carousel-media';
+const STAT_RE = /^[+\-~<>]?\s?[\d.,]+\s?[%+KkMm]?$/;
 let instance = 0;
 
 function updateActiveSlide(block, slideIndex) {
@@ -16,15 +17,6 @@ function updateActiveSlide(block, slideIndex) {
       else el.setAttribute('tabindex', '-1');
     });
     if (!active) slide.querySelectorAll('video:not(.teaser-loop)').forEach((v) => v.pause());
-  });
-  block.querySelectorAll(`.${C}-indicator button`).forEach((btn, idx) => {
-    if (idx === slideIndex) {
-      btn.setAttribute('disabled', '');
-      btn.setAttribute('aria-current', 'true');
-    } else {
-      btn.removeAttribute('disabled');
-      btn.removeAttribute('aria-current');
-    }
   });
   const counter = block.querySelector(`.${C}-counter`);
   if (counter) counter.textContent = `${slideIndex + 1} of ${block.querySelectorAll(`.${C}-slide`).length}`;
@@ -85,12 +77,28 @@ function createSlide(row, idx, id) {
     if (mediaOnly || hasMedia) {
       cell.className = `${C}-slide-media`;
       if (hasMedia) decorateVideoMedia(cell);
+      // several images and no text: a logo wall
+      if (mediaOnly && cell.querySelectorAll('picture').length > 1) cell.classList.add(`${C}-slide-media-logos`);
     } else {
       cell.className = `${C}-slide-content`;
       // trailing logo-only paragraphs
       cell.querySelectorAll(':scope > p').forEach((p) => {
         if (p.querySelector('picture') && !p.textContent.trim()) p.classList.add(`${C}-slide-logos`);
       });
+      // "**value** label" paragraphs are stats
+      let first = true;
+      cell.querySelectorAll(':scope > p').forEach((p) => {
+        const strong = p.firstElementChild;
+        const lead = p.firstChild === strong || !p.firstChild?.textContent.trim();
+        if (strong?.tagName === 'STRONG' && lead && STAT_RE.test(strong.textContent.trim())) {
+          p.classList.add(`${C}-stat`);
+          strong.classList.add(`${C}-stat-value`);
+          if (first) p.classList.add(`${C}-stat-first`);
+          first = false;
+        }
+      });
+      // plain text with no heading or stats: a caption under the media
+      if (!cell.querySelector(`h1, h2, h3, h4, h5, h6, .${C}-stat`)) cell.classList.add(`${C}-slide-caption`);
     }
     slide.append(cell);
   });
@@ -102,8 +110,8 @@ function createSlide(row, idx, id) {
 
 /**
  * Carousel media: rows of [image (or poster image + video link) | content
- * (h3, text/caption, stats, logo)]. Scroll-snap slides with prev/next and
- * indicator dots.
+ * (h3, text/caption, stats, logo)]. Scroll-snap slides with prev/next arrows
+ * and an "n of N" counter (content look only).
  * @param {Element} block
  */
 export default function decorate(block) {
@@ -128,30 +136,24 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '1200' }]));
   });
 
+  // only captions (no headings/stats): photo gallery look
+  const contents = [...block.querySelectorAll(`.${C}-slide-content`)];
+  if (contents.length && contents.every((c) => c.classList.contains(`${C}-slide-caption`))) {
+    block.classList.add(`${C}-captioned`);
+  }
+
   if (rows.length < 2) {
     block.classList.add(`${C}-single`);
     return;
   }
 
+  // controls row: prev, "n of N" counter, next (no slide dots in either look)
   const nav = document.createElement('div');
-  nav.className = `${C}-navigation-buttons`;
+  nav.className = `${C}-controls`;
   nav.innerHTML = `<button type="button" class="slide-prev" aria-label="Previous slide"></button>
+    <span class="${C}-counter" aria-live="polite"></span>
     <button type="button" class="slide-next" aria-label="Next slide"></button>`;
-  container.append(nav);
-
-  const indicatorsNav = document.createElement('nav');
-  indicatorsNav.setAttribute('aria-label', 'Carousel slide controls');
-  const indicators = document.createElement('ol');
-  indicators.className = `${C}-indicators`;
-  rows.forEach((_, idx) => {
-    const li = document.createElement('li');
-    li.className = `${C}-indicator`;
-    li.innerHTML = `<button type="button" aria-label="Show slide ${idx + 1} of ${rows.length}"></button>`;
-    li.querySelector('button').addEventListener('click', () => showSlide(block, idx));
-    indicators.append(li);
-  });
-  indicatorsNav.append(indicators);
-  block.append(indicatorsNav);
+  block.append(nav);
 
   nav.querySelector('.slide-prev').addEventListener('click', () => showSlide(block, parseInt(block.dataset.activeSlide, 10) - 1));
   nav.querySelector('.slide-next').addEventListener('click', () => showSlide(block, parseInt(block.dataset.activeSlide, 10) + 1));

@@ -84,7 +84,9 @@ export default function decorate(block) {
       parts.forEach((el, idx) => {
         if (quoteParts.includes(el)) return;
         if (idx === nameIdx) el.classList.add('cards-profile-name');
-        else if (nameIdx !== -1 && idx === nameIdx + 1 && parts.length > nameIdx + 2) el.classList.add('cards-profile-degree');
+        // degree/company line: right after the name, unless it is the only plain role line
+        else if (nameIdx !== -1 && idx === nameIdx + 1
+          && (parts.length > nameIdx + 2 || isBoldOnly(el))) el.classList.add('cards-profile-degree');
         else el.classList.add('cards-profile-role');
       });
       li.append(cell);

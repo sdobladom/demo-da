@@ -2,13 +2,18 @@
   "status": "success",
   "url": "https://ieu-brochures.ie.edu/.career-report-2024",
   "path": "index",
-  "timestamp": "2026-11-30T15:34:16.975Z",
+  "timestamp": "2026-11-30T18:30:58.744Z",
   "title": "IE University Undergraduates Career Report",
   "template": "career-report-2024",
   "blocks": [
     "hero-cover",
     "columns-media",
     "columns-media",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-stats",
     "cards-stats",
     "cards-stats",
     "cards-stats",
@@ -30,6 +35,7 @@
     "tabs-pills",
     "carousel-media",
     "carousel-media",
+    "cards-profile",
     "cards-profile",
     "cards-profile",
     "cards-profile",
@@ -40,5 +46,8 @@
     "accordion-stacked",
     "carousel-quote"
   ],
-  "importScript": "a6a3f2593268"
+  "fragments": [
+    "footer"
+  ],
+  "importScript": "a62d8ff2e227"
 }

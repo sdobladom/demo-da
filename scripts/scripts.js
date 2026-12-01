@@ -1,3 +1,4 @@
+import decoratePageLayout, { layoutPages } from './page-layout.js';
 import {
   loadHeader,
   loadFooter,
@@ -104,6 +105,36 @@ function buildAutoBlocks(main) {
 }
 
 /**
+ * Turns literal icon tokens (":logo-ienyc-white:") into icon spans, as Edge Delivery does when it
+ * renders authored content, so locally previewed content shows the same icons.
+ * @param {HTMLElement} main The main container element
+ */
+function decorateIconTokens(main) {
+  const token = /(^|\s):([a-z][a-z0-9-]*):(?=\s|$)/g;
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    token.lastIndex = 0;
+    if (token.test(node.nodeValue) && !node.parentElement.closest('code, pre')) nodes.push(node);
+  }
+  nodes.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    node.nodeValue.replace(token, (match, space, name, offset) => {
+      frag.append(node.nodeValue.slice(last, offset) + space);
+      const span = document.createElement('span');
+      span.className = `icon icon-${name}`;
+      frag.append(span);
+      last = offset + match.length;
+      return match;
+    });
+    frag.append(node.nodeValue.slice(last));
+    node.replaceWith(frag);
+  });
+}
+
+/**
  * Decorates formatted links to style them as buttons.
  * @param {HTMLElement} main The main container element
  */
@@ -148,6 +179,7 @@ function decorateButtons(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  decorateIconTokens(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
@@ -165,6 +197,8 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    // report pages: scale/mode of the flipbook viewer before the first paint
+    decoratePageLayout(main);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -194,6 +228,13 @@ async function loadLazy(doc) {
   if (hash && element) element.scrollIntoView();
 
   loadFooter(doc.querySelector('body > footer'));
+
+  // report pages: re-measure now that every block is decorated (single-page mode placement)
+  layoutPages(main, true);
+
+  // report page chrome: page-turn arrows and count-up figures (after the sections are loaded)
+  import('./page-nav.js').then(({ default: decoratePageNav }) => decoratePageNav(main));
+  import('./animations.js').then(({ default: decorateAnimations }) => decorateAnimations(main));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

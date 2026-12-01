@@ -49,7 +49,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Hero Cover", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Hero Cover (${options.split(/\s+/).join(", ")})` : "Hero Cover";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -61,7 +63,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Columns Media", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Columns Media (${options.split(/\s+/).join(", ")})` : "Columns Media";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -73,7 +77,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Cards Stats", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Cards Stats (${options.split(/\s+/).join(", ")})` : "Cards Stats";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -85,7 +91,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Video Poster", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Video Poster (${options.split(/\s+/).join(", ")})` : "Video Poster";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -97,7 +105,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Cards Logo Grid", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Cards Logo Grid (${options.split(/\s+/).join(", ")})` : "Cards Logo Grid";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -109,7 +119,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Cards Bar Chart", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Cards Bar Chart (${options.split(/\s+/).join(", ")})` : "Cards Bar Chart";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -121,7 +133,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Accordion Plus", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Accordion Plus (${options.split(/\s+/).join(", ")})` : "Accordion Plus";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -133,7 +147,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Tabs Pills", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Tabs Pills (${options.split(/\s+/).join(", ")})` : "Tabs Pills";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -145,7 +161,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Carousel Media", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Carousel Media (${options.split(/\s+/).join(", ")})` : "Carousel Media";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -157,7 +175,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Cards Profile", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Cards Profile (${options.split(/\s+/).join(", ")})` : "Cards Profile";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -169,7 +189,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Accordion Stacked", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Accordion Stacked (${options.split(/\s+/).join(", ")})` : "Accordion Stacked";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -181,7 +203,9 @@ var CustomImportScript = (() => {
       element.remove();
       return;
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "Carousel Quote", cells });
+    const options = (element.getAttribute("data-options") || "").trim();
+    const name = options ? `Carousel Quote (${options.split(/\s+/).join(", ")})` : "Carousel Quote";
+    const block = WebImporter.Blocks.createBlock(document, { name, cells });
     element.replaceWith(block);
   }
 
@@ -190,7 +214,7 @@ var CustomImportScript = (() => {
   function slug(text) {
     return ws(text).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
-  function makeHelpers(sec, document) {
+  function makeHelpers(sec, document, payload = null) {
     const base = "https://ieu-brochures.ie.edu/.career-report-2024/";
     const abs = (u) => {
       if (!u) return u;
@@ -296,12 +320,41 @@ var CustomImportScript = (() => {
       return [e, ...$$("[data-clickactions],[data-releaseactions]", e)].flatMap((n) => [n.getAttribute("data-clickactions"), n.getAttribute("data-releaseactions")]).filter(Boolean);
     };
     const actionUrls = (ref) => [...new Set(actions(ref).join(" ").replace(/&quot;/g, '"').replace(/\\\//g, "/").match(/(https?:\/\/|mailto:)[^"'\s\\)]+/g) || [])];
-    const block = (variant, rows) => el(
+    const block = (variant, rows, options = []) => el(
       "div",
-      { class: `cr-block cr-block--${variant}`, "data-block": variant },
+      {
+        class: `cr-block cr-block--${variant}`,
+        "data-block": variant,
+        "data-options": options.length ? options.join(" ") : null
+      },
       rows.map((row) => el("div", { class: "cr-row" }, row.map((cell) => el("div", { class: "cr-cell" }, cell))))
     );
+    const fragment = (path, nodes) => {
+      const params = payload && payload.params;
+      if (!params) return;
+      params.fragments = params.fragments || [];
+      const element = document.createElement("div");
+      nodes.filter(Boolean).forEach((n) => element.append(n === "---" ? document.createElement("hr") : n));
+      if (typeof WebImporter !== "undefined") {
+        element.querySelectorAll("div.cr-block").forEach((ph) => {
+          const name = ph.getAttribute("data-block").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+          const cells = [...ph.children].map((row) => [...row.children].map((cell) => [...cell.childNodes]));
+          ph.replaceWith(WebImporter.Blocks.createBlock(document, { name, cells }));
+        });
+      }
+      params.fragments.push({ element, path });
+    };
+    const sectionBreak = (style) => {
+      const nodes = [];
+      if (style && typeof WebImporter !== "undefined") {
+        nodes.push(WebImporter.Blocks.createBlock(document, { name: "Section Metadata", cells: { style } }));
+      }
+      nodes.push(document.createElement("hr"));
+      return nodes;
+    };
     return {
+      fragment,
+      sectionBreak,
       sec,
       document,
       abs,
@@ -369,11 +422,12 @@ var CustomImportScript = (() => {
     // page 46 (spread 22)
   ];
   function spread01(h) {
+    const photo = h.imgSrcs("_idContainer006").find((u) => /170A9012/.test(u)) || h.imgSrc("_idContainer006");
     const links = CHAPTERS.map(([id, href]) => h.a(href, h.text(h.normal(id))));
     return [
       h.block("columns-media", [
         [
-          [h.h(2, h.text("_idContainer004")), h.imgFrom("_idContainer006", "IE University students in class")],
+          [h.h(2, h.text("_idContainer004")), photo && h.img(photo, "IE University students in class")],
           h.ul(links)
         ]
       ])
@@ -414,13 +468,15 @@ var CustomImportScript = (() => {
     };
     const firstP = (id) => h.paras(h.normal(id))[0] || "";
     const stat = (value, label) => [[h.p(value), h.p(label)]];
-    const graphic = h.imgFrom(h.normal("_idContainer118"), "Class of 2024 graduates and nationalities");
     return [
       h.h(2, h.text("_idContainer107")),
-      graphic && h.p(graphic),
+      h.p(":graphic-class-of-2024-ring:"),
+      // left page: graduates + nationalities under the graphic; right page: the other figures
       h.block("cards-stats", [
         stat(firstP("_idContainer121"), h.text("_idContainer110")),
-        stat(firstP("_idContainer116"), h.text("_idContainer113")),
+        stat(firstP("_idContainer116"), h.text("_idContainer113"))
+      ]),
+      h.block("cards-stats", [
         stat(counter("_idContainer991"), h.text("_idContainer985")),
         stat(h.text("_idContainer993"), h.text("_idContainer994")),
         stat(h.paras("_idContainer998")[0], h.paras("_idContainer998").slice(1).join(" "))
@@ -435,13 +491,14 @@ var CustomImportScript = (() => {
     const countries = ["_idContainer1070", "_idContainer1082", "_idContainer1083"].flatMap((id) => h.paras(id));
     const pop = h.document.querySelector('[data-cr-popup="2438332"]');
     const full = pop ? h.paras(pop).filter((t) => !/^Some destinations/i.test(t)) : [];
-    const map = h.imgFrom("_idContainer1008", "World map of the countries where 2024 graduates work");
     return [
       h.h(2, title),
       h.h(3, sub),
-      map && h.p(map),
-      h.h(4, h.text("_idContainer1069")),
-      h.ul(countries),
+      // map with its location pins (pins are glyph buttons on both pages of the spread): rendered
+      // once from the flipbook into the site icon graphic-employment-map
+      h.p(":graphic-employment-map:"),
+      // "Some destinations include..." + country list sit in a bordered panel (columns-media boxed)
+      h.block("columns-media", [[[h.h(4, h.text("_idContainer1069")), h.ul(countries)]]], ["boxed"]),
       full.length > countries.length && h.block("accordion-plus", [[h.p("See full list"), h.ul(full)]]),
       h.p(h.text("_idContainer1085"))
     ];
@@ -457,8 +514,8 @@ var CustomImportScript = (() => {
     return [
       h.h(2, h.text("_idContainer1163")),
       photo && h.p(photo),
-      ...list("_idContainer1167"),
-      ...list("_idContainer1171"),
+      // both nationality lists sit side by side in one bordered panel (columns-media boxed)
+      h.block("columns-media", [[list("_idContainer1167"), list("_idContainer1171")]], ["boxed"]),
       h.block("cards-stats", [
         [[h.p(h.text("_idContainer1174")), h.p(h.text("_idContainer1176"))]],
         [[h.p(h.text("_idContainer1191")), h.p(h.text("_idContainer1192"))]],
@@ -501,10 +558,12 @@ var CustomImportScript = (() => {
     ["_idContainer1487", "The Walt Disney Company"],
     ["_idContainer1488", "Andersen Legal"]
   ];
-  function logoRows(h, logos) {
+  var slugify = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function logoRows(h, logos, suffix = "") {
     return logos.map(([id, name]) => {
-      const srcs = [...new Set(h.imgSrcs(id))];
-      return srcs.length === 1 ? [h.img(srcs[0], name)] : [name];
+      const srcs = id ? [...new Set(h.imgSrcs(id))] : [];
+      if (srcs.length === 1) return [h.img(srcs[0], name)];
+      return [[h.p(`:logo-${slugify(name)}${suffix}:`), h.p(name)]];
     });
   }
   function spread06(h) {
@@ -759,14 +818,51 @@ var CustomImportScript = (() => {
     const pop = h.document.querySelector(`[data-cr-popup="${id}"]`);
     if (!pop) return null;
     const ps = h.paras(pop);
-    const seen = known.map((k) => k.toLowerCase());
+    const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const seen = known.map(norm);
     const quote = ps.filter((t) => t.length > 80);
-    const extra = ps.filter((t) => t.length <= 80 && !seen.includes(t.toLowerCase()));
+    const extra = ps.filter((t) => t.length <= 80 && !seen.includes(norm(t)));
     return { quote, extra };
+  }
+  function boldRuns(h, pEl) {
+    const spans = h.$$('span[id^="_idTextSpan"]', pEl);
+    if (!spans.length) return [h.ws(pEl.textContent)];
+    const runs3 = [];
+    let prevTop = null;
+    spans.forEach((sp) => {
+      let t = sp.textContent.replace(/Bridgeand/g, "Bridge and");
+      const m = (sp.getAttribute("style") || "").match(/top:\s*([-\d.]+)px/);
+      const top = m ? m[1] : prevTop;
+      const last = runs3.length ? runs3[runs3.length - 1].text : "";
+      if (last && prevTop !== null && top !== prevTop && !/\s$/.test(last) && !/^\s/.test(t) && !/-$/.test(last)) t = ` ${t}`;
+      prevTop = top;
+      const cs = sp.ownerDocument.defaultView ? sp.ownerDocument.defaultView.getComputedStyle(sp) : null;
+      const bold = !!cs && (/bold/i.test(cs.fontFamily) || Number(cs.fontWeight) >= 600);
+      if (runs3.length && runs3[runs3.length - 1].bold === bold) runs3[runs3.length - 1].text += t;
+      else runs3.push({ text: t, bold });
+    });
+    const nodes = [];
+    runs3.forEach((r, i) => {
+      let text = r.text.replace(/\s+/g, " ");
+      if (i === 0) text = text.trimStart();
+      if (i === runs3.length - 1) text = text.trimEnd();
+      if (!r.bold || !text.trim()) {
+        nodes.push(text);
+        return;
+      }
+      const lead = text.match(/^\s*/)[0];
+      const trail = text.match(/\s*$/)[0];
+      if (lead) nodes.push(lead);
+      nodes.push(h.strong(text.trim()));
+      if (trail) nodes.push(trail);
+    });
+    return nodes;
   }
   var QUOTE = (t) => /^[“"«]/.test(t) ? t : `\u201C${t.replace(/^[“"]|[”"]$/g, "")}\u201D`;
   function profileRow(h, imgRef, textRef = imgRef, buttonRef = null, alt = null) {
     let lines = h.paras(textRef).map((t) => t.replace(/Bridgeand/g, "Bridge and"));
+    const lineEls = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
+    let rich = lines.length === lineEls.length;
     if (lines.length === 2) {
       const ps = h.$$("p", h.byId(textRef)).filter((pe) => h.ws(pe.textContent));
       const spans = ps[1] ? h.$$('span[id^="_idTextSpan"]', ps[1]) : [];
@@ -774,12 +870,15 @@ var CustomImportScript = (() => {
       if (spans.length && cut > 0) {
         const first = h.ws(spans.slice(0, cut).map((sp) => sp.textContent).join(""));
         const second = h.ws(spans.slice(cut).map((sp) => sp.textContent).join(""));
-        if (first.length > 10 && second.length > 10) lines = [lines[0], first, second];
+        if (first.length > 10 && second.length > 10) {
+          lines = [lines[0], first, second];
+          rich = false;
+        }
       }
     }
     const [name, ...rest] = lines;
     const pop = popupContent(h, popupParam(h, buttonRef), lines);
-    const body = [h.p(h.strong(name || "")), ...rest.map((t) => h.p(t))];
+    const body = [h.p(h.strong(name || "")), ...rest.map((t, i) => h.p(...rich ? boldRuns(h, lineEls[i + 1]) : [t]))];
     if (pop) {
       pop.extra.forEach((t) => body.push(h.p(t)));
       pop.quote.forEach((t) => body.push(h.p(QUOTE(t))));
@@ -790,18 +889,18 @@ var CustomImportScript = (() => {
   }
   function spread13(h) {
     const cards = [
-      ["_idContainer2639", "_idContainer2639", "_idContainer2650"],
-      // Laura Borja Mendoza — BNP Paribas
-      ["_idContainer2625", "_idContainer2625", "_idContainer2636"],
-      // Ahmed El Gamal — Jumeirah Hotels
-      ["_idContainer2611", "_idContainer2611", "_idContainer2622"],
-      // Gabriela Ramos — UNESCO
       ["_idContainer2704", "_idContainer2704", "_idContainer2721"],
       // Rodrigo Albero — Goldman Sachs
       ["_idContainer2710", "_idContainer2710", "_idContainer2743"],
       // Francesca Maria Cometti — AlphaSights
       ["_idContainer2707", "_idContainer2707", "_idContainer2732"],
       // Silvia Munté — One Trust
+      ["_idContainer2639", "_idContainer2639", "_idContainer2650"],
+      // Laura Borja Mendoza — BNP Paribas
+      ["_idContainer2625", "_idContainer2625", "_idContainer2636"],
+      // Ahmed El Gamal — Jumeirah Hotels
+      ["_idContainer2611", "_idContainer2611", "_idContainer2622"],
+      // Gabriela Ramos — UNESCO
       ["_idContainer2662", "_idContainer2663", "_idContainer2674"],
       // Fernando Palomo Toledo — Holcim España
       ["_idContainer2675", "_idContainer2676", "_idContainer2687"],
@@ -812,7 +911,10 @@ var CustomImportScript = (() => {
     return [
       h.h(2, h.text("_idContainer2607")),
       ...h.paras("_idContainer2608").map((t) => h.p(t)),
-      h.block("cards-profile", cards.map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
+      // the spread: title + intro beside the first 3 cards, then the row of 6 cards below
+      // (two cards-profile blocks; the layout comes from the spread-13 section style)
+      h.block("cards-profile", cards.slice(0, 3).map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
+      h.block("cards-profile", cards.slice(3).map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
     ];
   }
 
@@ -842,6 +944,7 @@ var CustomImportScript = (() => {
   }
 
   // tools/importer/spreads/spread-15.js
+  var SPREAD_ORDER = [0, 1, 2, 6, 7, 8, 3, 4, 5, 9, 10, 11];
   function spread15(h) {
     const cards = [
       ["_idContainer2848", "_idContainer2846", "_idContainer2859"],
@@ -870,11 +973,13 @@ var CustomImportScript = (() => {
       // Isabel Perales — CBRE
     ];
     return [
-      h.block("cards-profile", cards.map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
+      // read across the spread: top row of both pages, then bottom row (6 per row)
+      h.block("cards-profile", SPREAD_ORDER.map((i) => cards[i]).filter(Boolean).map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
     ];
   }
 
   // tools/importer/spreads/spread-16.js
+  var SPREAD_ORDER2 = [0, 1, 2, 6, 7, 8, 3, 4, 5, 9, 10, 11];
   function spread16(h) {
     const cards = [
       ["_idContainer3078", "_idContainer3078", "_idContainer3078"],
@@ -903,7 +1008,8 @@ var CustomImportScript = (() => {
       // Tancrede Thoma — Landor
     ];
     return [
-      h.block("cards-profile", cards.map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
+      // read across the spread: top row of both pages, then bottom row (6 per row)
+      h.block("cards-profile", SPREAD_ORDER2.map((i) => cards[i]).filter(Boolean).map(([img, txt, btn]) => profileRow(h, img, txt, btn)))
     ];
   }
 
@@ -933,20 +1039,22 @@ var CustomImportScript = (() => {
   function spread17(h) {
     const logos = LOGOS2.map(([id, name]) => {
       const image = id ? h.imgFrom(id, name) : null;
-      return [image || name];
+      return image ? [image] : [[h.p(`:logo-${slugify(name)}-white:`), h.p(name)]];
     });
     const [eyebrow, title] = h.paras("_idContainer3338");
     return [
       h.h(2, h.text("_idContainer3180")),
-      h.h(3, h.text("_idContainer3181")),
-      h.ul(h.paras("_idContainer3188")),
-      h.h(3, h.text("_idContainer3183")),
-      h.ul(["_idContainer3184", "_idContainer3185", "_idContainer3186", "_idContainer3187"].map((id) => h.text(id))),
+      // roles and locations lists side by side (columns-media, no box)
+      h.block("columns-media", [[
+        [h.h(3, h.text("_idContainer3181")), h.ul(h.paras("_idContainer3188"))],
+        [h.h(3, h.text("_idContainer3183")), h.ul(["_idContainer3184", "_idContainer3185", "_idContainer3186", "_idContainer3187"].map((id) => h.text(id)))]
+      ]]),
       h.h(3, h.text("_idContainer3182")),
       h.block("cards-logo-grid", logos),
-      h.p(eyebrow),
-      h.h(3, title),
-      ...h.paras("_idContainer3339").map((t) => h.p(h.strong(t))),
+      // right page: serif sky eyebrow, bold sans title, regular body (as in the spread)
+      h.h(3, eyebrow),
+      h.h(4, title),
+      ...h.paras("_idContainer3339").map((t) => h.p(t)),
       h.block("cards-profile", [profileRow(h, "_idContainer3326", "_idContainer3325", "_idContainer3337")]),
       h.p(h.imgFrom("_idContainer3340", "Aire Verde"))
     ];
@@ -1126,12 +1234,17 @@ var CustomImportScript = (() => {
       h.p(h.text("_idContainer3813")),
       h.h(2, title),
       h.p(intro),
-      h.p(h.strong("IENYC")),
+      h.p(":logo-ienyc-white:"),
+      // IENYC wordmark (glyph composite in the source, rendered to an icon)
       h.p(h.imgFrom("_idContainer3811", "Street in New York City")),
-      h.p(h.imgFrom("_idContainer3840", "IENYC building with IENYC flags in New York")),
-      h.h(3, chooseTitle),
-      h.p(chooseSub),
-      h.p(h.a(LEARN_MORE, "Learn more")),
+      // right page: flag photo, "Choose your path:" (bold sans) + bold subtitle + Learn more, then
+      // the two programmes; grouped in a one-cell columns-media so they open the right column
+      h.block("columns-media", [[[
+        h.p(h.imgFrom("_idContainer3840", "IENYC building with IENYC flags in New York")),
+        h.h(4, chooseTitle),
+        h.p(h.strong(chooseSub)),
+        h.p(h.em(h.a(LEARN_MORE, "Learn more")))
+      ]]], ["intro"]),
       h.block("accordion-plus", [
         [accTitle.map((t) => h.p(t)), [...panel(h, accPs), accLink ? h.p(h.a(accLink, "Learn more")) : null]],
         [comTitle.map((t) => h.p(t)), panel(h, comPs)]
@@ -1327,14 +1440,16 @@ var CustomImportScript = (() => {
         tel ? h.p(h.a(tel, label(phone))) : null
       ];
     });
+    h.fragment("/footer", [
+      h.block("columns-media", [[
+        [h.ul(social), handle ? h.p(h.a(target(h, insta[0]), handle)) : null, h.p(h.text("_idContainer4446"))],
+        campuses
+      ]])
+    ]);
     return [
       h.h(2, h.text("_idContainer4444")),
       h.block("columns-media", [
-        [h.imgFrom("_idContainer4445", "IE University graduates celebrating on campus"), h.ul(pills)],
-        [
-          [h.ul(social), handle ? h.p(h.a(target(h, insta[0]), handle)) : null, h.p(h.text("_idContainer4446"))],
-          campuses
-        ]
+        [h.imgFrom("_idContainer4445", "IE University graduates celebrating on campus"), h.ul(pills)]
       ])
     ];
   }
@@ -1379,7 +1494,7 @@ var CustomImportScript = (() => {
       let nodes = [];
       if (recipe) {
         try {
-          nodes = (recipe(makeHelpers(sec, document)) || []).filter(Boolean);
+          nodes = (recipe(makeHelpers(sec, document, payload)) || []).filter(Boolean);
         } catch (e) {
           console.error(`career-report-spreads: recipe for spread ${n} failed`, e);
         }
@@ -1543,7 +1658,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="0"]',
           '[data-spread="0"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-00",
         "blocks": [
           "hero-cover"
         ],
@@ -1558,7 +1673,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="1"]',
           '[data-spread="1"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-01",
         "blocks": [
           "columns-media"
         ],
@@ -1573,7 +1688,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="2"]',
           '[data-spread="2"]'
         ],
-        "style": null,
+        "style": "split-3, spread-02",
         "blocks": [
           "cards-stats",
           "video-poster"
@@ -1589,7 +1704,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="3"]',
           '[data-spread="3"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split-2, spread-03",
         "blocks": [
           "cards-stats"
         ],
@@ -1604,8 +1719,10 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="4"]',
           '[data-spread="4"]'
         ],
-        "style": "dark-blue",
-        "blocks": [],
+        "style": "dark-blue, spread-04",
+        "blocks": [
+          "columns-media"
+        ],
         "defaultContent": [
           'section.cr-spread[data-spread="4"] .cr-default'
         ]
@@ -1617,9 +1734,10 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="5"]',
           '[data-spread="5"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split-2, spread-05",
         "blocks": [
-          "cards-stats"
+          "cards-stats",
+          "columns-media"
         ],
         "defaultContent": [
           'section.cr-spread[data-spread="5"] .cr-default'
@@ -1632,7 +1750,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="6"]',
           '[data-spread="6"]'
         ],
-        "style": null,
+        "style": "heading-navy, heading-small, spread-06",
         "blocks": [
           "cards-logo-grid"
         ],
@@ -1647,7 +1765,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="7"]',
           '[data-spread="7"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-07",
         "blocks": [
           "cards-bar-chart"
         ],
@@ -1662,7 +1780,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="8"]',
           '[data-spread="8"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-08",
         "blocks": [
           "accordion-plus"
         ],
@@ -1677,7 +1795,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="9"]',
           '[data-spread="9"]'
         ],
-        "style": "dark-blue, split",
+        "style": "dark-blue, split-2, spread-09",
         "blocks": [
           "tabs-pills",
           "cards-bar-chart"
@@ -1693,7 +1811,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="10"]',
           '[data-spread="10"]'
         ],
-        "style": "dark-blue, split",
+        "style": "dark-blue, split, spread-10",
         "blocks": [
           "cards-stats"
         ],
@@ -1708,7 +1826,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="11"]',
           '[data-spread="11"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-11",
         "blocks": [
           "cards-stats"
         ],
@@ -1723,7 +1841,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="12"]',
           '[data-spread="12"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split-2, heading-white, spread-12",
         "blocks": [
           "carousel-media",
           "video-poster"
@@ -1739,7 +1857,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="13"]',
           '[data-spread="13"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, heading-white, spread-13",
         "blocks": [
           "cards-profile"
         ],
@@ -1754,7 +1872,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="14"]',
           '[data-spread="14"]'
         ],
-        "style": "split",
+        "style": "split, heading-navy, spread-14",
         "blocks": [
           "cards-profile"
         ],
@@ -1769,7 +1887,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="15"]',
           '[data-spread="15"]'
         ],
-        "style": null,
+        "style": "spread-15",
         "blocks": [
           "cards-profile"
         ],
@@ -1784,7 +1902,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="16"]',
           '[data-spread="16"]'
         ],
-        "style": null,
+        "style": "spread-16",
         "blocks": [
           "cards-profile"
         ],
@@ -1799,7 +1917,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="17"]',
           '[data-spread="17"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split-4, heading-white, spread-17",
         "blocks": [
           "cards-logo-grid",
           "cards-profile"
@@ -1815,7 +1933,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="18"]',
           '[data-spread="18"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split-3, heading-white, spread-18",
         "blocks": [
           "video-poster",
           "accordion-stacked"
@@ -1831,7 +1949,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="19"]',
           '[data-spread="19"]'
         ],
-        "style": "dark-blue, split",
+        "style": "dark-blue, split-2, spread-19",
         "blocks": [
           "carousel-quote",
           "accordion-stacked"
@@ -1847,7 +1965,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="20"]',
           '[data-spread="20"]'
         ],
-        "style": null,
+        "style": "split-2, spread-20",
         "blocks": [
           "tabs-pills"
         ],
@@ -1862,9 +1980,10 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="21"]',
           '[data-spread="21"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split, spread-21",
         "blocks": [
-          "accordion-plus"
+          "accordion-plus",
+          "columns-media"
         ],
         "defaultContent": [
           'section.cr-spread[data-spread="21"] .cr-default'
@@ -1877,7 +1996,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="22"]',
           '[data-spread="22"]'
         ],
-        "style": "dark-blue, split",
+        "style": "dark-blue, split, spread-22",
         "blocks": [
           "cards-stats"
         ],
@@ -1892,7 +2011,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="23"]',
           '[data-spread="23"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, split, spread-23",
         "blocks": [
           "carousel-media"
         ],
@@ -1907,7 +2026,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="24"]',
           '[data-spread="24"]'
         ],
-        "style": "dark-blue, split",
+        "style": "dark-blue, split-2, spread-24",
         "blocks": [
           "accordion-stacked",
           "cards-bar-chart"
@@ -1923,7 +2042,7 @@ var CustomImportScript = (() => {
           'section.cr-spread[data-spread="25"]',
           '[data-spread="25"]'
         ],
-        "style": "dark-blue",
+        "style": "dark-blue, spread-25",
         "blocks": [
           "columns-media"
         ],

@@ -2,6 +2,8 @@
 // Spread 15 — Graduate testimonials 1 (pages 31-32): 12 graduate profile cards (no heading).
 import { profileRow } from './spread-13.js';
 
+const SPREAD_ORDER = [0, 1, 2, 6, 7, 8, 3, 4, 5, 9, 10, 11];
+
 export default function spread15(h) {
   // [portrait, text, "+" button]; visual order page by page, top row then bottom row, left → right.
   const cards = [
@@ -19,6 +21,8 @@ export default function spread15(h) {
     ['_idContainer2968', '_idContainer2967', '_idContainer2979'], // Isabel Perales — CBRE
   ];
   return [
-    h.block('cards-profile', cards.map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
+    // read across the spread: top row of both pages, then bottom row (6 per row)
+    h.block('cards-profile', SPREAD_ORDER.map((i) => cards[i]).filter(Boolean)
+      .map(([img, txt, btn]) => profileRow(h, img, txt, btn))),
   ];
 }

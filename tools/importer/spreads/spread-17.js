@@ -1,4 +1,5 @@
 /* eslint-disable */
+import { slugify } from './spread-06.js';
 // Spread 17 — Sustainability Corner 1 (pages 35-36): heading, roles list, locations list,
 // 14 company logos | "An Inside Look at Aire Verde" intro, founder profile card, Aire Verde logo.
 import { profileRow } from './spread-13.js';
@@ -23,22 +24,25 @@ const LOGOS = [
 ];
 
 export default function spread17(h) {
+  // glyph-composite logos (id null) use the white logo icons rendered from the flipbook
   const logos = LOGOS.map(([id, name]) => {
     const image = id ? h.imgFrom(id, name) : null;
-    return [image || name];
+    return image ? [image] : [[h.p(`:logo-${slugify(name)}-white:`), h.p(name)]];
   });
   const [eyebrow, title] = h.paras('_idContainer3338');
   return [
     h.h(2, h.text('_idContainer3180')),
-    h.h(3, h.text('_idContainer3181')),
-    h.ul(h.paras('_idContainer3188')),
-    h.h(3, h.text('_idContainer3183')),
-    h.ul(['_idContainer3184', '_idContainer3185', '_idContainer3186', '_idContainer3187'].map((id) => h.text(id))),
+    // roles and locations lists side by side (columns-media, no box)
+    h.block('columns-media', [[
+      [h.h(3, h.text('_idContainer3181')), h.ul(h.paras('_idContainer3188'))],
+      [h.h(3, h.text('_idContainer3183')), h.ul(['_idContainer3184', '_idContainer3185', '_idContainer3186', '_idContainer3187'].map((id) => h.text(id)))],
+    ]]),
     h.h(3, h.text('_idContainer3182')),
     h.block('cards-logo-grid', logos),
-    h.p(eyebrow),
-    h.h(3, title),
-    ...h.paras('_idContainer3339').map((t) => h.p(h.strong(t))),
+    // right page: serif sky eyebrow, bold sans title, regular body (as in the spread)
+    h.h(3, eyebrow),
+    h.h(4, title),
+    ...h.paras('_idContainer3339').map((t) => h.p(t)),
     h.block('cards-profile', [profileRow(h, '_idContainer3326', '_idContainer3325', '_idContainer3337')]),
     h.p(h.imgFrom('_idContainer3340', 'Aire Verde')),
   ];

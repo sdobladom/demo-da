@@ -1,1 +1,178 @@
 /* add global styles that can be loaded post LCP here */
+
+/* every section is a page and a snap point (the fixed header offset is html's scroll-padding) */
+main > .section {
+  scroll-snap-align: start;
+}
+
+/*
+ * Page-turn arrows (scripts/page-nav.js), as the source flipbook viewer: white boxes with
+ * 13px corners, 45px wide, previous/first on the left and next/last on the right.
+ */
+.page-nav-group {
+  position: fixed;
+  top: calc(50% + var(--nav-height) / 2);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  translate: 0 -50%;
+  border-radius: 13px;
+  background-color: var(--ie-white);
+  box-shadow: 0 0 9px rgb(0 0 0 / 0%);
+  overflow: hidden;
+}
+
+.page-nav-group[hidden] {
+  display: none;
+}
+
+.page-nav-group-left {
+  left: 16px;
+}
+
+.page-nav-group-right {
+  right: 16px;
+}
+
+.page-nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ie-navy);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-nav-button + .page-nav-button {
+  border-top: 1px solid #ebebf2;
+}
+
+.page-nav-button svg {
+  width: 27px;
+  height: 27px;
+}
+
+.page-nav-next svg,
+.page-nav-last svg {
+  transform: scaleX(-1);
+}
+
+.page-nav-button:hover {
+  background-color: var(--ie-sky-tint);
+}
+
+.page-nav-button:focus-visible {
+  outline: 2px solid var(--ie-sky);
+  outline-offset: -3px;
+}
+
+
+/* figures keep their width while they count up (scripts/animations.js) */
+.is-counting {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Page animations (scripts/animations.js), as the flipbook plays each page when it is shown:
+ * the elements of the current section enter one after another (step --anim-step). The hidden
+ * state only applies under html.report-motion, which the script sets when motion is allowed.
+ */
+@keyframes report-fly {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes report-rise {
+  from {
+    opacity: 0;
+    transform: translate(-24px, 24px);
+  }
+}
+
+@keyframes report-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes report-grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes report-grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+.report-motion .report-section:not(.is-played) .report-anim {
+  opacity: 0;
+}
+
+.report-motion .report-section.is-played .report-anim {
+  animation-name: report-rise;
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(0.15s + var(--anim-step, 0) * 0.12s);
+}
+
+.report-motion .report-section.is-played .report-anim[data-anim="fly"] {
+  animation-name: report-fly;
+}
+
+.report-motion .report-section.is-played .report-anim[data-anim="zoom"] {
+  animation-name: report-zoom;
+}
+
+.report-motion .report-section.is-played .report-anim[data-anim="grow-x"] {
+  transform-origin: left center;
+  animation-name: report-grow-x;
+  animation-duration: 1s;
+}
+
+.report-motion .report-section.is-played .report-anim[data-anim="grow-y"] {
+  transform-origin: center bottom;
+  animation-name: report-grow-y;
+  animation-duration: 1s;
+}
+
+.report-motion .report-section:not(.is-played) .report-anim:is([data-anim="grow-x"], [data-anim="grow-y"]) {
+  opacity: 1;
+  scale: 0;
+}
+
+/*
+ * Scroll page by page, as the flipbook turns one page at a time: every section is a snap point
+ * and a scroll gesture never skips one. Sections taller than the screen can still be scrolled
+ * through. Softer (proximity) snapping on small screens, where sections are much taller.
+ */
+html {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--nav-height);
+}
+
+footer {
+  scroll-snap-align: end;
+}
+
+@media (width >= 900px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  main > .section {
+    scroll-snap-stop: always;
+  }
+}

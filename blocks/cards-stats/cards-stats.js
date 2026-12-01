@@ -88,5 +88,6 @@ export default function decorate(block) {
   }
   block.classList.add(`cards-stats-${layout}`);
   block.style.setProperty('--cards-stats-chars', maxChars);
+  block.style.setProperty('--cards-stats-rows', Math.ceil(ul.children.length / 2));
   block.replaceChildren(ul);
 }
